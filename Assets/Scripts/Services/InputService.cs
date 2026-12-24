@@ -21,6 +21,8 @@ public class InputService : IInitializable, ITickable, IDisposable
     [Inject] private Controls controls;
     [Inject] private GameConfig config;
     [Inject] private InputMode baseMode;
+    [InjectOptional] private Player character;
+    private bool Stunned => character != null && character.Stunned;
 
     private readonly Stack<InputMode> modes = new Stack<InputMode>();
 
@@ -39,8 +41,8 @@ public class InputService : IInitializable, ITickable, IDisposable
 
     // On foot. Move is the keys as they are, x — strafe, y — forward; easing in and
     // out of a walk is PlayerMovement's acceleration, not the input's.
-    public Vector2 Move => controls.Player.Move.ReadValue<Vector2>();
-    public Vector2 Look => controls.Player.Look.ReadValue<Vector2>() * config.LookScale;
+    public Vector2 Move => Stunned ? Vector2.zero : controls.Player.Move.ReadValue<Vector2>();
+    public Vector2 Look => Stunned ? Vector2.zero : controls.Player.Look.ReadValue<Vector2>() * config.LookScale;
     public bool IsRunHeld => controls.Player.Run.IsPressed();
     public bool IsCrouchHeld => controls.Player.Crouch.IsPressed();
     public float BuildRotate => controls.Player.BuildRotate.ReadValue<float>() * config.ScrollScale;
@@ -91,7 +93,7 @@ public class InputService : IInitializable, ITickable, IDisposable
         if (controls.Ui.enabled && controls.Ui.Close.WasPressedThisFrame())
             OnUiClose?.Invoke();
 
-        if (!controls.Player.enabled)
+        if (!controls.Player.enabled || Stunned)
             return;
 
         var player = controls.Player;

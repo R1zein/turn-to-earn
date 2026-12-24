@@ -73,7 +73,7 @@ public class WaveService : IInitializable, IDisposable
             // Counted before they are out, so killing the first ones quickly does not end the wave.
             wave.Left += zombies + spiders[i];
             EnemiesLeft += zombies + spiders[i];
-            _ = RunPortal(wave, portals[i], zombies, spiders[i]);
+            _ = RunPortal(wave, portals[i], zombies, spiders[i], i);
         }
 
         notices.Show($"WAVE {Number}");
@@ -98,12 +98,21 @@ public class WaveService : IInitializable, IDisposable
         return (wave - config.SpiderFirstWave + 1) * config.SpidersPerWave;
     }
 
-    private async Awaitable RunPortal(Wave wave, Portal portal, int zombies, int spiders)
+    private Enemy SelectEnemy(int wave, int portal, int index)
+    {
+        int unlocked = Math.Min(wave - 1, config.NightCreatures.Count);
+        if (unlocked <= 0 || index % 6 != 3)
+            return config.WaveEnemy;
+
+        return config.NightCreatures[(portal + wave + index / 6) % unlocked];
+    }
+
+    private async Awaitable RunPortal(Wave wave, Portal portal, int zombies, int spiders, int portalIndex)
     {
         portal.SetOpen(true);
         for (int i = 0; i < zombies + spiders; i++)
         {
-            Release(wave, i < zombies ? config.WaveEnemy : config.SpiderEnemy, portal);
+            Release(wave, i < zombies ? SelectEnemy(wave.Number, portalIndex, i) : config.SpiderEnemy, portal);
             await Awaitable.WaitForSecondsAsync(config.WaveSpawnInterval);
             // The scene unloaded while we waited: the portal is gone with it.
             if (isDisposed)

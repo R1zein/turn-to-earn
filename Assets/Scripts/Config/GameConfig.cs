@@ -32,6 +32,8 @@ public class GameConfig : ScriptableObject
     [Tooltip("A wave starts at every portal each time this period begins")]
     [SerializeField] private TimePeriod wavePeriod;
     [SerializeField] private Enemy waveEnemy;
+    [Tooltip("One more species unlocks each night from night two, in this order")]
+    [SerializeField] private Enemy[] nightCreatures = System.Array.Empty<Enemy>();
     [Tooltip("Enemies per portal on the first wave; each wave adds 2 per wave number")]
     [SerializeField] private int waveBaseCount = 5;
     [SerializeField] private float waveSpawnInterval = 1;
@@ -138,6 +140,7 @@ public class GameConfig : ScriptableObject
 
     public TimePeriod WavePeriod => wavePeriod;
     public Enemy WaveEnemy => waveEnemy;
+    public IReadOnlyList<Enemy> NightCreatures => nightCreatures;
     public int WaveBaseCount => waveBaseCount;
     public float WaveSpawnInterval => waveSpawnInterval;
     public Enemy SpiderEnemy => spiderEnemy;

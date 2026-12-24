@@ -313,6 +313,9 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   wavePeriod: {fileID: 11400000, guid: cac9b0701612a1c46b9f30ef30cebcec, type: 2}
   waveEnemy: {fileID: 1284650868752199256, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
+  nightCreatures:
+  - {fileID: 1514559672150606570, guid: 04626850787b02144bd3d23a786a53e8, type: 3}
+  - {fileID: 7758752010894096701, guid: 3775ccd955f9f984494394c25972624c, type: 3}
   waveBaseCount: 1
   waveSpawnInterval: 1
   spiderEnemy: {fileID: 54674587218716006, guid: 703eb41ae91721c45b46e3464dba8ad8, type: 3}

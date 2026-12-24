@@ -43,6 +43,8 @@ public class EnemySpawner
     {
         Enemy enemy = Spawn(prefab, point);
         enemy.Health.ScaleMax(health);
+        if (enemy is NightCreature creature)
+            creature.DamageMultiplier = damage;
         foreach (DamageDealer dealer in enemy.GetComponentsInChildren<DamageDealer>(true))
             dealer.Multiplier = damage;
         if (portal.ApproachPoint is Vector3 waypoint)
