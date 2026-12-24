@@ -33,10 +33,12 @@ public class ItemCards
         card.EnableInClassList("btn-faded", !(wallet.Current >= price));
     }
 
-    public void ShowBuilt(Button card)
+    // A word in place of the price: "BUILT", "OPEN".
+    public void ShowStatus(Button card, string text)
     {
         card.Q("Price").AddToClassList("hidden");
-        card.Q("Status").RemoveFromClassList("hidden");
-        card.SetEnabled(false);
+        var status = card.Q<Label>("Status");
+        status.RemoveFromClassList("hidden");
+        status.text = text;
     }
 }

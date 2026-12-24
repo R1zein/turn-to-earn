@@ -14,7 +14,9 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
 
     private readonly List<Action> unsubscribe = new List<Action>();
     private readonly List<(Button card, string partName)> partCards = new List<(Button, string)>();
+    private readonly List<(Button card, FortificationOption option)> siteCards = new List<(Button, FortificationOption)>();
     private VisualElement fortificationList, partList;
+    private Button back;
     private Label hint;
 
     public string Name => "Base";
@@ -25,20 +27,22 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         fortificationList = root.Q("FortificationOptions");
         partList = root.Q("PartOptions");
         hint = root.Q<Label>("BaseHint");
+        back = root.Q<Button>("BaseBack");
+        back.clicked += ShowSites;
+        unsubscribe.Add(() => back.clicked -= ShowSites);
 
         foreach (FortificationOption option in config.FortificationOptions)
         {
             string id = option.Id;
             Button card = cards.Add(fortificationList, option.Title, option.Icon,
-                () => BuildFortification(id), unsubscribe);
-            cards.ShowPrice(card, new AllResources());
+                () => SelectSite(id), unsubscribe);
+            siteCards.Add((card, option));
         }
         foreach (FortificationPartOption option in config.FortificationParts)
         {
             string partName = option.PartName;
             Button card = cards.Add(partList, option.Title, option.Icon,
                 () => BuildPart(partName), unsubscribe);
-            cards.ShowPrice(card, new AllResources());
             partCards.Add((card, partName));
         }
     }
@@ -62,13 +66,26 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         bool isChosen = fortifications.Current != null;
         fortificationList.EnableInClassList("hidden", isChosen);
         partList.EnableInClassList("hidden", !isChosen);
-        hint.text = isChosen ? "BUILD PARTS OF THE BASE" : "CHOOSE WHERE TO BUILD THE BASE - ONE PER GAME, IT CANNOT BE CHANGED";
+        back.EnableInClassList("hidden", !isChosen);
+        hint.text = "CHOOSE A BASE";
+        foreach (var (card, option) in siteCards)
+        {
+            cards.ShowStatus(card, fortifications.IsBuilt(option.Id) ? "OPEN" : "BUILD FREE");
+            if (isChosen && option.Id == fortifications.Current.ID)
+                hint.text = option.Title;
+        }
         RefreshParts();
     }
 
-    private void BuildFortification(string id)
+    private void SelectSite(string id)
     {
-        fortifications.TryBuild(id);
+        if (fortifications.TrySelect(id))
+            Redraw();
+    }
+
+    private void ShowSites()
+    {
+        fortifications.ClearSelection();
         Redraw();
     }
 
@@ -83,8 +100,9 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
     {
         foreach (var (card, partName) in partCards)
         {
-            if (fortifications.IsPartBuilt(partName))
-                cards.ShowBuilt(card);
+            bool isBuilt = fortifications.IsPartBuilt(partName);
+            card.SetEnabled(!isBuilt);
+            cards.ShowStatus(card, isBuilt ? "BUILT" : "FREE");
         }
     }
 }
