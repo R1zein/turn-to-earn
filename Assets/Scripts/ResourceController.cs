@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Zenject;
 
+// A tree, a rock, a vein. Every hit moves some of its store into the wallet; empty, it
+// vanishes and frees its spawn point. What kind of resource it holds is the subclass's.
 public abstract class ResourceController : MonoBehaviour
 {
     [SerializeField] private ParticleSystem destroyEffect;
@@ -18,6 +20,11 @@ public abstract class ResourceController : MonoBehaviour
     [SerializeField] protected int resourceStore;
     [SerializeField] protected int oneHitResource;
 
+    protected abstract ResourceKind Kind { get; }
+
+    // The storage can take more of what it holds.
+    public bool HasRoom => !wallet.IsFull(Kind);
+
     private void Start()
     {
         nodeCollider = GetComponent<Collider>();
@@ -25,6 +32,26 @@ public abstract class ResourceController : MonoBehaviour
     }
 
     private void OnDestroy() => spawner.Release(this);
+
+    // `yield` is the tool's or the bot's: a better one empties the node faster, it does
+    // not get more out of it. False when there is nowhere to put the resource.
+    public bool TakeHit(float yield = 1f)
+    {
+        if (isDying)
+            return true;
+        if (!HasRoom)
+            return false;
+
+        int amount = Mathf.Min(resourceStore, Mathf.Max(1, Mathf.RoundToInt(oneHitResource * yield)));
+        resourceStore -= amount;
+        wallet.Add(new AllResources(Kind, amount));
+        if (resourceStore <= 0)
+        {
+            isDying = true;
+            _ = DeathEffect();
+        }
+        return true;
+    }
 
     private async Awaitable DeathEffect()
     {
@@ -36,15 +63,4 @@ public abstract class ResourceController : MonoBehaviour
         await Awaitable.WaitForSecondsAsync(2f, destroyCancellationToken);
         Destroy(gameObject);
     }
-    protected void Death()
-    {
-        if(isDying == false)
-        {
-            isDying = true;
-            _ = DeathEffect();
-        }
-    }
-
-    public abstract void TakeHit();
-
 }

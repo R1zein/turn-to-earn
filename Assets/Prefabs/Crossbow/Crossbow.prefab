@@ -468,6 +468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06adf92a94880284f8881be14fbb2d50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
+  rubble: {fileID: 5757289553255638242, guid: 86d17ad307a7b9a4e8584a35c82ed6f3, type: 3}
   audioClips:
   - {fileID: 8300000, guid: d514bb015fc2958498dd562dacf301a5, type: 3}
   - {fileID: 8300000, guid: 17b850df68d92b84fb8a7530ec8b706f, type: 3}

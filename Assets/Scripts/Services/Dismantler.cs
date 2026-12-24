@@ -39,10 +39,14 @@ public class Dismantler
         AllResources price = target.Price;
         if (target.TryGetComponent(out TowerMount mount))
             price += mount.InstalledCost;
+        if (target.TryGetComponent(out Storage storage))
+            price += storage.UpgradeCost;
+        // Paid back before it goes: a storage takes its capacity with it, and what does
+        // not fit is lost.
+        wallet.Add(price);
         target.gameObject.SetActive(false);
         Object.Destroy(target.gameObject);
         target = null;
-        wallet.Add(price);
     }
 
     private void SetTarget(GridBuilding building)

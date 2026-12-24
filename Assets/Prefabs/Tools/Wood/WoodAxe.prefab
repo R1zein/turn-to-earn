@@ -241,4 +241,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c82b2c087d1f7d040bdc1ee700c46c87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mineableResources: 01000000
+  kind: 2

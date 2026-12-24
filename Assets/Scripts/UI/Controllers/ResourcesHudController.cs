@@ -1,23 +1,26 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine.UIElements;
 using Zenject;
 
+// What the player has and how much fits, a row per ResourceKind ("<Kind>Row"). Full
+// ones turn hot: mining more of them is wasted effort. Coal and ingots appear with the
+// first one obtained and stay.
 public class ResourcesHudController : IInitializable, IDisposable
 {
     [Inject] private UIDocument document;
     [Inject] private ResourceWallet wallet;
 
-    private Label stone, wood, iron, copper, gold;
+    private readonly Dictionary<ResourceKind, (VisualElement row, Label value, Label capacity)> rows =
+        new Dictionary<ResourceKind, (VisualElement, Label, Label)>();
 
     public void Initialize()
     {
-        VisualElement root = document.rootVisualElement;
-        stone = root.Q<Label>("StoneValue");
-        wood = root.Q<Label>("WoodValue");
-        iron = root.Q<Label>("IronValue");
-        copper = root.Q<Label>("CopperValue");
-        gold = root.Q<Label>("GoldValue");
-
+        foreach (ResourceKind kind in AllResources.Kinds)
+        {
+            VisualElement row = document.rootVisualElement.Q(kind + "Row");
+            rows.Add(kind, (row, row.Q<Label>("Value"), row.Q<Label>("Capacity")));
+        }
         wallet.OnChanged += Redraw;
         Redraw(wallet.Current);
     }
@@ -26,10 +29,16 @@ public class ResourcesHudController : IInitializable, IDisposable
 
     private void Redraw(AllResources resources)
     {
-        stone.text = resources.ore.ToString();
-        wood.text = resources.tree.ToString();
-        iron.text = resources.iron.ToString();
-        copper.text = resources.copper.ToString();
-        gold.text = resources.gold.ToString();
+        foreach (ResourceKind kind in AllResources.Kinds)
+        {
+            var (row, value, capacity) = rows[kind];
+            if (resources[kind] > 0)
+                row.RemoveFromClassList("hidden");
+            value.text = resources[kind].ToString();
+            capacity.text = "/" + wallet.Capacity[kind];
+            bool isFull = wallet.IsFull(kind);
+            value.EnableInClassList("text-hot", isFull);
+            value.EnableInClassList("text-accent", !isFull);
+        }
     }
 }

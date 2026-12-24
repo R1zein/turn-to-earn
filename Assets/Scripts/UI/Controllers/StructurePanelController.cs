@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-// Bottom right: icon, name and health of the structure the player is looking at,
-// and, within reach of E, what E opens - the tabs of its window (MODIFY on a wall).
+// Bottom right: icon, name and health of the structure the player is looking at.
+// Within reach of E, what E does is said under the crosshair: the tabs of the window
+// it opens (MODIFY on a wall), or OPEN / CLOSE for a gate the player stands at.
 // Hidden when nothing is aimed at or a panel holds the mouse.
 public class StructurePanelController : IInitializable, ITickable
 {
@@ -23,6 +24,8 @@ public class StructurePanelController : IInitializable, ITickable
     private VisualElement hint;
     private Label hintText;
     private Structure captioned;
+    private Gate gate;
+    private string captions;
 
     public void Initialize()
     {
@@ -41,7 +44,10 @@ public class StructurePanelController : IInitializable, ITickable
         Structure structure = Aimed(out float distance);
         panel.EnableInClassList("hidden", structure == null);
         if (structure == null)
+        {
+            hint.AddToClassList("hidden");
             return;
+        }
 
         StatsHandler stats = structure.Stats;
         float hp = Mathf.Clamp(stats.currHP, 0f, stats.maxHP);
@@ -54,9 +60,16 @@ public class StructurePanelController : IInitializable, ITickable
         if (structure != captioned)
         {
             captioned = structure;
-            hintText.text = window.Captions(structure);
+            captions = window.Captions(structure);
+            structure.TryGetComponent(out gate);
         }
-        hint.EnableInClassList("hidden", distance > PlayerInteraction.Reach || hintText.text.Length == 0);
+
+        // A gate answers E anywhere in its zone, a window only within reach of the ray.
+        string text = gate != null && gate.CanToggle ? (gate.IsOpen ? "CLOSE" : "OPEN")
+            : distance <= PlayerInteraction.Reach ? captions
+            : string.Empty;
+        hintText.text = text;
+        hint.EnableInClassList("hidden", text.Length == 0);
     }
 
     private Structure Aimed(out float distance)

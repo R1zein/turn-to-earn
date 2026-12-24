@@ -56,6 +56,11 @@
     background-color: var(--accent);
 }
 
+/* dims the game behind an open panel */
+.bg-scrim {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
 .bg-accent-dim {
     background-color: var(--accent-dim);
 }
@@ -86,25 +91,50 @@
     border-top-color: var(--accent-line);
 }
 
-/* the colour that stands for each resource in a price (ResourceMarks) */
-.bg-wood {
-    background-color: rgb(201, 138, 75);
+/* the icon of each resource, in the HUD and in prices (ResourceMarks) */
+.icon-wood {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResWood.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.bg-stone {
-    background-color: rgb(169, 179, 186);
+.icon-stone {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResStone.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.bg-iron {
-    background-color: rgb(111, 168, 220);
+.icon-iron {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResIron.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.bg-copper {
-    background-color: rgb(224, 121, 74);
+.icon-copper {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResCopper.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
-.bg-gold {
-    background-color: rgb(242, 201, 76);
+.icon-gold {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResGold.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.icon-coal {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResCoal.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.icon-iron-ingot {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResIronIngot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.icon-copper-ingot {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResCopperIngot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.icon-gold-ingot {
+    background-image: url("project://database/Assets/Textures/UI/Icons/ResGoldIngot.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .outline-accent {
@@ -195,7 +225,13 @@
 
 /* looks like :disabled but still takes the mouse, so hovering says what is missing */
 .btn-faded {
-    opacity: 0.35;
+    opacity: 0.6;
+}
+
+/* a button that gives something up */
+.btn-hot {
+    border-color: var(--hot);
+    color: var(--hot);
 }
 
 /* a selected tab or option: filled, dark text */

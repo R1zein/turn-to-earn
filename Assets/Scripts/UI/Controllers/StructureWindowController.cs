@@ -102,6 +102,7 @@ public class StructureWindowController : IInitializable, IDisposable
         Release();
         current = structure;
         current.Stats.OnDamage += DrawHealth;
+        current.Stats.OnHealed += DrawHealth;
         current.Stats.OnDeath += Hide;
 
         icon.style.backgroundImage = new StyleBackground(structure.Icon);
@@ -130,6 +131,7 @@ public class StructureWindowController : IInitializable, IDisposable
             return;
 
         current.Stats.OnDamage -= DrawHealth;
+        current.Stats.OnHealed -= DrawHealth;
         current.Stats.OnDeath -= Hide;
         current = null;
     }

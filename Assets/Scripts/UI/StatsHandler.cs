@@ -7,6 +7,8 @@ public class StatsHandler : MonoBehaviour
     public float currHP;
     public event Action OnDamage;
     public event Action OnDeath;
+    // HP or its maximum went up.
+    public event Action OnHealed;
     public Fraction fraction;
 
     // Turrets and damage zones keep hitting a body until it is destroyed;
@@ -30,8 +32,19 @@ public class StatsHandler : MonoBehaviour
     // Repair: never above maxHP, and the dead stay dead.
     public void Heal(float amount)
     {
-        if (!IsDead)
-            currHP = Mathf.Min(currHP + amount, maxHP);
+        if (IsDead)
+            return;
+
+        currHP = Mathf.Min(currHP + amount, maxHP);
+        OnHealed?.Invoke();
+    }
+
+    // Tougher by this many times, keeping the share of health it has left.
+    public void ScaleMax(float multiplier)
+    {
+        maxHP *= multiplier;
+        currHP *= multiplier;
+        OnHealed?.Invoke();
     }
 
     // A body that takes another's place (an upgraded wall) starts with what that one

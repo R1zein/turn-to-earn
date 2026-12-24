@@ -6,7 +6,8 @@ using Object = UnityEngine.Object;
 // Turns a placed structure into another in the same place, instead of dismantling it
 // and building the new one by hand. The new one stands on the same cells with the
 // same turn, joins the same neighbours, keeps the damage the old one had taken, and
-// counts both prices as paid, so dismantling it pays back everything.
+// counts both prices as paid, so dismantling it pays back everything. A tower's weapon
+// moves to the new tower.
 // A result on the grid needs its cells free, except those the old one stands on.
 public class StructureUpgrades
 {
@@ -79,6 +80,9 @@ public class StructureUpgrades
         Object.Destroy(structure.gameObject);
 
         GameObject placed = placer.Place(result.gameObject, body.position, body.rotation);
+        if (structure.TryGetComponent(out TowerMount oldMount) && oldMount.HasWeapon
+            && placed.TryGetComponent(out TowerMount newMount))
+            oldMount.MoveWeaponTo(newMount);
         if (standing != null)
             buildService.Settle(placed.GetComponent<GridBuilding>(), standing.Footprint,
                 standing.QuarterTurns, standing.Price + upgrade.Price);

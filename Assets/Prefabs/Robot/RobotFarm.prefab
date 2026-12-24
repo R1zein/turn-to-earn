@@ -263,10 +263,14 @@ MonoBehaviour:
   attackDistance: 2
   requiredResources:
     iron: 0
-    tree: 0
+    tree: 40
     ore: 0
     gold: 0
     copper: 0
+    coal: 0
+    ironIngot: 10
+    copperIngot: 5
+    goldIngot: 0
   mineDistance: 3.2
   cooldown: 3
 --- !u!114 &3004494634473836026

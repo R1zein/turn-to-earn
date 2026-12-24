@@ -1,23 +1,4 @@
-using UnityEngine;
-
-public  class StoneController : ResourceController
+public class StoneController : ResourceController
 {
-    //проверяет остаток руды                       
-    public override void TakeHit()
-    {
-        if (resourceStore <= 0)
-        {
-            Death();
-        }
-        else
-        {
-            resourceStore -= oneHitResource;
-            wallet.Add(new AllResources(0, 0, oneHitResource, 0));
-            if (resourceStore <= 0)
-            {
-                Death();
-            }
-        }
-    }
-}                                                              
-                                                               
+    protected override ResourceKind Kind => ResourceKind.Stone;
+}

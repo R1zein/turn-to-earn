@@ -6,7 +6,9 @@
 GameConfig (SO, ProjectContext)   длина часа, час старта, список периодов
 TimeManager : ITickable           часы; стоят, пока GameStarter не вызовет Begin()
 ├── DayCycle                      какие периоды активны, сколько раз начинались, события
-│   ├── WaveService               волна на каждом портале в начале ночи
+│   ├── WaveService               волна на каждом портале в начале ночи, счёт врагов, награды
+│   │   ├── WaveHudController     номер волны, отсчёт до неё или сколько врагов осталось
+│   │   └── AlarmBell             колокол звонит в начале волны
 │   └── ClockHudController        часы и фаза суток в HUD
 └── DayLighting : ITickable       свет, туман, небо — непрерывно по часу
 ```
@@ -87,16 +89,7 @@ TimeManager : ITickable           часы; стоят, пока GameStarter н�
 [`WaveService`](../Assets/Scripts/Services/WaveService.cs) подписан на
 `DayCycle.OnPeriodEnter`. Когда начинается `GameConfig.WavePeriod` (ночь), на
 каждом из пяти порталов (`LevelAnchors.Portals`) запускается волна:
-
-```csharp
-int count = config.WaveBaseCount + dayCycle.EnterCount(period) * 2;
-// на каждом портале:
-for (int i = 0; i < count; i++)
-{
-    spawner.Spawn(config.WaveEnemy, portal.SpawnPosition);
-    await Awaitable.WaitForSecondsAsync(config.WaveSpawnInterval, lifetime.Token);
-}
-```
+враги выходят по одному, раз в `WaveSpawnInterval`.
 
 Формула сложности: **базовое число + 2 за каждую наступившую ночь**. Ночь N даёт
 `5 + 2N` врагов (`Zombie1`) на портал с интервалом 1 с. Рост линейный и ничем не
@@ -125,10 +118,47 @@ for (int i = 0; i < count; i++)
 - Выгрузка сцены останавливает недоигранные волны: после `Dispose` цикл выходит на следующем шаге.
 - Портал, ещё выпускающий прошлую волну, вторую поверх не начинает.
 
+### Рост, счёт и награды
+
+Числа — в `BalanceConfig`, раздел Waves:
+
+| Поле | Что делает |
+|---|---|
+| `enemyHealthPerWave`, `enemyDamagePerWave` | прибавка к множителю за каждую волну после первой: `1 + прибавка · (N − 1)`. `EnemySpawner` ставит его при рождении: `StatsHandler.ScaleMax` и `DamageDealer.Multiplier` |
+| `killReward` | за каждого убитого врага волны, кто бы его ни убил |
+| `waveReward` | за последнего врага волны, умноженная на её номер |
+
+Награда идёт в кошелёк; что не влезло на склад, пропадает.
+
+- **У каждой волны свой счёт.** Враг, доживший до следующей ночи, числится за своей
+  волной: `WAVE 3 CLEARED` и награда придут, когда умрёт последний из третьей, даже
+  если идёт четвёртая. `EnemiesLeft` — сумма по всем волнам.
+- Враги считаются до выхода из портала, поэтому быстро убитые первые волну не
+  завершают. Кому не нашлось места на NavMesh, тот из счёта вычитается.
+- Манекены полигона и враги, стоящие в сцене, рождаются не волной и не считаются.
+- Застрявший враг не даст волне закончиться: отсчёта по времени нет.
+- Начало и конец волны — сообщения `WAVE 3` и `WAVE 3 CLEARED` (`Notices`).
+- [`WaveHudController`](../Assets/Scripts/UI/Controllers/WaveHudController.cs) — блок
+  под часами: `WAVE 3 IN` и реальное время до волны, а пока есть враги — `WAVE 3` и
+  `12 LEFT`.
+
 ### Проблемы
 
 - Спавн всегда в одной точке портала, пачкой — враги выходят стопкой друг в
   друге, пока NavMesh их не растолкает.
+
+## Огонь и колокол
+
+- [`Fire`](../Assets/Scripts/Level/Fire.cs) — факел, жаровня, костёр: свет слегка
+  мерцает. С `onlyAtNight` горит от начала `Dusk` до конца `Dawn`
+  (`GameConfig.IsDark`). Он спрашивает час, а не ждёт события, поэтому факел,
+  поставленный среди ночи, загорается сразу.
+- [`Campfire`](../Assets/Scripts/Level/Campfire.cs) — лечит игрока в радиусе
+  `radius` на `healPerSecond` HP в секунду. Пламя — `Fire` на том же префабе с
+  выключенным `onlyAtNight`.
+- [`AlarmBell`](../Assets/Scripts/Level/AlarmBell.cs) — по `WaveService.OnWaveStarted`
+  раскачивает колокол вокруг его локальной оси X и играет `AudioSource`, если в нём
+  есть клип.
 
 ## Как связать новую механику со временем
 

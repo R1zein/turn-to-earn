@@ -1,10 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="MainStyle.uss" />
     <ui:Template name="UpgradeRow" src="Templates/UpgradeRow.uxml" />
+    <ui:Template name="ResourceMarks" src="Templates/ResourceMarks.uxml" />
     <!-- One window for every structure the player interacts with (E). The header is the
          structure itself; below are the tabs it has: what it does (BOTS and BASE at the
          shop table) and what it can turn into (MODIFY). -->
-    <ui:VisualElement name="StructureWindow" class="fill center hidden" picking-mode="Ignore">
+    <ui:VisualElement name="StructureWindow" class="fill center hidden bg-scrim" picking-mode="Ignore">
         <ui:VisualElement name="WindowFrame" class="bg-surface frame frame-lit-left" style="width: 1240px; padding: 18px 24px 20px 24px;">
             <ui:VisualElement class="divider-bottom" style="flex-direction: row; align-items: center; margin-bottom: 14px; padding-bottom: 12px;">
                 <ui:VisualElement name="WindowIcon" picking-mode="Ignore" style="width: 84px; height: 84px; margin-right: 18px; border-radius: 10px; -unity-background-scale-mode: scale-to-fit;" />
@@ -19,25 +20,51 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1;" />
-                <ui:Label text="E / ESC - CLOSE" picking-mode="Ignore" class="text-muted text-sm tracking heavy" style="margin-right: 20px;" />
-                <ui:Button name="CloseButton" text="CLOSE" class="btn" />
+                <ui:Button name="CloseButton" text="ESC - CLOSE" class="btn" style="font-size: 24px;" />
             </ui:VisualElement>
             <!-- A tab and its page are named "<name>Tab" and "<name>Page" after an
                  IStructureTab; only the tabs the structure has are shown. -->
             <ui:VisualElement name="WindowTabs" style="flex-direction: row; margin-bottom: 12px;">
                 <ui:Button name="BotsTab" text="BOTS" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
                 <ui:Button name="BaseTab" text="BASE" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
+                <ui:Button name="CraftTab" text="CRAFT" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
+                <ui:Button name="StorageTab" text="STORAGE" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
                 <ui:Button name="ModifyTab" text="MODIFY" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
             </ui:VisualElement>
             <ui:VisualElement>
                 <!-- Each list is filled from the ItemCard template. -->
                 <ui:VisualElement name="BotsPage" style="min-height: 400px;">
                     <ui:VisualElement name="BotOptions" class="row" style="justify-content: center;" />
+                    <ui:VisualElement name="BotUpgradeOptions" />
                 </ui:VisualElement>
                 <ui:VisualElement name="BasePage" style="min-height: 400px;">
                     <ui:Label name="BaseHint" text="CHOOSE WHERE TO BUILD THE BASE" class="text-muted text-sm tracking heavy" style="-unity-text-align: middle-center; margin-bottom: 6px;" />
                     <ui:VisualElement name="FortificationOptions" class="row" style="justify-content: center;" />
                     <ui:VisualElement name="PartOptions" class="row" style="justify-content: center;" />
+                </ui:VisualElement>
+                <!-- Rows are the UpgradeRow template, the queue's icons the ToolSlot template. -->
+                <ui:VisualElement name="CraftPage">
+                    <ui:ScrollView name="CraftOptions" style="max-height: 470px;" />
+                    <ui:VisualElement style="padding-top: 14px;">
+                        <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 8px;">
+                            <ui:Label text="QUEUE" class="text-muted text-sm tracking heavy" style="margin-right: 10px;" />
+                            <ui:Label name="CraftQueueCount" text="0 / 5" class="text-accent text-sm bold" style="margin-right: 24px;" />
+                            <ui:Label name="CraftQueueStatus" text="NOTHING IN PRODUCTION" class="text-muted text-sm tracking" />
+                        </ui:VisualElement>
+                        <ui:VisualElement picking-mode="Ignore" class="frame" style="height: 14px; padding: 2px; border-radius: 7px; margin-bottom: 10px;">
+                            <ui:VisualElement name="CraftProgressFill" picking-mode="Ignore" class="bg-accent" style="height: 100%; width: 0; border-radius: 4px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="CraftQueueIcons" style="flex-direction: row; min-height: 88px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="StoragePage">
+                    <ui:Label text="THIS STORAGE ADDS" picking-mode="Ignore" class="text-muted text-sm tracking heavy" style="margin-bottom: 6px;" />
+                    <ui:Instance template="ResourceMarks" name="StorageNow" picking-mode="Ignore" style="align-items: flex-start; margin-bottom: 12px;" />
+                    <ui:VisualElement name="StorageNextBlock" picking-mode="Ignore">
+                        <ui:Label text="AT THE NEXT LEVEL" picking-mode="Ignore" class="text-muted text-sm tracking heavy" style="margin-bottom: 6px;" />
+                        <ui:Instance template="ResourceMarks" name="StorageNext" picking-mode="Ignore" style="align-items: flex-start; margin-bottom: 12px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="StorageOptions" />
                 </ui:VisualElement>
                 <ui:VisualElement name="ModifyPage">
                     <ui:Instance template="UpgradeRow" name="UpgradeRowTemplate" class="hidden" />

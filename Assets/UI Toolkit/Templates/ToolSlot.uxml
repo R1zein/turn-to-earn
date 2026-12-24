@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../MainStyle.uss" />
+    <!-- One tool on a number key. Code sets the key and icon and lights the one in hand. -->
+    <ui:VisualElement name="Slot" picking-mode="Ignore" class="bg-surface frame center" style="width: 88px; height: 88px; margin: 0 5px; border-width: 2px; border-radius: 12px;">
+        <ui:VisualElement name="Icon" picking-mode="Ignore" style="width: 68px; height: 68px; -unity-background-scale-mode: scale-to-fit;" />
+        <ui:Label name="Key" text="1" picking-mode="Ignore" class="text-accent bold" style="position: absolute; left: 7px; top: 2px; font-size: 20px;" />
+    </ui:VisualElement>
+</ui:UXML>

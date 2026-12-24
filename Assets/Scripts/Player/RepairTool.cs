@@ -2,17 +2,15 @@ using UnityEngine;
 using Zenject;
 
 // A hammer: swings on attack, and the swing's animation event mends the structure
-// in front of it. How much each hit gives back is the hammer's quality.
+// in front of it. How much each hit gives back is the hammer's tier (Equipment).
 public class RepairTool : MonoBehaviour
 {
     private const float Reach = 2f;
 
-    [Tooltip("HP given back by one hit")]
-    [SerializeField] private float repairPerHit = 25f;
-
     [Inject] private InputService input;
     [Inject] private StructureLookup structures;
     [Inject] private Camera aimCamera;
+    [Inject] private Equipment equipment;
 
     private Animator animator;
     private SoundController soundController;
@@ -50,7 +48,7 @@ public class RepairTool : MonoBehaviour
         if (structure == null || structure.Stats.currHP >= structure.Stats.maxHP)
             return;
 
-        structure.Repair(repairPerHit);
+        structure.Repair(equipment.Tier(ToolKind.Hammer).Repair);
         soundController.PlayMiningSound();
     }
 }

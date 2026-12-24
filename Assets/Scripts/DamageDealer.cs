@@ -8,6 +8,12 @@ public class DamageDealer : MonoBehaviour
     [SerializeField] private Fraction targetFraction;
     [SerializeField] private float damage;
 
+    // Set by whoever holds the weapon: a wave's growth, a bot's level, a tool's tier.
+    public float Multiplier { get; set; } = 1f;
+
+    // Replaces the prefab's number where the damage comes from a config.
+    public void SetDamage(float value) => damage = value;
+
     private void OnTriggerEnter(Collider other)
     {
         if (!other.TryGetComponent<StatsHandler>(out var stats))
@@ -19,6 +25,6 @@ public class DamageDealer : MonoBehaviour
         }
 
         if (stats.fraction == targetFraction)
-            stats.TakeDamage(damage);
+            stats.TakeDamage(damage * Multiplier);
     }
 }

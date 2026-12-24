@@ -304,7 +304,7 @@ Light directionlLight = GameObject.Find("Directional Light")...;    // испо�
 
 | Где | Что упадёт и когда |
 |---|---|
-| [`ToolsSwap.cs:46`](../Assets/Scripts/Player/ToolsSwap.cs) | `tools[toolIndex]` при пустом массиве — на старте |
+| [`ToolsSwap.cs:46`](../Assets/Scripts/Player/ToolsSwap.cs) | `slots[...].tiers[уровень]`, если моделей в слоте меньше, чем уровней в `BalanceConfig` — на старте или при улучшении |
 | [`SoundController`](../Assets/Scripts/Player/SoundController.cs) | `miningSounds[random]` при пустом списке — на первом ударе |
 | [`Building.TakeDamage`](../Assets/Scripts/Building.cs) | `audioClips[randomIndex]` при пустом массиве — при первом уроне |
 | [`Selectable.Start`](../Assets/Scripts/Selectable.cs) | `outline.enabled`, если нет `Outline` — на старте |
@@ -422,14 +422,9 @@ Unity сообщает об этом в консоли при каждом за�
 - ~~`GatlingGun.stats` публичное~~ — приватное.
 - ~~`NPCNavigation.isDead` не используется~~ — удалено.
 - `BomberBug` взводит триггер `attack1` каждый кадр, пока цель в радиусе.
-- **Золото игрок добыть не может:** в кирке `Stones` и `Iron`, в топоре `Wood`,
-  инструмента с `Gold` нет — золото добывают только боты. Это данные префабов
-  `Player`/`axe`, а не код.
 - **Топор бьёт дважды за взмах:** на `axe` внутри `Player.prefab` продублированы
   `AudioSource`, `SoundController` и `ToolController`, поэтому `Hit()` срабатывает
   дважды. Найдено 2026-10-30, не исправлено: правка уполовинит скорость рубки.
-- **Игрок не может добыть медь:** в кирке на `Player.prefab` список `Stones`,
-  `Iron`, `Gold`, хотя в [Ресурсах](resources.md) сказано, что медь берётся киркой.
 
 ## Исправлено 2026-10-15
 

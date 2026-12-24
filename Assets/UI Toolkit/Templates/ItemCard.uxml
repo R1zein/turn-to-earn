@@ -1,9 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="../MainStyle.uss" />
-    <!-- One choice in a panel: a bot, a building, a base. Code fills icon, title and price. -->
+    <ui:Template name="ResourceMarks" src="ResourceMarks.uxml" />
+    <!-- One choice in a panel: a bot, a base, a part of it. Code fills icon, title and price;
+         Status replaces the price of what is already built. -->
     <ui:Button name="Card" class="btn" style="width: 280px; margin: 10px; padding: 12px; align-items: center; flex-direction: column;">
         <ui:VisualElement name="Icon" picking-mode="Ignore" style="width: 220px; height: 220px; margin-bottom: 10px; border-radius: 10px; -unity-background-scale-mode: scale-to-fit;" />
         <ui:Label name="Title" text="TITLE" picking-mode="Ignore" class="text-accent text-md bold tracking-wide" />
-        <ui:Label name="Price" text="FREE" picking-mode="Ignore" class="text-muted text-sm tracking heavy" style="margin-top: 4px; -unity-text-align: middle-center; white-space: normal;" />
+        <ui:Instance template="ResourceMarks" name="Price" picking-mode="Ignore" style="margin-top: 4px; min-height: 28px;" />
+        <ui:Label name="Status" text="BUILT" picking-mode="Ignore" class="text-muted text-sm tracking hidden" style="margin-top: 4px;" />
     </ui:Button>
 </ui:UXML>

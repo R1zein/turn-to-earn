@@ -258,6 +258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06adf92a94880284f8881be14fbb2d50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
+  rubble: {fileID: 5963174429619038026, guid: ddbfe895145fa7c43bd747d2dfdac29b, type: 3}
   audioClips:
   - {fileID: 8300000, guid: d514bb015fc2958498dd562dacf301a5, type: 3}
   - {fileID: 8300000, guid: 17b850df68d92b84fb8a7530ec8b706f, type: 3}
@@ -330,13 +331,32 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 52c34de382c541f48b55a33ac8973ce0, type: 3}
   upgrades:
   - results:
-    - {fileID: 7608337181616176495, guid: f72d03e48b3dbfd4ca0f692e695377c3, type: 3}
+    - {fileID: 8561070037540580489, guid: 4d2761a6f03cbe6429cd038780bbfe27, type: 3}
     price:
-      iron: 80
-      tree: 10
-      ore: 20
+      iron: 0
+      tree: 40
+      ore: 160
       gold: 0
       copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    description: Two and a half times the health. The weapon stays on the roof.
+    actionLabel: REBUILD IN STONE
+    action: 0
+  - results:
+    - {fileID: 7608337181616176495, guid: f72d03e48b3dbfd4ca0f692e695377c3, type: 3}
+    price:
+      iron: 0
+      tree: 20
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 25
+      copperIngot: 15
+      goldIngot: 0
     description: Mount a rapid-fire turret on the tower roof. Uses the tower's one
       weapon slot.
     actionLabel: INSTALL TURRET
@@ -344,11 +364,15 @@ MonoBehaviour:
   - results:
     - {fileID: 4874874520397753000, guid: 58fef3d18b5571347a449818fe80b07f, type: 3}
     price:
-      iron: 10
-      tree: 25
+      iron: 0
+      tree: 40
       ore: 0
       gold: 0
       copper: 0
+      coal: 0
+      ironIngot: 5
+      copperIngot: 0
+      goldIngot: 0
     description: Mount an automatic crossbow on the tower roof. Uses the tower's
       one weapon slot.
     actionLabel: INSTALL CROSSBOW
@@ -361,6 +385,10 @@ MonoBehaviour:
       ore: 0
       gold: 0
       copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
     description: Free the weapon slot. Materials spent on the weapon are not refunded.
     actionLabel: REMOVE WEAPON
     action: 2
