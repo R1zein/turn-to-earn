@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.UIElements;
 using Zenject;
 
-// BASE at the shop table: pick a base site, then build its parts. Only forwards the
-// choice to FortificationService.
+// BASE at the shop table: build the base, then its parts. The base has one place on the
+// map, the beach. Only forwards the choice to FortificationService.
 public class BaseTab : IStructureTab, IInitializable, IDisposable
 {
     [Inject] private UIDocument document;
@@ -14,9 +14,7 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
 
     private readonly List<Action> unsubscribe = new List<Action>();
     private readonly List<(Button card, string partName)> partCards = new List<(Button, string)>();
-    private readonly List<(Button card, FortificationOption option)> siteCards = new List<(Button, FortificationOption)>();
     private VisualElement fortificationList, partList;
-    private Button back;
     private Label hint;
 
     public string Name => "Base";
@@ -27,16 +25,13 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         fortificationList = root.Q("FortificationOptions");
         partList = root.Q("PartOptions");
         hint = root.Q<Label>("BaseHint");
-        back = root.Q<Button>("BaseBack");
-        back.clicked += ShowSites;
-        unsubscribe.Add(() => back.clicked -= ShowSites);
 
         foreach (FortificationOption option in config.FortificationOptions)
         {
             string id = option.Id;
             Button card = cards.Add(fortificationList, option.Title, option.Icon,
                 () => SelectSite(id), unsubscribe);
-            siteCards.Add((card, option));
+            cards.ShowStatus(card, "BUILD FREE");
         }
         foreach (FortificationPartOption option in config.FortificationParts)
         {
@@ -66,14 +61,7 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         bool isChosen = fortifications.Current != null;
         fortificationList.EnableInClassList("hidden", isChosen);
         partList.EnableInClassList("hidden", !isChosen);
-        back.EnableInClassList("hidden", !isChosen);
-        hint.text = "CHOOSE A BASE";
-        foreach (var (card, option) in siteCards)
-        {
-            cards.ShowStatus(card, fortifications.IsBuilt(option.Id) ? "OPEN" : "BUILD FREE");
-            if (isChosen && option.Id == fortifications.Current.ID)
-                hint.text = option.Title;
-        }
+        hint.text = isChosen ? "BUILD THE BASE PARTS" : "BUILD YOUR BASE";
         RefreshParts();
     }
 
@@ -81,12 +69,6 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
     {
         if (fortifications.TrySelect(id))
             Redraw();
-    }
-
-    private void ShowSites()
-    {
-        fortifications.ClearSelection();
-        Redraw();
     }
 
     private void BuildPart(string partName)

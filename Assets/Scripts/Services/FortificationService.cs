@@ -1,22 +1,17 @@
 using Zenject;
 
-// Selection belongs to the shop. Each site keeps its own buildings in the scene.
+// The player has one base: the first site chosen stays.
 public class FortificationService
 {
     [Inject] private LevelAnchors anchors;
 
     public Fortification Current { get; private set; }
 
-    public void ClearSelection() => Current = null;
-
-    public bool IsBuilt(string id)
-    {
-        Fortification site = FindSite(id);
-        return site != null && site.gameObject.activeSelf;
-    }
-
     public bool TrySelect(string id)
     {
+        if (Current != null)
+            return false;
+
         Fortification site = FindSite(id);
         if (site == null)
             return false;

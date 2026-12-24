@@ -1,8 +1,10 @@
 using UnityEngine;
 
 // A weapon trigger: hurts what it touches once on contact, if it belongs to the
-// target fraction. Friend or foe is decided only by fraction. A building may be made
-// of parts with their own colliders (the gate), so a hit on a part counts for it.
+// target fraction. Friend or foe is decided only by fraction. A body may be made of
+// parts with their own colliders (the gate, the turret on a tower), so a hit on a part
+// counts for its nearest owner. Only solid colliders can be hit: a trigger is a zone
+// (the gate's doorway, a trap's reach) or another weapon, not a body.
 public class DamageDealer : MonoBehaviour
 {
     [SerializeField] private Fraction targetFraction;
@@ -16,15 +18,11 @@ public class DamageDealer : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.TryGetComponent<StatsHandler>(out var stats))
-        {
-            Building building = other.GetComponentInParent<Building>();
-            if (building == null)
-                return;
-            stats = building.GetComponent<StatsHandler>();
-        }
+        if (other.isTrigger)
+            return;
 
-        if (stats.fraction == targetFraction)
+        StatsHandler stats = other.GetComponentInParent<StatsHandler>();
+        if (stats != null && stats.fraction == targetFraction)
             stats.TakeDamage(damage * Multiplier);
     }
 }

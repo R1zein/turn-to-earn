@@ -38,10 +38,9 @@
                     <ui:VisualElement name="BotUpgradeOptions" />
                 </ui:VisualElement>
                 <ui:VisualElement name="BasePage" style="min-height: 400px;">
-                    <ui:Label name="BaseHint" text="CHOOSE A BASE" class="text-muted text-sm tracking heavy" style="-unity-text-align: middle-center; margin-bottom: 6px;" />
+                    <ui:Label name="BaseHint" text="BUILD YOUR BASE" class="text-muted text-sm tracking heavy" style="-unity-text-align: middle-center; margin-bottom: 6px;" />
                     <ui:VisualElement name="FortificationOptions" class="row" style="justify-content: center;" />
                     <ui:VisualElement name="PartOptions" class="row hidden" style="justify-content: center;" />
-                    <ui:Button name="BaseBack" text="ALL BASES" class="btn hidden" style="align-self: center; padding: 8px 22px;" />
                 </ui:VisualElement>
                 <!-- Rows are the UpgradeRow template, the queue's icons the ToolSlot template. -->
                 <ui:VisualElement name="CraftPage">

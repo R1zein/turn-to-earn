@@ -399,12 +399,6 @@ MonoBehaviour:
   - Id: Beach
     Title: BEACH BASE
     Icon: {fileID: 21300000, guid: 3810a7efb523bea409c0e502753a1b0f, type: 3}
-  - Id: Mountain
-    Title: MOUNTAIN BASE
-    Icon: {fileID: 21300000, guid: f776686568cdc8b449ad342fae2c4468, type: 3}
-  - Id: Forest
-    Title: FOREST BASE
-    Icon: {fileID: 21300000, guid: 1590533db60d8934583183c9404abb92, type: 3}
   fortificationParts:
   - PartName: Forge
     Title: FORGE

@@ -1729,7 +1729,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 380
-  m_StoppingDistance: 5
+  m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -1764,13 +1764,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598684689e617be4da926182ad45957d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackDistance: 5.5
+  attackDistance: 3.3
   requiredResources:
     iron: 0
     tree: 0
     ore: 0
     gold: 0
     copper: 0
+    coal: 0
+    ironIngot: 0
+    copperIngot: 0
+    goldIngot: 0
 --- !u!135 &2972470448179811524
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1778,7 +1782,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7237286591617226822}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 962a0e3fe67666f499ad6a2b14beece4, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1791,7 +1795,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 1.2998775
-  m_Center: {x: 0, y: 0.7998775, z: 0}
+  m_Center: {x: 0, y: 1.2998775, z: 0}
 --- !u!136 &5295341705710853900
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1814,7 +1818,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 1
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.5, z: 0}
 --- !u!114 &6726464969276284825
 MonoBehaviour:
   m_ObjectHideFlags: 0

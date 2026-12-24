@@ -25,7 +25,6 @@ public class GatlingGun : MonoBehaviour
         stats = GetComponent<StatsHandler>();
         seeker = GetComponent<TargetSeeker>();
         seeker.ConfigureSight(muzzelFlash.transform, CanSee);
-        GetComponent<SphereCollider>().radius = seeker.Profile.MaxDistance > 0f ? seeker.Profile.MaxDistance : firingRange;
     }
 
     private void OnEnable() => stats.OnDeath += Death;
