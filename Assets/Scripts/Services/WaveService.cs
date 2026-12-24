@@ -40,7 +40,7 @@ public class WaveService : IInitializable, IDisposable
         IReadOnlyList<Portal> portals = anchors.Portals;
         int[] spiders = DealSpiders(wave, portals.Count);
         for (int i = 0; i < portals.Count; i++)
-            _ = RunWave(portals[i], zombies, spiders[i]);
+            _ = RunWave(portals[i], zombies, spiders[i], wave, i);
     }
 
     // Spiders per portal for this wave.
@@ -60,7 +60,16 @@ public class WaveService : IInitializable, IDisposable
         return (wave - config.SpiderFirstWave + 1) * config.SpidersPerWave;
     }
 
-    private async Awaitable RunWave(Portal portal, int zombies, int spiders)
+    private Enemy SelectEnemy(int wave, int portal, int index)
+    {
+        int unlocked = Math.Min(wave - 1, config.NightCreatures.Count);
+        if (unlocked <= 0 || index % 6 != 3)
+            return config.WaveEnemy;
+
+        return config.NightCreatures[(portal + wave + index / 6) % unlocked];
+    }
+
+    private async Awaitable RunWave(Portal portal, int zombies, int spiders, int wave, int portalIndex)
     {
         if (!busyPortals.Add(portal))
             return;
@@ -68,7 +77,7 @@ public class WaveService : IInitializable, IDisposable
         portal.SetOpen(true);
         for (int i = 0; i < zombies + spiders; i++)
         {
-            Enemy prefab = i < zombies ? config.WaveEnemy : config.SpiderEnemy;
+            Enemy prefab = i < zombies ? SelectEnemy(wave, portalIndex, i) : config.SpiderEnemy;
             spawner.SpawnFromPortal(prefab, portal);
             await Awaitable.WaitForSecondsAsync(config.WaveSpawnInterval);
             // The scene unloaded while we waited: the portal is gone with it.

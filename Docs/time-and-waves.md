@@ -86,25 +86,17 @@ TimeManager : ITickable           часы; стоят, пока GameStarter н�
 
 [`WaveService`](../Assets/Scripts/Services/WaveService.cs) подписан на
 `DayCycle.OnPeriodEnter`. Когда начинается `GameConfig.WavePeriod` (ночь), на
-каждом из пяти порталов (`LevelAnchors.Portals`) запускается волна:
+каждом из пяти порталов (`LevelAnchors.Portals`) запускается волна.
+В ночь N каждый портал выпускает `5 + 2N` врагов с интервалом 1 с, затем пауков.
 
-```csharp
-int count = config.WaveBaseCount + dayCycle.EnterCount(period) * 2;
-// на каждом портале:
-for (int i = 0; i < count; i++)
-{
-    spawner.Spawn(config.WaveEnemy, portal.SpawnPosition);
-    await Awaitable.WaitForSecondsAsync(config.WaveSpawnInterval, lifetime.Token);
-}
-```
-
-Формула сложности: **базовое число + 2 за каждую наступившую ночь**. Ночь N даёт
-`5 + 2N` врагов (`Zombie1`) на портал с интервалом 1 с. Рост линейный и ничем не
-ограничен сверху.
+В первую ночь выходят только `Zombie1`. Со второй ночи четвёртого зомби и далее
+каждого шестого (4, 10, 16…) заменяет враг из `GameConfig.NightCreatures`.
+Во вторую ночь это Bomber Bug, с третьей жук и Flying Eye чередуются.
+Порядок зависит от портала и номера ночи. Размер основной волны сохраняется.
 
 **Пауки** (`GameConfig.SpiderEnemy`, префаб `Prefabs/Spider/spider`) — тяжёлый
 враг: 250 HP, скорость 10 против 5 у зомби. Появляются с ночи
-`SpiderFirstWave` (3) и выходят из портала **после** его зомби:
+`SpiderFirstWave` (3) и выходят из портала **после** основной волны:
 
 ```
 пауков за ночь N = (N − SpiderFirstWave + 1) · SpidersPerWave    // при N ≥ 3
@@ -112,7 +104,7 @@ for (int i = 0; i < count; i++)
 
 | Ночь | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| зомби на портал | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 |
+| врагов до пауков на портал | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 |
 | пауков всего | 0 | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 
 Пауки раздаются по одному на портал по кругу, начиная с портала `N mod 5`, — каждую

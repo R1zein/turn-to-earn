@@ -18,12 +18,13 @@ public abstract class NPCFacade : MonoBehaviour
 
     public StatsHandler Health => statsHandler;
     public Vector3 AimPoint => bodyCollider.bounds.center;
+    protected virtual Vector3 AttackOrigin => AimPoint;
     protected Targetable Target { get; private set; }
     protected virtual float EngageDistance => attackDistance;
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        animator = GetComponentInChildren<Animator>();
         motor = GetComponent<NPCMotor>();
         bodyCollider = GetComponent<Collider>();
         seeker = GetComponent<TargetSeeker>();
@@ -78,7 +79,7 @@ public abstract class NPCFacade : MonoBehaviour
         if (Target == null || !Target.IsAvailable || motor.IsAirborne || motor.IsTraversingLink)
             return false;
 
-        Vector3 origin = AimPoint;
+        Vector3 origin = AttackOrigin;
         point = Target.ClosestPoint(origin);
         Vector3 direction = point - origin;
         if (direction.sqrMagnitude > EngageDistance * EngageDistance)
@@ -100,11 +101,13 @@ public abstract class NPCFacade : MonoBehaviour
     private void Death()
     {
         seeker.enabled = false;
-        animator.SetBool("Death", true);
+        PlayDeath();
         bodyCollider.enabled = false;
         motor.Park(RigidbodyConstraints.FreezeAll);
         Destroy(gameObject, 3f);
     }
+
+    protected virtual void PlayDeath() => animator.SetBool("Death", true);
 
     protected virtual void NPCAnimationControl(bool engaging)
     {

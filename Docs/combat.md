@@ -34,7 +34,7 @@ public enum Fraction { Player, Friendly, Enemy, Neutral }
 |---|---|
 | `Player` | игрок |
 | `Friendly` | боты, стена, турель |
-| `Enemy` | `Zombie1`, `spider` (у паука до 2026-10-08 по ошибке стояла `Player`) |
+| `Enemy` | `Zombie1`, `spider`, `BomberBug`, `FlyingEye` |
 
 ## Нанесение урона
 
