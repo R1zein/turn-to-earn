@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="MainStyle.uss" />
     <ui:Template name="ResourceMarks" src="Templates/ResourceMarks.uxml" />
-    <ui:VisualElement name="BuildPanel" class="fill center hidden" picking-mode="Ignore">
+    <ui:VisualElement name="BuildPanel" class="fill center hidden bg-scrim" picking-mode="Ignore">
         <ui:VisualElement class="bg-surface frame frame-lit-left" style="width: 1320px; padding: 18px 24px 20px 24px;">
             <ui:VisualElement class="divider-bottom" style="flex-direction: row; align-items: center; margin-bottom: 14px; padding-bottom: 10px;">
                 <ui:Label text="BUILD" class="text-accent text-lg bold tracking-wide" />
@@ -11,14 +11,16 @@
                     <ui:VisualElement name="DismantleIcon" picking-mode="Ignore" style="width: 30px; height: 30px; margin-right: 10px; -unity-background-scale-mode: scale-to-fit;" />
                     <ui:Label text="DISMANTLE" picking-mode="Ignore" class="text-accent text-sm bold tracking" />
                 </ui:Button>
-                <ui:Label text="TAB / ESC - CLOSE" class="text-muted text-sm tracking heavy" style="margin-left: 24px;" />
+                <ui:Button name="CloseButton" text="ESC - CLOSE" class="btn" style="margin-left: 14px; font-size: 24px;" />
             </ui:VisualElement>
             <ui:VisualElement style="flex-direction: row; min-height: 480px;">
                 <!-- One tab per BuildCategory, named "<category>Tab"; code adds the count to its text. -->
                 <ui:VisualElement style="width: 250px; margin-right: 20px;">
-                    <ui:Button name="FortTab" text="FORT" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left;" />
-                    <ui:Button name="DefenseTab" text="DEFENSE" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left;" />
-                    <ui:Button name="CraftingTab" text="CRAFTING" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left;" />
+                    <ui:Button name="FortTab" text="FORT" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left; font-size: 26px;" />
+                    <ui:Button name="DefenseTab" text="DEFENSE" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left; font-size: 26px;" />
+                    <ui:Button name="CraftingTab" text="CRAFTING" class="btn" style="margin-bottom: 10px; padding: 12px 16px; -unity-text-align: middle-left; font-size: 26px;" />
+                    <!-- Only while a ghost is in hand: puts it away without building. -->
+                    <ui:Button name="CancelBuildButton" text="CANCEL BUILDING" class="btn btn-hot hidden" style="margin-top: auto; padding: 12px 8px; font-size: 20px;" />
                 </ui:VisualElement>
                 <!-- Filled from the BuildCard template, one card per GameConfig build option;
                      only the open tab's cards are shown. -->

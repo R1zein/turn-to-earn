@@ -3,12 +3,14 @@ using UnityEngine;
 using Zenject;
 
 // Keeps every resource area filled: each interval one random free point of the
-// area gets a random node from that area's list. A mined-out node frees its point.
+// area gets a random node from that area's list. A mined-out node frees its point, which
+// grows a new one after BalanceConfig.NodeRespawnSeconds.
 public class ResourceNodeSpawner : IInitializable, ITickable
 {
     [Inject] private DiContainer container;
     [Inject] private LevelAnchors anchors;
     [Inject] private BuildGrid grid;
+    [Inject] private BalanceConfig balance;
 
     private class AreaState
     {
@@ -21,6 +23,7 @@ public class ResourceNodeSpawner : IInitializable, ITickable
     {
         public Transform Point;
         public GameObject Prefab;
+        public float ReadyAt;   // Time.time from which it may grow again
     }
 
     private readonly List<AreaState> areas = new List<AreaState>();
@@ -72,7 +75,10 @@ public class ResourceNodeSpawner : IInitializable, ITickable
     public void Release(ResourceController node)
     {
         if (occupied.Remove(node, out var slot))
+        {
+            slot.slot.ReadyAt = Time.time + balance.NodeRespawnSeconds;
             slot.area.FreePoints.Add(slot.slot);
+        }
     }
 
     private void SpawnAtRandomFreePoint(AreaState state)
@@ -82,6 +88,8 @@ public class ResourceNodeSpawner : IInitializable, ITickable
         for (int offset = 0; offset < free.Count; offset++)
         {
             int index = (start + offset) % free.Count;
+            if (Time.time < free[index].ReadyAt)
+                continue;
             Vector2Int cell = grid.FootprintAt(free[index].Point.position, Vector2Int.one).Min;
             if (grid.At(cell) != null)
                 continue;

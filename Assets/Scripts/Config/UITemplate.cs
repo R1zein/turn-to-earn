@@ -9,8 +9,10 @@ public class UITemplate : ScriptableObject
     [SerializeField] private VisualTreeAsset itemCard;
     [SerializeField] private VisualTreeAsset buildCard;
     [SerializeField] private VisualTreeAsset healthMarker;
+    [SerializeField] private VisualTreeAsset toolSlot;
 
     public VisualTreeAsset ItemCard => itemCard;
     public VisualTreeAsset BuildCard => buildCard;
     public VisualTreeAsset HealthMarker => healthMarker;
+    public VisualTreeAsset ToolSlot => toolSlot;
 }

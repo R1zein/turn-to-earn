@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 5984439405053204181}
   - component: {fileID: 5984057502140537281}
   - component: {fileID: 6259574619337633923}
+  - component: {fileID: 573473361035252505}
+  - component: {fileID: 4692841775043317109}
   m_Layer: 0
   m_Name: CoalOre2
   m_TagString: Untagged
@@ -162,3 +164,34 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.2230815
   m_Center: {x: -0.0269804, y: 0.53765696, z: 0.0030789077}
+--- !u!114 &573473361035252505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2152458527200414033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 747b803c8fe68ec4db9a0c86fb2ad54f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoalController
+  destroyEffect: {fileID: 22985309155431266, guid: 4d70f1474dd2df44fb0cab390220c661, type: 3}
+  resource: 5
+  resourceStore: 100
+  oneHitResource: 20
+--- !u!114 &4692841775043317109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2152458527200414033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f2fbede1a7e6348af73305104c7ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Targetable
+  type: {fileID: 11400000, guid: 0d66eac69121ae643be02e028106d2be, type: 2}
+  weightOffset: 0
+  capacity: 2

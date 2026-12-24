@@ -42,11 +42,13 @@ public class BuildService
 
     public bool CanAfford(Ghost ghost) => wallet.Current >= ghost.requiredResources;
 
+    // Changing one's mind: the ghost already in hand gives way to the new one.
     public void Pick(Ghost prefab)
     {
-        if (Current != null || !CanAfford(prefab))
+        if (!CanAfford(prefab))
             return;
 
+        Cancel();
         Current = placer.SpawnGhost(prefab);
         gridPrefab = prefab.prefab.GetComponent<GridBuilding>();
         quarterTurns = 0;

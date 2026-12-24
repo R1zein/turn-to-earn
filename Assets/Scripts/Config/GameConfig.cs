@@ -125,6 +125,8 @@ public class GameConfig : ScriptableObject
 
     public float SunriseHour => dawnPeriod.periodStart;
     public float SunsetHour => duskPeriod.periodEnd;
+    // From the start of dusk to the end of dawn: torches burn.
+    public bool IsDark(float hour) => hour >= duskPeriod.periodStart || hour < dawnPeriod.periodEnd;
     public Material DaySkybox => daySkybox;
     public Material NightSkybox => nightSkybox;
     public float NoonSunElevation => noonSunElevation;

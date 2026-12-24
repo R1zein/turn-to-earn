@@ -1,22 +1,4 @@
-using UnityEngine;
-
 public class TreeController : ResourceController
 {
-
-    public override void TakeHit()
-    {
-        if (resourceStore <= 0)
-        {
-            Death();    
-        }
-        else
-        {
-            resourceStore -= oneHitResource;
-            wallet.Add(new AllResources(0, oneHitResource, 0, 0));
-            if (resourceStore <= 0)
-            {
-                Death();
-            }
-        }
-    }
+    protected override ResourceKind Kind => ResourceKind.Wood;
 }

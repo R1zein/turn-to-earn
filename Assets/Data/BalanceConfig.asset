@@ -1,0 +1,659 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ede4212cb3f0c8246b8ec30f8055e6aa, type: 3}
+  m_Name: BalanceConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BalanceConfig
+  startResources:
+    iron: 0
+    tree: 40
+    ore: 20
+    gold: 0
+    copper: 0
+    coal: 0
+    ironIngot: 0
+    copperIngot: 0
+    goldIngot: 0
+  baseCapacity:
+    iron: 100
+    tree: 200
+    ore: 200
+    gold: 60
+    copper: 100
+    coal: 100
+    ironIngot: 60
+    copperIngot: 60
+    goldIngot: 30
+  nodeRespawnSeconds: 120
+  recipes:
+  - Station: 0
+    Title: STONE PICKAXE
+    Description: Mines iron and copper, faster than the wooden one.
+    Icon: {fileID: 21300000, guid: 169af607ff169774597007df6c25ac33, type: 3}
+    Price:
+      iron: 0
+      tree: 40
+      ore: 40
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 6
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 1
+    ToolTier: 1
+  - Station: 0
+    Title: STONE AXE
+    Description: Fells trees twice as fast.
+    Icon: {fileID: 21300000, guid: b961cefbf1cf3964292040a02a3274a3, type: 3}
+    Price:
+      iron: 0
+      tree: 40
+      ore: 40
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 6
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 2
+    ToolTier: 1
+  - Station: 0
+    Title: STONE SWORD
+    Description: Hits harder.
+    Icon: {fileID: 21300000, guid: 9391f96a08724cb41b60fb2e1a08a186, type: 3}
+    Price:
+      iron: 0
+      tree: 30
+      ore: 50
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 6
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 0
+    ToolTier: 1
+  - Station: 0
+    Title: STONE HAMMER
+    Description: Mends more with each hit.
+    Icon: {fileID: 21300000, guid: bec072d0c196dba4594d0e71f1fe3b77, type: 3}
+    Price:
+      iron: 0
+      tree: 50
+      ore: 40
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 6
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 3
+    ToolTier: 1
+  - Station: 0
+    Title: IRON PICKAXE
+    Description: Mines gold.
+    Icon: {fileID: 21300000, guid: 8cf3c4f29ee600c4f99544a14a7ae4f3, type: 3}
+    Price:
+      iron: 0
+      tree: 40
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 15
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 12
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 1
+    ToolTier: 2
+  - Station: 0
+    Title: IRON AXE
+    Description: The fastest way to get wood.
+    Icon: {fileID: 21300000, guid: edfe5ab7c6892704c986fa728b446a8b, type: 3}
+    Price:
+      iron: 0
+      tree: 40
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 12
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 12
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 2
+    ToolTier: 2
+  - Station: 0
+    Title: IRON SWORD
+    Description: A serious blade.
+    Icon: {fileID: 21300000, guid: b5b34600f2ff0d94c902178a3d79b1e4, type: 3}
+    Price:
+      iron: 0
+      tree: 20
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 20
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 12
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 0
+    ToolTier: 2
+  - Station: 0
+    Title: IRON HAMMER
+    Description: Mends walls in a few hits.
+    Icon: {fileID: 21300000, guid: 0a4f219d8995ea442aabfe3272a18f39, type: 3}
+    Price:
+      iron: 0
+      tree: 40
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 15
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 12
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 3
+    ToolTier: 2
+  - Station: 0
+    Title: MAGIC SWORD
+    Description: The best blade there is.
+    Icon: {fileID: 21300000, guid: 719c2201c2f5f6c4aafffaeb5abdf5f9, type: 3}
+    Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 20
+      copperIngot: 10
+      goldIngot: 10
+    Seconds: 20
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 1
+    Tool: 0
+    ToolTier: 3
+  - Station: 1
+    Title: CHARCOAL
+    Description: Fuel for smelting, burnt from wood.
+    Icon: {fileID: 21300000, guid: d94c17170cbad284681117e033f9a30a, type: 3}
+    Price:
+      iron: 0
+      tree: 20
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 4
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 10
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 0
+    Tool: 0
+    ToolTier: 0
+  - Station: 1
+    Title: IRON INGOTS
+    Description: Smelted from iron ore.
+    Icon: {fileID: 21300000, guid: 26a7f108ea188c6448584885c0918b60, type: 3}
+    Price:
+      iron: 20
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 5
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 6
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 5
+      copperIngot: 0
+      goldIngot: 0
+    MakesTool: 0
+    Tool: 0
+    ToolTier: 0
+  - Station: 1
+    Title: COPPER INGOTS
+    Description: Smelted from copper ore.
+    Icon: {fileID: 21300000, guid: 95b0958e34388e448b16c288ab0610b6, type: 3}
+    Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 20
+      coal: 5
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 5
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 5
+      goldIngot: 0
+    MakesTool: 0
+    Tool: 0
+    ToolTier: 0
+  - Station: 1
+    Title: GOLD INGOTS
+    Description: Smelted from gold ore.
+    Icon: {fileID: 21300000, guid: 47a55c43934489d4fb830996cfb5b279, type: 3}
+    Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 20
+      copper: 0
+      coal: 10
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Seconds: 8
+    Output:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 5
+    MakesTool: 0
+    Tool: 0
+    ToolTier: 0
+  craftQueueSize: 5
+  toolTiers:
+  - Kind: 0
+    Title: WOODEN SWORD
+    Icon: {fileID: 21300000, guid: 0e258d2ede1740d4b8440555ecd92074, type: 3}
+    Damage: 25
+    Yield: 1
+    Mines: 
+    Repair: 0
+  - Kind: 0
+    Title: STONE SWORD
+    Icon: {fileID: 21300000, guid: 9391f96a08724cb41b60fb2e1a08a186, type: 3}
+    Damage: 34
+    Yield: 1
+    Mines: 
+    Repair: 0
+  - Kind: 0
+    Title: IRON SWORD
+    Icon: {fileID: 21300000, guid: b5b34600f2ff0d94c902178a3d79b1e4, type: 3}
+    Damage: 50
+    Yield: 1
+    Mines: 
+    Repair: 0
+  - Kind: 0
+    Title: MAGIC SWORD
+    Icon: {fileID: 21300000, guid: 719c2201c2f5f6c4aafffaeb5abdf5f9, type: 3}
+    Damage: 75
+    Yield: 1
+    Mines: 
+    Repair: 0
+  - Kind: 1
+    Title: WOODEN PICKAXE
+    Icon: {fileID: 21300000, guid: 38d4ae0ab8a36b54293a4a37f6cca764, type: 3}
+    Damage: 0
+    Yield: 0.5
+    Mines: 0000000005000000
+    Repair: 0
+  - Kind: 1
+    Title: STONE PICKAXE
+    Icon: {fileID: 21300000, guid: 169af607ff169774597007df6c25ac33, type: 3}
+    Damage: 0
+    Yield: 1
+    Mines: 00000000050000000300000004000000
+    Repair: 0
+  - Kind: 1
+    Title: IRON PICKAXE
+    Icon: {fileID: 21300000, guid: 8cf3c4f29ee600c4f99544a14a7ae4f3, type: 3}
+    Damage: 0
+    Yield: 1.75
+    Mines: 0000000005000000030000000400000002000000
+    Repair: 0
+  - Kind: 2
+    Title: WOODEN AXE
+    Icon: {fileID: 21300000, guid: a98de4d487f7d99429e49fed657c949d, type: 3}
+    Damage: 0
+    Yield: 0.5
+    Mines: 01000000
+    Repair: 0
+  - Kind: 2
+    Title: STONE AXE
+    Icon: {fileID: 21300000, guid: b961cefbf1cf3964292040a02a3274a3, type: 3}
+    Damage: 0
+    Yield: 1
+    Mines: 01000000
+    Repair: 0
+  - Kind: 2
+    Title: IRON AXE
+    Icon: {fileID: 21300000, guid: edfe5ab7c6892704c986fa728b446a8b, type: 3}
+    Damage: 0
+    Yield: 1.75
+    Mines: 01000000
+    Repair: 0
+  - Kind: 3
+    Title: WOODEN HAMMER
+    Icon: {fileID: 21300000, guid: 54b751665665c7041aa2d99795771afb, type: 3}
+    Damage: 0
+    Yield: 1
+    Mines: 
+    Repair: 40
+  - Kind: 3
+    Title: STONE HAMMER
+    Icon: {fileID: 21300000, guid: bec072d0c196dba4594d0e71f1fe3b77, type: 3}
+    Damage: 0
+    Yield: 1
+    Mines: 
+    Repair: 100
+  - Kind: 3
+    Title: IRON HAMMER
+    Icon: {fileID: 21300000, guid: 0a4f219d8995ea442aabfe3272a18f39, type: 3}
+    Damage: 0
+    Yield: 1
+    Mines: 
+    Repair: 200
+  storageLevels:
+  - Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Capacity:
+      iron: 100
+      tree: 200
+      ore: 200
+      gold: 40
+      copper: 100
+      coal: 100
+      ironIngot: 40
+      copperIngot: 40
+      goldIngot: 20
+  - Price:
+      iron: 0
+      tree: 200
+      ore: 200
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 10
+      copperIngot: 0
+      goldIngot: 0
+    Capacity:
+      iron: 250
+      tree: 450
+      ore: 450
+      gold: 100
+      copper: 250
+      coal: 250
+      ironIngot: 100
+      copperIngot: 100
+      goldIngot: 50
+  - Price:
+      iron: 0
+      tree: 400
+      ore: 400
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 40
+      copperIngot: 30
+      goldIngot: 0
+    Capacity:
+      iron: 500
+      tree: 900
+      ore: 900
+      gold: 250
+      copper: 500
+      coal: 500
+      ironIngot: 250
+      copperIngot: 250
+      goldIngot: 120
+  minerLevels:
+  - Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Yield: 0.25
+    Damage: 1
+    Health: 1
+  - Price:
+      iron: 0
+      tree: 80
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 25
+      copperIngot: 15
+      goldIngot: 0
+    Yield: 0.4
+    Damage: 1
+    Health: 1.3
+  - Price:
+      iron: 0
+      tree: 150
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 50
+      copperIngot: 40
+      goldIngot: 10
+    Yield: 0.65
+    Damage: 1
+    Health: 1.7
+  defenderLevels:
+  - Price:
+      iron: 0
+      tree: 0
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 0
+      copperIngot: 0
+      goldIngot: 0
+    Yield: 1
+    Damage: 1
+    Health: 1
+  - Price:
+      iron: 0
+      tree: 80
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 30
+      copperIngot: 15
+      goldIngot: 0
+    Yield: 1
+    Damage: 1.4
+    Health: 1.4
+  - Price:
+      iron: 0
+      tree: 150
+      ore: 0
+      gold: 0
+      copper: 0
+      coal: 0
+      ironIngot: 55
+      copperIngot: 45
+      goldIngot: 10
+    Yield: 1
+    Damage: 2
+    Health: 2
+  maxMiners: 6
+  maxDefenders: 6
+  enemyHealthPerWave: 0.12
+  enemyDamagePerWave: 0.06
+  killReward:
+    iron: 0
+    tree: 0
+    ore: 0
+    gold: 1
+    copper: 0
+    coal: 0
+    ironIngot: 0
+    copperIngot: 0
+    goldIngot: 0
+  waveReward:
+    iron: 0
+    tree: 0
+    ore: 0
+    gold: 0
+    copper: 0
+    coal: 0
+    ironIngot: 3
+    copperIngot: 2
+    goldIngot: 0
+  rubbleLifetime: 90

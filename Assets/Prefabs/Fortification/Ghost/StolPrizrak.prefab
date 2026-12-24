@@ -62,6 +62,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -83,9 +85,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &2503471276032044132
 MonoBehaviour:
@@ -102,6 +106,11 @@ MonoBehaviour:
   prefab: {fileID: 4456711033581844889, guid: 014f8e4ab9f0b844c97a5e020d62fc67, type: 3}
   requiredResources:
     iron: 0
-    tree: 0
+    tree: 60
     ore: 0
     gold: 0
+    copper: 0
+    coal: 0
+    ironIngot: 0
+    copperIngot: 0
+    goldIngot: 0

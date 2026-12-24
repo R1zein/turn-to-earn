@@ -14,7 +14,7 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
 
     private readonly List<Action> unsubscribe = new List<Action>();
     private readonly List<(Button card, string partName)> partCards = new List<(Button, string)>();
-    private readonly List<(Label price, FortificationOption option)> sites = new List<(Label, FortificationOption)>();
+    private readonly List<(Button card, FortificationOption option)> siteCards = new List<(Button, FortificationOption)>();
     private VisualElement fortificationList, partList;
     private Button back;
     private Label hint;
@@ -34,14 +34,14 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         foreach (FortificationOption option in config.FortificationOptions)
         {
             string id = option.Id;
-            Button card = cards.Add(fortificationList, option.Title, option.Icon, new AllResources(),
+            Button card = cards.Add(fortificationList, option.Title, option.Icon,
                 () => SelectSite(id), unsubscribe);
-            sites.Add((card.Q<Label>("Price"), option));
+            siteCards.Add((card, option));
         }
         foreach (FortificationPartOption option in config.FortificationParts)
         {
             string partName = option.PartName;
-            Button card = cards.Add(partList, option.Title, option.Icon, new AllResources(),
+            Button card = cards.Add(partList, option.Title, option.Icon,
                 () => BuildPart(partName), unsubscribe);
             partCards.Add((card, partName));
         }
@@ -68,9 +68,9 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         partList.EnableInClassList("hidden", !isChosen);
         back.EnableInClassList("hidden", !isChosen);
         hint.text = "CHOOSE A BASE";
-        foreach (var (price, option) in sites)
+        foreach (var (card, option) in siteCards)
         {
-            price.text = fortifications.IsBuilt(option.Id) ? "OPEN" : "BUILD FREE";
+            cards.ShowStatus(card, fortifications.IsBuilt(option.Id) ? "OPEN" : "BUILD FREE");
             if (isChosen && option.Id == fortifications.Current.ID)
                 hint.text = option.Title;
         }
@@ -102,7 +102,7 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         {
             bool isBuilt = fortifications.IsPartBuilt(partName);
             card.SetEnabled(!isBuilt);
-            card.Q<Label>("Price").text = isBuilt ? "BUILT" : "FREE";
+            cards.ShowStatus(card, isBuilt ? "BUILT" : "FREE");
         }
     }
 }

@@ -8,6 +8,9 @@ public sealed class NightCreature : Enemy
 
     [SerializeField] private Attack attack;
     [SerializeField] private float damage;
+    [SerializeField] private float poisonDamage;
+    [SerializeField] private float stunDuration;
+    public float DamageMultiplier { get; set; } = 1f;
     [SerializeField] private float impactTime;
     [SerializeField] private float attackDuration;
     [SerializeField] private float recovery;
@@ -53,7 +56,10 @@ public sealed class NightCreature : Enemy
                 if (!fired && elapsed >= impactTime)
                 {
                     fired = true;
-                    victim.Health.TakeDamage(damage);
+                    StatsHandler health = victim.Health;
+                    health.TakeDamage(damage * DamageMultiplier);
+                    if (health.TryGetComponent(out Player player))
+                        player.Stun(stunDuration);
                 }
                 beam.enabled = elapsed < impactTime + 0.18f;
                 beam.widthMultiplier = fired ? 0.095f : 0.012f;
@@ -96,7 +102,14 @@ public sealed class NightCreature : Enemy
             if (target == null || !target.IsAvailable || target.Faction is not (Fraction.Player or Fraction.Friendly)
                 || !struck.Add(target.Health) || !sight.CanSee(transform, AimPoint, target))
                 continue;
-            target.Health.TakeDamage(damage);
+            StatsHandler health = target.Health;
+            if (health.TryGetComponent(out Player player))
+            {
+                health.TakeDamage(damage * DamageMultiplier);
+                player.Poison(poisonDamage * DamageMultiplier);
+            }
+            else
+                health.TakeDamage((damage + 5f * poisonDamage) * DamageMultiplier);
         }
         Health.TakeDamage(Health.currHP);
     }

@@ -29,6 +29,17 @@ public class TowerMount : MonoBehaviour
         Changed?.Invoke();
     }
 
+    // Hands the weapon over to the tower this one is being upgraded into.
+    public void MoveWeaponTo(TowerMount other)
+    {
+        Structure moved = weapon;
+        AllResources cost = installedCost;
+        Detach();
+        moved.transform.SetPositionAndRotation(other.socket.position, other.socket.rotation);
+        other.Install(moved, cost);
+        Changed?.Invoke();
+    }
+
     public void RemoveWeapon()
     {
         Structure removed = weapon;

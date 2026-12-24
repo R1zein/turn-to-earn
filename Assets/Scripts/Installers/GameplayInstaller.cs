@@ -22,7 +22,8 @@ public abstract class GameplayInstaller : MonoInstaller
         Container.Bind<UIDocument>().FromComponentInHierarchy().AsSingle();
         Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
 
-        Container.Bind<ResourceWallet>().AsSingle();
+        Container.BindInterfacesAndSelfTo<ResourceWallet>().AsSingle();
+        Container.Bind<Notices>().AsSingle();
 
         // Bodies add themselves to these in OnEnable, before any Initialize.
         Container.BindInterfacesAndSelfTo<TargetingService>().AsSingle();

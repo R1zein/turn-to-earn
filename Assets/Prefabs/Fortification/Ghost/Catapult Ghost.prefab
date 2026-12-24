@@ -202,10 +202,14 @@ MonoBehaviour:
   prefab: {fileID: 5614502376779998336, guid: 5f8562e108bbc004f982fbed9c42ecac, type: 3}
   requiredResources:
     iron: 0
-    tree: 40
-    ore: 15
+    tree: 80
+    ore: 40
     gold: 0
     copper: 0
+    coal: 0
+    ironIngot: 5
+    copperIngot: 0
+    goldIngot: 0
 --- !u!1001 &6093073328778712467
 PrefabInstance:
   m_ObjectHideFlags: 0

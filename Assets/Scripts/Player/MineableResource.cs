@@ -1,4 +1,4 @@
-﻿public enum MineableResource
+public enum MineableResource
 {
-    Stones, Wood, Gold, Iron, Copper   // new values only at the end: prefabs store the number
+    Stones, Wood, Gold, Iron, Copper, Coal   // new values only at the end: prefabs store the number
 }

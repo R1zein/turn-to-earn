@@ -187,7 +187,8 @@ MonoBehaviour:
     gold: 0
     copper: 0
   attack: 0
-  damage: 45
+  damage: 20
+  poisonDamage: 5
   impactTime: 1.2
   attackDuration: 2.04
   recovery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 544846e796b446f4ea57a1481e926dad, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::GameConfig
-  secondsPerHour: 20
+  secondsPerHour: 30
   startHour: 7
   dayPeriods:
   - {fileID: 11400000, guid: 0ab5279f553721d4ea61e210a72e23ce, type: 2}
@@ -316,7 +316,7 @@ MonoBehaviour:
   nightCreatures:
   - {fileID: 1514559672150606570, guid: 04626850787b02144bd3d23a786a53e8, type: 3}
   - {fileID: 7758752010894096701, guid: 3775ccd955f9f984494394c25972624c, type: 3}
-  waveBaseCount: 5
+  waveBaseCount: 1
   waveSpawnInterval: 1
   spiderEnemy: {fileID: 54674587218716006, guid: 703eb41ae91721c45b46e3464dba8ad8, type: 3}
   spiderFirstWave: 3
@@ -365,6 +365,38 @@ MonoBehaviour:
   - Ghost: {fileID: 1198461986808790986, guid: 04746db1d52350c41b4257e9b0fb6f69, type: 3}
     Title: CATAPULT
     Icon: {fileID: 21300000, guid: 4a6a296cf78b45c40becfa363cccc318, type: 3}
+    Category: 1
+  - Ghost: {fileID: 3596760209780777290, guid: b6ad2e3aa7ee49e4daa56c08fff86ad6, type: 3}
+    Title: WORKBENCH
+    Icon: {fileID: 21300000, guid: 61cb8b4be53c0c24cbc3f694a581986d, type: 3}
+    Category: 2
+  - Ghost: {fileID: 2822029691130383146, guid: 34003d4701ee6004eafacab999ac2deb, type: 3}
+    Title: STORAGE
+    Icon: {fileID: 21300000, guid: e6a79b507947a3744b92ddbfb9335464, type: 3}
+    Category: 2
+  - Ghost: {fileID: 4913862866240344114, guid: e1a3e46231f255b48a7d8091e384bb7a, type: 3}
+    Title: SPIKE BARRICADE
+    Icon: {fileID: 21300000, guid: e754010f980d8d04fa24701107296a2b, type: 3}
+    Category: 1
+  - Ghost: {fileID: 7490543187641972895, guid: 9c3191545cc7a3945837fc3249bf95ee, type: 3}
+    Title: SPIKE TRAP
+    Icon: {fileID: 21300000, guid: ebd12a4b6552089429d847480fa38b65, type: 3}
+    Category: 1
+  - Ghost: {fileID: 5415604187551195495, guid: 2143d9dc3bf68da489c9e6055669384a, type: 3}
+    Title: TORCH
+    Icon: {fileID: 21300000, guid: 95357e350ae06c74284eb7f8902a6107, type: 3}
+    Category: 0
+  - Ghost: {fileID: 1603997949058740497, guid: afd8fcb94a958f74486a5d2123985214, type: 3}
+    Title: BRAZIER
+    Icon: {fileID: 21300000, guid: 7fedc195623c2b44c8c18d474dc36004, type: 3}
+    Category: 0
+  - Ghost: {fileID: 7375692156523140579, guid: 95966f18c0247f14a94d7b32b85dd02e, type: 3}
+    Title: CAMPFIRE
+    Icon: {fileID: 21300000, guid: ab4f148856e425b4b910a157e9f088aa, type: 3}
+    Category: 2
+  - Ghost: {fileID: 9159179001326244320, guid: bf5eeb0e46a1d974f973d50fdf8d0703, type: 3}
+    Title: ALARM BELL
+    Icon: {fileID: 21300000, guid: e5a68b76dd2867649b67d51512036bd7, type: 3}
     Category: 1
   fortificationOptions:
   - Id: Beach

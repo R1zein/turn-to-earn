@@ -13,7 +13,9 @@ public class EnemySpawner
     public Enemy Spawn(Enemy prefab, Vector3 position, Quaternion rotation) =>
         container.InstantiatePrefabForComponent<Enemy>(prefab, position, rotation, null);
 
-    public void SpawnFromPortal(Enemy prefab, Portal portal)
+    // The multipliers are how much tougher than its prefab the enemy is.
+    // Null when there is no NavMesh to stand on.
+    public Enemy SpawnFromPortal(Enemy prefab, Portal portal, float health, float damage)
     {
         Vector3 position = portal.SpawnPosition;
         NPCMotor motor = prefab.GetComponent<NPCMotor>();
@@ -27,22 +29,26 @@ public class EnemySpawner
 
             float offset = Vector3.ProjectOnPlane(hit.position - position, Vector3.up).sqrMagnitude;
             if (offset is >= 1f and <= 9f)
-            {
-                SpawnAtPortal(prefab, portal, hit.position);
-                return;
-            }
+                return SpawnAtPortal(prefab, portal, hit.position, health, damage);
         }
 
         if (motor.TrySample(position, 6f, out hit))
-            SpawnAtPortal(prefab, portal, hit.position);
-        else
-            Debug.LogWarning($"No NavMesh near enemy portal at {position}");
+            return SpawnAtPortal(prefab, portal, hit.position, health, damage);
+
+        Debug.LogWarning($"No NavMesh near enemy portal at {position}");
+        return null;
     }
 
-    private void SpawnAtPortal(Enemy prefab, Portal portal, Vector3 point)
+    private Enemy SpawnAtPortal(Enemy prefab, Portal portal, Vector3 point, float health, float damage)
     {
         Enemy enemy = Spawn(prefab, point);
+        enemy.Health.ScaleMax(health);
+        if (enemy is NightCreature creature)
+            creature.DamageMultiplier = damage;
+        foreach (DamageDealer dealer in enemy.GetComponentsInChildren<DamageDealer>(true))
+            dealer.Multiplier = damage;
         if (portal.ApproachPoint is Vector3 waypoint)
             enemy.GetComponent<NPCMotor>().SetPortalExit(waypoint);
+        return enemy;
     }
 }

@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../MainStyle.uss" />
+    <!-- One short message at the top of the screen (Notices) -->
+    <ui:Label name="NoticeText" text="STORAGE IS FULL" picking-mode="Ignore" class="bg-surface frame text-accent text-sm tracking" style="padding: 8px 20px; margin-bottom: 8px;" />
+</ui:UXML>

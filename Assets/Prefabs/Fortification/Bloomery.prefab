@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 2825155697075325977}
   - component: {fileID: 8838645293576005353}
   - component: {fileID: 5991095217526027556}
+  - component: {fileID: 6172846411141166583}
   m_Layer: 0
   m_Name: Bloomery
   m_TagString: Untagged
@@ -363,6 +364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06adf92a94880284f8881be14fbb2d50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Building
+  rubble: {fileID: 0}
   audioClips:
   - {fileID: 8300000, guid: d514bb015fc2958498dd562dacf301a5, type: 3}
   - {fileID: 8300000, guid: 17b850df68d92b84fb8a7530ec8b706f, type: 3}
@@ -413,3 +415,18 @@ MonoBehaviour:
   type: {fileID: 11400000, guid: bc4899c93686ddc4fa03366f032c8647, type: 2}
   weightOffset: 0
   capacity: 4
+--- !u!114 &6172846411141166583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5556755178480298614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74b6f86e84953614dabe6ba0420257b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraftStation
+  kind: 1
+  workEffects:
+  - {fileID: 859934402448985014}

@@ -1,19 +1,19 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Zenject;
 
-
-
+// A tool that swings on attack: the swing's animation event mines the node in front of
+// it. What it can mine, how much a hit gives and how hard a blade hurts come from the
+// tier the player has (Equipment), not from the prefab.
 public class ToolController : MonoBehaviour
 {
     private Animator animator;
     private SoundController soundController;
-    [SerializeField, FormerlySerializedAs("mineableResourses")]
-    private List<MineableResource> mineableResources = new List<MineableResource>();
+    [SerializeField] private ToolKind kind;
 
     [Inject] private InputService input;
     [Inject] private Camera aimCamera;
+    [Inject] private Equipment equipment;
+    [Inject] private Notices notices;
 
     private void Awake()
     {
@@ -25,6 +25,9 @@ public class ToolController : MonoBehaviour
     private void OnEnable()
     {
         input.OnAttack += Swing;
+        // Only a sword has these.
+        foreach (DamageDealer blade in GetComponentsInChildren<DamageDealer>(true))
+            blade.SetDamage(equipment.Tier(kind).Damage);
     }
 
     private void OnDisable()
@@ -47,17 +50,22 @@ public class ToolController : MonoBehaviour
         if (Physics.Raycast(screenRay, out hit, 1.5f, Physics.DefaultRaycastLayers & ~LayerMask.GetMask("Viewmodel"), QueryTriggerInteraction.Ignore))
         {
             ResourceController resourceController = hit.collider.gameObject.GetComponentInParent<ResourceController>();
-            if (resourceController != null )
-            {
-                foreach (var resource in mineableResources)
-                {
-                    if (resource == resourceController.resource)
-                    {
-                        resourceController.TakeHit();
-                        soundController.PlayMiningSound();
-                    }
-                }
-            }
+            if (resourceController != null)
+                Mine(resourceController);
+        }
+    }
+
+    // A wrong tool says nothing; the right one of too low a tier says what is missing.
+    private void Mine(ResourceController node)
+    {
+        if (equipment.NeedsBetter(kind, node.resource))
+            notices.Show("NEEDS A BETTER " + kind.ToString().ToUpperInvariant());
+        else if (equipment.CanMine(kind, node.resource))
+        {
+            if (node.TakeHit(equipment.Tier(kind).Yield))
+                soundController.PlayMiningSound();
+            else
+                notices.Show("STORAGE IS FULL");
         }
     }
 }

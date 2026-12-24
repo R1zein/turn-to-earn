@@ -9,6 +9,9 @@ public class Gate : MonoBehaviour
 
     [Inject] private InputService input;
 
+    public bool IsOpen => isGateOpen;
+    public bool CanToggle => withInZone && !animation.isPlaying;
+
     private void OnEnable()
     {
         input.OnInteract += Toggle;
@@ -35,7 +38,7 @@ public class Gate : MonoBehaviour
 
     private void Toggle()
     {
-        if (!withInZone || animation.isPlaying)
+        if (!CanToggle)
             return;
 
         if (isGateOpen == false)

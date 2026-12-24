@@ -8,6 +8,7 @@ using Zenject;
 // Esc/Tab closes. The card under the mouse is described at the bottom: price, size in
 // cells, health. A card the wallet cannot pay for is faded but still answers the mouse,
 // so hovering it shows what is missing. Rules are BuildService's.
+// With a ghost in hand, another card swaps it and CANCEL BUILDING puts it away.
 // DISMANTLE in the header starts dismantling; while that is on, Tab stops it instead of opening.
 public class BuildPanelController : IInitializable, IDisposable
 {
@@ -25,7 +26,7 @@ public class BuildPanelController : IInitializable, IDisposable
     private readonly Dictionary<BuildCategory, Button> tabs = new Dictionary<BuildCategory, Button>();
     private VisualElement panel, walletMarks, detail, detailIcon, detailPrice;
     private Label detailTitle, detailSize, detailHealth, detailHint;
-    private Button lit;
+    private Button lit, cancelBuild;
     private BuildOption described;
     private bool isOpen;
 
@@ -56,6 +57,10 @@ public class BuildPanelController : IInitializable, IDisposable
 
         panel.Q("DismantleIcon").style.backgroundImage = new StyleBackground(config.DismantleIcon);
         Subscribe(panel.Q<Button>("DismantleButton"), StartDismantling);
+
+        Subscribe(panel.Q<Button>("CloseButton"), Hide);
+        cancelBuild = panel.Q<Button>("CancelBuildButton");
+        Subscribe(cancelBuild, CancelBuilding);
 
         input.OnBuildMenu += Show;
         input.OnUiClose += Hide;
@@ -99,6 +104,7 @@ public class BuildPanelController : IInitializable, IDisposable
         }
 
         isOpen = true;
+        cancelBuild.EnableInClassList("hidden", buildService.Current == null);
         Refresh();
         panel.RemoveFromClassList("hidden");
         input.PushMode(InputMode.Ui);
@@ -190,6 +196,12 @@ public class BuildPanelController : IInitializable, IDisposable
         detailHint.EnableInClassList("heavy", canAfford);
         detailHint.EnableInClassList("text-hot", !canAfford);
         marks.Show(detailPrice, ghost.requiredResources, wallet.Current, isPrice: true);
+    }
+
+    private void CancelBuilding()
+    {
+        buildService.Cancel();
+        Hide();
     }
 
     private void StartDismantling()

@@ -189,6 +189,7 @@ MonoBehaviour:
     copper: 0
   attack: 1
   damage: 14
+  stunDuration: 1.2
   impactTime: 1.81
   attackDuration: 2.34
   recovery: 0.85

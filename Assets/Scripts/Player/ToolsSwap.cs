@@ -1,32 +1,49 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Zenject;
 
-// The tool in hand: the number keys pick from `tools` in order, 1 is the first.
-// A key past the end of the list does nothing.
+// Models of one tool, from the starting tier to the best.
+[Serializable]
+public class ToolModels
+{
+    public GameObject[] tiers;
+}
+
+// The tool in hand: the number keys pick a slot, 1 is the first; a key past the last
+// one does nothing. A slot shows the model of the tier the player has (Equipment).
 public class ToolsSwap : MonoBehaviour
 {
-    public GameObject[] tools;
+    [Tooltip("In the order of ToolKind: sword, pickaxe, axe, hammer")]
+    [SerializeField] private ToolModels[] slots;
     private int toolIndex;
     private Camera worldCamera;
     private Camera toolCamera;
 
     [Inject] private InputService input;
+    [Inject] private Equipment equipment;
+
+    public event Action OnToolChanged;
+
+    public int ToolIndex => toolIndex;
 
     private void Start()
     {
         worldCamera = GetComponent<Camera>();
         int viewmodelLayer = LayerMask.NameToLayer("Viewmodel");
         CreateToolCamera(1 << viewmodelLayer);
-        foreach (GameObject tool in tools)
+        foreach (ToolModels slot in slots)
         {
-            foreach (Renderer part in tool.GetComponentsInChildren<Renderer>(true))
+            foreach (GameObject tool in slot.tiers)
             {
-                part.gameObject.layer = viewmodelLayer;
-                part.shadowCastingMode = ShadowCastingMode.Off;
+                foreach (Renderer part in tool.GetComponentsInChildren<Renderer>(true))
+                {
+                    part.gameObject.layer = viewmodelLayer;
+                    part.shadowCastingMode = ShadowCastingMode.Off;
+                }
             }
-            tool.SetActive(false);
+            PutAway(slot);
         }
         Equip();
     }
@@ -50,26 +67,45 @@ public class ToolsSwap : MonoBehaviour
     private void OnEnable()
     {
         input.OnToolSlot += Select;
+        equipment.OnChanged += OnTierChanged;
     }
 
     private void OnDisable()
     {
         input.OnToolSlot -= Select;
+        equipment.OnChanged -= OnTierChanged;
     }
 
     private void Select(int slot)
     {
-        if (slot < 0 || slot >= tools.Length || toolIndex == slot)
+        if (slot < 0 || slot >= slots.Length || toolIndex == slot)
             return;
 
-        tools[toolIndex].SetActive(false);
+        PutAway(slots[toolIndex]);
         toolIndex = slot;
         Equip();
+        OnToolChanged?.Invoke();
+    }
+
+    // A better one was crafted: the model in hand is replaced at once.
+    private void OnTierChanged(ToolKind kind)
+    {
+        if ((int)kind != toolIndex)
+            return;
+
+        PutAway(slots[toolIndex]);
+        Equip();
+    }
+
+    private static void PutAway(ToolModels slot)
+    {
+        foreach (GameObject tool in slot.tiers)
+            tool.SetActive(false);
     }
 
     private void Equip()
     {
-        GameObject tool = tools[toolIndex];
+        GameObject tool = slots[toolIndex].tiers[equipment.Level((ToolKind)toolIndex)];
         tool.SetActive(true);
         if (tool.TryGetComponent(out Animator animator))
         {

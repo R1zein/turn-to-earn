@@ -1,46 +1,90 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="MainStyle.uss" />
+    <ui:Template name="Notice" src="Templates/Notice.uxml" />
     <ui:VisualElement name="Hud" picking-mode="Ignore" class="fill">
-        <!-- Crosshair -->
-        <ui:VisualElement picking-mode="Ignore" class="bg-accent round" style="position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 6px; height: 6px;" />
+        <!-- Crosshair: the dark rim keeps it visible over bright water and sky -->
+        <ui:VisualElement picking-mode="Ignore" class="bg-accent round" style="position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 10px; height: 10px; border-width: 2px; border-color: rgba(0, 0, 0, 0.65);" />
 
-        <!-- Resources, top left -->
-        <ui:VisualElement picking-mode="Ignore" class="bg-surface frame frame-lit-left" style="position: absolute; left: 40px; top: 40px; width: 340px; padding: 12px 14px 14px 14px;">
-            <ui:VisualElement picking-mode="Ignore" class="row divider-bottom" style="align-items: center; margin-bottom: 10px; padding-bottom: 6px;">
-                <ui:Label text="RESOURCES" picking-mode="Ignore" class="text-accent text-md bold tracking-wide" />
-                <ui:VisualElement picking-mode="Ignore" class="bg-hot" style="width: 8px; height: 8px;" />
+        <!-- What E does to the aimed structure, right under the crosshair -->
+        <ui:VisualElement name="StructureHint" picking-mode="Ignore" class="hidden bg-surface frame" style="position: absolute; top: 50%; left: 50%; translate: -50% 0; margin-top: 44px; padding: 6px 16px 6px 8px; border-radius: 10px; flex-direction: row; align-items: center;">
+            <ui:VisualElement picking-mode="Ignore" class="center outline-accent" style="width: 38px; height: 38px; margin-right: 12px; border-width: 2px; border-radius: 8px;">
+                <ui:Label text="E" picking-mode="Ignore" class="text-accent text-sm bold" />
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="row" style="align-items: flex-end; margin-bottom: 6px;">
-                <ui:Label text="STONE" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
-                <ui:Label name="StoneValue" text="0" picking-mode="Ignore" class="text-accent text-lg bold" />
+            <ui:Label name="StructureHintText" text="MODIFY" picking-mode="Ignore" class="text-accent text-sm tracking" />
+        </ui:VisualElement>
+
+        <!-- Resources, top left: what there is of what fits. Narrow enough to stay clear of
+             the build menu; the icons are the ones prices use (ResourceMarks), in the same
+             order. Coal and ingots appear with the first one. -->
+        <ui:VisualElement picking-mode="Ignore" class="bg-surface frame frame-lit-left" style="position: absolute; left: 40px; top: 40px; width: 210px; padding: 8px 14px;">
+            <ui:VisualElement name="WoodRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-wood" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="row" style="align-items: flex-end; margin-bottom: 6px;">
-                <ui:Label text="WOOD" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
-                <ui:Label name="WoodValue" text="0" picking-mode="Ignore" class="text-accent text-lg bold" />
+            <ui:VisualElement name="StoneRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-stone" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="row" style="align-items: flex-end; margin-bottom: 6px;">
-                <ui:Label text="IRON" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
-                <ui:Label name="IronValue" text="0" picking-mode="Ignore" class="text-accent text-lg bold" />
+            <ui:VisualElement name="IronRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-iron" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="row" style="align-items: flex-end; margin-bottom: 6px;">
-                <ui:Label text="COPPER" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
-                <ui:Label name="CopperValue" text="0" picking-mode="Ignore" class="text-accent text-lg bold" />
+            <ui:VisualElement name="CopperRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-copper" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
             </ui:VisualElement>
-            <ui:VisualElement picking-mode="Ignore" class="row" style="align-items: flex-end;">
-                <ui:Label text="GOLD" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
-                <ui:Label name="GoldValue" text="0" picking-mode="Ignore" class="text-hot text-lg bold" />
+            <ui:VisualElement name="GoldRow" picking-mode="Ignore" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-gold" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="CoalRow" picking-mode="Ignore" class="hidden" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-coal" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="IronIngotRow" picking-mode="Ignore" class="hidden" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-iron-ingot" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="CopperIngotRow" picking-mode="Ignore" class="hidden" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-copper-ingot" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="GoldIngotRow" picking-mode="Ignore" class="hidden" style="flex-direction: row; align-items: center; height: 34px;">
+                <ui:VisualElement picking-mode="Ignore" class="icon-gold-ingot" style="width: 28px; height: 28px; margin-right: 10px;" />
+                <ui:Label name="Value" text="0" picking-mode="Ignore" class="text-accent bold" style="font-size: 26px; flex-grow: 1; -unity-text-align: middle-right;" />
+                <ui:Label name="Capacity" text="/0" picking-mode="Ignore" class="text-muted" style="font-size: 20px; width: 72px;" />
             </ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- Notices, under the top centre: filled from the Notice template -->
+        <ui:Instance template="Notice" name="NoticeTemplate" class="hidden" />
+        <ui:VisualElement name="NoticeList" picking-mode="Ignore" style="position: absolute; top: 110px; left: 50%; translate: -50% 0; align-items: center;" />
 
         <!-- Clock, top right -->
         <ui:VisualElement picking-mode="Ignore" class="bg-surface frame frame-lit-left" style="position: absolute; right: 40px; top: 40px; padding: 10px 18px; align-items: flex-end;">
             <ui:Label text="LOCAL TIME" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
             <ui:Label name="ClockValue" text="7:00" picking-mode="Ignore" class="text-accent text-xl bold tracking" />
-            <ui:Label name="PhaseValue" text="" picking-mode="Ignore" class="text-hot text-sm tracking heavy" />
+            <ui:Label name="PhaseValue" text="" picking-mode="Ignore" class="text-hot text-sm tracking" />
+            <!-- The next wave and the time until it, or the enemies left (WaveHudController) -->
+            <ui:VisualElement picking-mode="Ignore" class="divider-top" style="align-self: stretch; align-items: flex-end; margin-top: 8px; padding-top: 6px;">
+                <ui:Label name="WaveTitle" text="WAVE 1 IN" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
+                <ui:Label name="WaveValue" text="0:00" picking-mode="Ignore" class="text-accent text-md bold tracking" />
+            </ui:VisualElement>
         </ui:VisualElement>
 
-        <!-- Keys of the build modes, bottom centre -->
-        <ui:Label name="BuildHint" text="" picking-mode="Ignore" class="hidden bg-surface frame text-accent text-md heavy tracking" style="position: absolute; bottom: 40px; left: 50%; translate: -50% 0; padding: 8px 18px;" />
+        <!-- Tools on the number keys, bottom centre: filled from the ToolSlot template -->
+        <ui:VisualElement name="ToolBar" picking-mode="Ignore" style="position: absolute; bottom: 40px; left: 50%; translate: -50% 0; flex-direction: row;" />
+
+        <!-- Keys of the build modes, above the tools -->
+        <ui:Label name="BuildHint" text="" picking-mode="Ignore" class="hidden bg-surface frame text-accent text-sm tracking" style="position: absolute; bottom: 146px; left: 50%; translate: -50% 0; padding: 8px 18px;" />
 
         <!-- Aimed structure, bottom right -->
         <ui:VisualElement name="StructurePanel" picking-mode="Ignore" class="hidden bg-surface frame frame-lit-left row" style="position: absolute; right: 40px; bottom: 40px; width: 420px; padding: 10px 14px 12px 14px; align-items: center;">
@@ -53,11 +97,6 @@
                 </ui:VisualElement>
                 <ui:VisualElement picking-mode="Ignore" class="frame" style="height: 14px; padding: 2px; border-radius: 7px;">
                     <ui:VisualElement name="StructureHealthFill" picking-mode="Ignore" class="bg-accent" style="height: 100%; width: 100%; border-radius: 4px;" />
-                </ui:VisualElement>
-                <!-- Within reach, what E opens: the tabs of its window. -->
-                <ui:VisualElement name="StructureHint" picking-mode="Ignore" class="hidden" style="flex-direction: row; align-items: center; margin-top: 8px;">
-                    <ui:Label text="E" picking-mode="Ignore" class="text-accent text-sm bold" style="margin-right: 12px;" />
-                    <ui:Label name="StructureHintText" text="MODIFY" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

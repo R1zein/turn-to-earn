@@ -2,12 +2,14 @@ using UnityEngine.UIElements;
 using Zenject;
 
 // One line at the bottom of the screen with the keys of what is going on: placing a
-// ghost or dismantling. Hidden the rest of the time.
+// ghost or dismantling. When F would do nothing, says why instead. Hidden the rest of
+// the time and under an open panel.
 public class BuildHintController : IInitializable, ITickable
 {
     [Inject] private UIDocument document;
     [Inject] private BuildService buildService;
     [Inject] private Dismantler dismantler;
+    [Inject] private InputService input;
 
     private Label hint;
 
@@ -26,14 +28,21 @@ public class BuildHintController : IInitializable, ITickable
 
     private string Text()
     {
+        if (input.Mode != InputMode.Gameplay)
+            return null;
         if (dismantler.IsActive)
             return "F - DISMANTLE     TAB - STOP";
         if (buildService.Current == null)
             return null;
+
+        string place = !buildService.CanAfford(buildService.Current) ? "NOT ENOUGH RESOURCES"
+            : !buildService.CanPlace ? "NO ROOM HERE"
+            : "F - PLACE";
+        string end = "     " + place + "     TAB - CHANGE OR CANCEL";
         if (!buildService.IsOnGrid)
-            return "WHEEL - TURN     F - PLACE";
+            return "WHEEL - TURN" + end;
 
         string height = buildService.HeightSteps > 0 ? "UP" : buildService.HeightSteps < 0 ? "DOWN" : "LEVEL";
-        return "WHEEL - TURN     Z / X - HEIGHT: " + height + "     F - PLACE";
+        return "WHEEL - TURN     Z / X - HEIGHT: " + height + end;
     }
 }
