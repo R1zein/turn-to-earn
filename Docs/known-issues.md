@@ -148,10 +148,9 @@ public void TakeDamage(float damage)
 
 ### P1-5. Укрепление можно начать только одно
 
-[`FortificationService`](../Assets/Scripts/Services/FortificationService.cs) (до этапа 7 — `BsseManager`)
+`FortificationService` (до этапа 7 — `BsseManager`)
 
-Не проблема: база по замыслу одна, на пляже, и выбирать больше не из чего. Горная и
-лесная убраны из `GameConfig` ([Строительство](building.md#укрепления--сборка-по-частям)).
+Снято: готовые форты и вкладка BASE удалены 2026-12-24, базу строят по частям.
 
 ### P1-6. Ресурсы списываются за призрак, а не за постройку
 

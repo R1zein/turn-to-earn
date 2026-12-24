@@ -39,7 +39,6 @@ public class Scene5Installer : GameplayInstaller
         Container.Bind<BuildService>().AsSingle();
         Container.Bind<StructureUpgrades>().AsSingle();
         Container.Bind<Dismantler>().AsSingle();
-        Container.Bind<FortificationService>().AsSingle();
         Container.BindInterfacesTo<PlayerInteraction>().AsSingle();
 
         Container.Bind<DayCycle>().AsSingle();
@@ -62,7 +61,6 @@ public class Scene5Installer : GameplayInstaller
         Container.BindInterfacesAndSelfTo<StructureWindowController>().AsSingle();
         // Tabs of the structure window, in the order they stand in it.
         Container.BindInterfacesTo<BotsTab>().AsSingle();
-        Container.BindInterfacesTo<BaseTab>().AsSingle();
         Container.BindInterfacesTo<CraftTab>().AsSingle();
         Container.BindInterfacesTo<StorageTab>().AsSingle();
         Container.BindInterfacesTo<ModifyTab>().AsSingle();

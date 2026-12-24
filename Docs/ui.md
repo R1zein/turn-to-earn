@@ -16,11 +16,11 @@
 | `DroneMain.uxml` | корень `SampleScene`: слои `WorldMarkers`, `DroneStats`, подсказка клавиш `DroneKeys`, статичный ромб центра `Boresight`, кольцо курсора `Scope` |
 | `Hud.uxml` | прицел и подсказка `E` под ним, ресурсы, часы, здоровье игрока, инструменты на цифрах, подсказка режима стройки, панель строения под прицелом |
 | `BuildPanel.uxml` | меню строительства |
-| `StructureWindow.uxml` | окно строения по `E`: шапка (иконка, название, HP), вкладки BOTS, BASE, CRAFT, STORAGE, MODIFY и их страницы |
+| `StructureWindow.uxml` | окно строения по `E`: шапка (иконка, название, HP), вкладки BOTS, CRAFT, STORAGE, MODIFY и их страницы |
 | `Templates/UpgradeRow.uxml` | строка модификации с описанием, ценой, статусом и кнопкой действия |
 | `DroneStats.uxml` | телеметрия дрона |
 | `WorldMarkers.uxml` | пустой слой для полосок здоровья над объектами |
-| `Templates/ItemCard.uxml` | карточка выбора в магазине: иконка, название, цена отметками (бот, база, часть базы) |
+| `Templates/ItemCard.uxml` | карточка выбора в магазине: иконка, название, цена отметками (бот) |
 | `Templates/ToolSlot.uxml` | ячейка панели инструментов и очереди станка: цифра и иконка |
 | `Templates/BuildCard.uxml` | компактная карточка меню строительства (184 px, пять в ряд): иконка, название, цена отметками |
 | `Templates/ResourceMarks.uxml` | количество ресурсов иконками с числами: цена, кошелёк, вместимость. Отметка названа как `ResourceKind`; иконки — классы `.icon-wood` … `.icon-gold-ingot` |
@@ -30,8 +30,8 @@
 
 Шаблоны динамических элементов собраны в ассете
 [`Data/UITemplate.asset`](../Assets/Scripts/Config/UITemplate.cs), он в
-`ProjectContext`. Что предлагают панели (боты, постройки, места под базу, части
-базы — с иконками и названиями) — в `GameConfig`, секция Shop and building.
+`ProjectContext`. Что предлагают панели (боты, постройки — с иконками и
+названиями) — в `GameConfig`, секция Shop and building.
 
 ## Слои
 
@@ -62,7 +62,7 @@ null-проверок.
 | `BuildHintController` (`ITickable`) | Scene 5 | клавиши режима стройки или разбора над панелью инструментов; если `F` не сработает, вместо него причина: `NO ROOM HERE` или `NOT ENOUGH RESOURCES` |
 | `StructurePanelController` (`ITickable`) | Scene 5 | справа внизу: иконка, название и HP `Structure` под прицелом (луч 12 м). Под прицелом — что сделает `E`: ближе 2.5 м подписи вкладок окна, у ворот в их зоне `OPEN` или `CLOSE`, см. [Строительство](building.md#строения-имя-иконка-здоровье) |
 | `StructureWindowController` | Scene 5 | окно строения: шапка, вкладки строения, открытие и закрытие; при улучшении переходит на новое строение, см. [Строительство](building.md#окно-строения) |
-| `BotsTab`, `BaseTab`, `StorageTab`, `ModifyTab` | Scene 5 | вкладки окна строения (`IStructureTab`): боты → `ShopService` и `BotUpgrades`, база → `FortificationService`, склад → `StorageService`, улучшения → `StructureUpgrades` |
+| `BotsTab`, `StorageTab`, `ModifyTab` | Scene 5 | вкладки окна строения (`IStructureTab`): боты → `ShopService` и `BotUpgrades`, склад → `StorageService`, улучшения → `StructureUpgrades` |
 | `CraftTab` (`ITickable`) | Scene 5 | вкладка CRAFT станка: рецепты и очередь → `CraftingService` ([Станки](crafting.md)) |
 | `WorldMarkersController` (`ILateTickable`) | обе | полоска над каждым `HealthBarAnchor`, см. ниже |
 | `DroneHudController` (`ITickable`) | SampleScene | кольцо на невидимом курсоре, газ, телеметрия дрона |

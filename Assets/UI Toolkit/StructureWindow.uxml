@@ -26,7 +26,6 @@
                  IStructureTab; only the tabs the structure has are shown. -->
             <ui:VisualElement name="WindowTabs" style="flex-direction: row; margin-bottom: 12px;">
                 <ui:Button name="BotsTab" text="BOTS" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
-                <ui:Button name="BaseTab" text="BASE" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
                 <ui:Button name="CraftTab" text="CRAFT" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
                 <ui:Button name="StorageTab" text="STORAGE" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
                 <ui:Button name="ModifyTab" text="MODIFY" class="btn" style="margin-right: 10px; padding: 10px 22px;" />
@@ -36,11 +35,6 @@
                 <ui:VisualElement name="BotsPage" style="min-height: 400px;">
                     <ui:VisualElement name="BotOptions" class="row" style="justify-content: center;" />
                     <ui:VisualElement name="BotUpgradeOptions" />
-                </ui:VisualElement>
-                <ui:VisualElement name="BasePage" style="min-height: 400px;">
-                    <ui:Label name="BaseHint" text="BUILD YOUR BASE" class="text-muted text-sm tracking heavy" style="-unity-text-align: middle-center; margin-bottom: 6px;" />
-                    <ui:VisualElement name="FortificationOptions" class="row" style="justify-content: center;" />
-                    <ui:VisualElement name="PartOptions" class="row hidden" style="justify-content: center;" />
                 </ui:VisualElement>
                 <!-- Rows are the UpgradeRow template, the queue's icons the ToolSlot template. -->
                 <ui:VisualElement name="CraftPage">

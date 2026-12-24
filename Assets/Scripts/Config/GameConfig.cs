@@ -77,8 +77,6 @@ public class GameConfig : ScriptableObject
     [Header("Shop and building")]
     [SerializeField] private BotOffer[] botOffers;
     [SerializeField] private BuildOption[] buildOptions;
-    [SerializeField] private FortificationOption[] fortificationOptions;
-    [SerializeField] private FortificationPartOption[] fortificationParts;
     [Tooltip("Post at the corner where two placed walls meet")]
     [SerializeField] private GameObject wallCornerPost;
     [Tooltip("Piece of wall continuing past its +X end to the corner post")]
@@ -163,8 +161,6 @@ public class GameConfig : ScriptableObject
 
     public IReadOnlyList<BotOffer> BotOffers => botOffers;
     public IReadOnlyList<BuildOption> BuildOptions => buildOptions;
-    public IReadOnlyList<FortificationOption> FortificationOptions => fortificationOptions;
-    public IReadOnlyList<FortificationPartOption> FortificationParts => fortificationParts;
     public GameObject WallCornerPost => wallCornerPost;
     public GameObject WallArmRight => wallArmRight;
     public GameObject WallArmLeft => wallArmLeft;

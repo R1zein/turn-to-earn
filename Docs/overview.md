@@ -56,7 +56,7 @@ Assets/
 | Добыча | [`ToolController.cs`](../Assets/Scripts/Player/ToolController.cs) → [`ResourceController`](../Assets/Scripts/ResourceController.cs) |
 | Ресурсы | [`ResourceWallet.cs`](../Assets/Scripts/Services/ResourceWallet.cs) (сервис) + `ResourcesHudController` |
 | Строительство | [`BuildService.cs`](../Assets/Scripts/Services/BuildService.cs) + [`Inventory.cs`](../Assets/Scripts/Player/Inventory.cs) |
-| Магазин | [`ShopService.cs`](../Assets/Scripts/Services/ShopService.cs) + вкладки `BotsTab`, `BaseTab` |
+| Магазин | [`ShopService.cs`](../Assets/Scripts/Services/ShopService.cs) + вкладка `BotsTab` |
 | Окно строения, модификация | [`StructureWindowController.cs`](../Assets/Scripts/UI/Controllers/StructureWindowController.cs) + [`StructureUpgrades.cs`](../Assets/Scripts/Services/StructureUpgrades.cs) |
 | ИИ | [`NPCMotor.cs`](../Assets/Scripts/AI/NPCMotor.cs) и [`TargetingService.cs`](../Assets/Scripts/Services/Targeting/TargetingService.cs) |
 | Здоровье/урон | [`StatsHandler.cs`](../Assets/Scripts/UI/StatsHandler.cs) |

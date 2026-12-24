@@ -146,7 +146,7 @@ public class ResourcesHudController : IInitializable, IDisposable
 - **`new` на классе с `[Inject]`-полями его ломает.** Такой объект создаётся только
   фабрикой или `DiContainer.Instantiate`.
 - **Связь — по конкретному классу.** Интерфейс заводится, только когда реализаций
-  две и больше (`IStructureTab`: вкладки BOTS, BASE, MODIFY) или когда сцены
+  две и больше (`IStructureTab`: вкладки BOTS, CRAFT, MODIFY) или когда сцены
   подставляют разные. Интерфейс «на будущее» не делаем.
 - **Все сервисы — `AsSingle`.** Один экземпляр на контейнер, а не статический
   синглтон: перезагрузили сцену — получили чистое состояние. Это заодно лечит
@@ -353,7 +353,7 @@ Main.uxml
 ├── DroneHud      телеметрия дрона       (уже есть: DroneStats.uxml)
 ├── WorldMarkers  полоски HP над NPC и постройками
 ├── BuildPanel    выбор постройки
-├── StructureWindow окно строения по E: вкладки BOTS, BASE, MODIFY
+├── StructureWindow окно строения по E: вкладки BOTS, CRAFT, STORAGE, MODIFY
 ├── Dialog        реплики квестов — когда появится новая система квестов
 └── PauseMenu     системная, держит мышь
 ```
