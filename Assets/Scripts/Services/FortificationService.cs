@@ -1,28 +1,39 @@
 using Zenject;
 
-// Base building: the player picks one of the level's base sites, then builds its
-// parts. Only one site can ever be chosen (known issue P1-5, kept as it was).
+// Selection belongs to the shop. Each site keeps its own buildings in the scene.
 public class FortificationService
 {
     [Inject] private LevelAnchors anchors;
 
     public Fortification Current { get; private set; }
 
-    public bool TryBuild(string id)
+    public void ClearSelection() => Current = null;
+
+    public bool IsBuilt(string id)
     {
-        if (Current != null)
+        Fortification site = FindSite(id);
+        return site != null && site.gameObject.activeSelf;
+    }
+
+    public bool TrySelect(string id)
+    {
+        Fortification site = FindSite(id);
+        if (site == null)
             return false;
 
+        Current = site;
+        site.gameObject.SetActive(true);
+        return true;
+    }
+
+    private Fortification FindSite(string id)
+    {
         foreach (Fortification fortification in anchors.Fortifications)
         {
             if (fortification.ID == id)
-            {
-                Current = fortification;
-                fortification.gameObject.SetActive(true);
-                return true;
-            }
+                return fortification;
         }
-        return false;
+        return null;
     }
 
     // Each part is built once; repeated requests do nothing.

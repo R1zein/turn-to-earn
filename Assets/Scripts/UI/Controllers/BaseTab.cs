@@ -14,7 +14,9 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
 
     private readonly List<Action> unsubscribe = new List<Action>();
     private readonly List<(Button card, string partName)> partCards = new List<(Button, string)>();
+    private readonly List<(Label price, FortificationOption option)> sites = new List<(Label, FortificationOption)>();
     private VisualElement fortificationList, partList;
+    private Button back;
     private Label hint;
 
     public string Name => "Base";
@@ -25,12 +27,16 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         fortificationList = root.Q("FortificationOptions");
         partList = root.Q("PartOptions");
         hint = root.Q<Label>("BaseHint");
+        back = root.Q<Button>("BaseBack");
+        back.clicked += ShowSites;
+        unsubscribe.Add(() => back.clicked -= ShowSites);
 
         foreach (FortificationOption option in config.FortificationOptions)
         {
             string id = option.Id;
-            cards.Add(fortificationList, option.Title, option.Icon, new AllResources(),
-                () => BuildFortification(id), unsubscribe);
+            Button card = cards.Add(fortificationList, option.Title, option.Icon, new AllResources(),
+                () => SelectSite(id), unsubscribe);
+            sites.Add((card.Q<Label>("Price"), option));
         }
         foreach (FortificationPartOption option in config.FortificationParts)
         {
@@ -60,13 +66,26 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         bool isChosen = fortifications.Current != null;
         fortificationList.EnableInClassList("hidden", isChosen);
         partList.EnableInClassList("hidden", !isChosen);
-        hint.text = isChosen ? "BUILD PARTS OF THE BASE" : "CHOOSE WHERE TO BUILD THE BASE";
+        back.EnableInClassList("hidden", !isChosen);
+        hint.text = "CHOOSE A BASE";
+        foreach (var (price, option) in sites)
+        {
+            price.text = fortifications.IsBuilt(option.Id) ? "OPEN" : "BUILD FREE";
+            if (isChosen && option.Id == fortifications.Current.ID)
+                hint.text = option.Title;
+        }
         RefreshParts();
     }
 
-    private void BuildFortification(string id)
+    private void SelectSite(string id)
     {
-        fortifications.TryBuild(id);
+        if (fortifications.TrySelect(id))
+            Redraw();
+    }
+
+    private void ShowSites()
+    {
+        fortifications.ClearSelection();
         Redraw();
     }
 
@@ -83,8 +102,7 @@ public class BaseTab : IStructureTab, IInitializable, IDisposable
         {
             bool isBuilt = fortifications.IsPartBuilt(partName);
             card.SetEnabled(!isBuilt);
-            if (isBuilt)
-                card.Q<Label>("Price").text = "BUILT";
+            card.Q<Label>("Price").text = isBuilt ? "BUILT" : "FREE";
         }
     }
 }
