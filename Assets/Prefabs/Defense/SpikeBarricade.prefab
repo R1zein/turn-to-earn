@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8059728651035281803}
   - component: {fileID: 7969332688660491995}
   - component: {fileID: 4952023531636188519}
-  - component: {fileID: 7652287517731269599}
   - component: {fileID: 2435076350429192073}
   - component: {fileID: 9049341572253527432}
   - component: {fileID: 1288877048837223034}
@@ -19,9 +18,8 @@ GameObject:
   - component: {fileID: 3060229323809747468}
   - component: {fileID: 6354729139745807209}
   - component: {fileID: 3476511453160792358}
-  - component: {fileID: 6569632170515686541}
-  - component: {fileID: 1257965980619130014}
-  m_Layer: 0
+  - component: {fileID: 4409340874478687892}
+  m_Layer: 9
   m_Name: SpikeBarricade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,22 +100,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!208 &7652287517731269599
-NavMeshObstacle:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 482668832854482167}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 1.0003363, y: 0.6034123, z: 0.47233033}
-  m_MoveThreshold: 0.1
-  m_Carve: 1
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0.000017642975, y: 0.6006712, z: 0.0076593906}
-  m_TimeToStationary: 0.5
 --- !u!114 &2435076350429192073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,6 +243,7 @@ MonoBehaviour:
   title: SPIKE BARRICADE
   icon: {fileID: 21300000, guid: e754010f980d8d04fa24701107296a2b, type: 3}
   upgrades: []
+  isConsumable: 0
 --- !u!114 &3060229323809747468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,7 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22f2fbede1a7e6348af73305104c7ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Targetable
-  type: {fileID: 11400000, guid: bc4899c93686ddc4fa03366f032c8647, type: 2}
+  type: {fileID: 11400000, guid: 42ba089d10ef4a746800bc189958f043, type: 2}
   weightOffset: 0
   capacity: 4
 --- !u!65 &3476511453160792358
@@ -314,28 +297,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1.2, z: 0.95}
   m_Center: {x: 0, y: 0.6, z: 0}
---- !u!65 &6569632170515686541
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 482668832854482167}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.5, y: 1.2, z: 1.9}
-  m_Center: {x: 0, y: 0.6, z: 0}
---- !u!114 &1257965980619130014
+--- !u!114 &4409340874478687892
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -344,11 +306,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 482668832854482167}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 078b2c132f1aaa24ab3ab5d21611540b, type: 3}
+  m_Script: {fileID: 11500000, guid: 26e286baec11478488b0787209409568, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeTrap
-  cooldown: 1
-  damage: 8
-  wearPerHit: 2
-  spikes: {fileID: 0}
-  hiddenY: -0.5
+  m_EditorClassIdentifier: Assembly-CSharp::Barricade
+  damage: 4

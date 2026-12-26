@@ -45,7 +45,7 @@ public class RepairTool : MonoBehaviour
             return;
 
         Structure structure = structures.At(hit);
-        if (structure == null || structure.Stats.currHP >= structure.Stats.maxHP)
+        if (structure == null || !structure.CanRepair)
             return;
 
         structure.Repair(equipment.Tier(ToolKind.Hammer).Repair);

@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Hurts every enemy standing in its trigger once per cooldown and wears out a little
-// with each one hurt. Spikes in the ground slide out when it strikes; a barricade is
-// the same body with nothing to slide.
+// Spikes in the ground: slide out and hurt every enemy standing in the trigger, once per
+// cooldown. Each strike takes one use, however many it caught; the trap's health is the
+// uses it has left, so after the last one it is gone. Its fraction is Neutral, which
+// leaves enemies' weapons nothing to hit: only striking wears it out.
 [RequireComponent(typeof(StatsHandler))]
 public class SpikeTrap : MonoBehaviour
 {
@@ -12,25 +13,22 @@ public class SpikeTrap : MonoBehaviour
     private const float SpikesInSpeed = 1f;
 
     [SerializeField, Min(0.1f)] private float cooldown = 1.5f;
-    [SerializeField] private float damage = 25f;
-    [Tooltip("HP the trap itself loses for every enemy hurt")]
-    [SerializeField] private float wearPerHit = 5f;
-    [Tooltip("Slides between hiddenY and 0 along its local Y; empty for a barricade")]
+    [SerializeField] private float damage = 50f;
+    [Tooltip("Slides between hiddenY and 0 along its local Y")]
     [SerializeField] private Transform spikes;
     [SerializeField] private float hiddenY = -0.5f;
 
     // Filled by OnTriggerStay after every physics step and emptied at the next one, so
     // enemies that died or left need no bookkeeping, and one with two colliders counts once.
     private readonly HashSet<StatsHandler> inside = new HashSet<StatsHandler>();
-    private StatsHandler stats;
+    private StatsHandler uses;
     private float nextStrike;
     private float spikesUpUntil;
 
     private void Awake()
     {
-        stats = GetComponent<StatsHandler>();
-        if (spikes != null)
-            SetSpikes(hiddenY);
+        uses = GetComponent<StatsHandler>();
+        SetSpikes(hiddenY);
     }
 
     private void OnTriggerStay(Collider other)
@@ -48,9 +46,6 @@ public class SpikeTrap : MonoBehaviour
 
     private void Update()
     {
-        if (spikes == null)
-            return;
-
         bool isUp = Time.time < spikesUpUntil;
         SetSpikes(Mathf.MoveTowards(spikes.localPosition.y, isUp ? 0f : hiddenY,
             (isUp ? SpikesOutSpeed : SpikesInSpeed) * Time.deltaTime));
@@ -63,7 +58,7 @@ public class SpikeTrap : MonoBehaviour
         foreach (StatsHandler body in inside)
             body.TakeDamage(damage);
         // Last: this may destroy the trap.
-        stats.TakeDamage(wearPerHit * inside.Count);
+        uses.TakeDamage(1f);
     }
 
     private void SetSpikes(float y)

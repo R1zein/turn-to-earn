@@ -20,6 +20,7 @@ public class NPCMotor : MonoBehaviour
     private NavMeshAgent agent;
     private Rigidbody body;
     private CapsuleCollider capsule;
+    private int groundLayers;
     private float footRadius;    // of the widest collider it stands on: a spider's is a sphere
     private Vector3 orderedPoint;
     private float nextRepath;
@@ -45,6 +46,8 @@ public class NPCMotor : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         body = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
+        // A barricade is low: a wide body would ride up its edge and strike over it.
+        groundLayers = Physics.DefaultRaycastLayers & ~LayerMask.GetMask(Barricade.Layer);
         footRadius = capsule.radius;
         if (TryGetComponent(out SphereCollider sphere) && !sphere.isTrigger)
             footRadius = Mathf.Max(footRadius, sphere.radius);
@@ -120,6 +123,25 @@ public class NPCMotor : MonoBehaviour
         hasOrder = agent.SetDestination(point);
         if (!hasOrder && !HasPortalOrder)
             PathInterrupted?.Invoke();
+    }
+
+    // The first solid body on these layers that its own body would run into within `reach`
+    // on the way it is walking now.
+    public Collider ObstacleAhead(float reach, int layers)
+    {
+        if (!CanPlanRoute || !agent.hasPath)
+            return null;
+
+        // The body starts pressed against what it has already reached: a little thinner,
+        // it does not overlap it, and the cast sees it.
+        float radius = footRadius * 0.9f;
+        Bounds bounds = capsule.bounds;
+        Vector3 bottom = new Vector3(bounds.center.x, bounds.min.y + footRadius, bounds.center.z);
+        Vector3 top = bottom + Vector3.up * Mathf.Max(0f, bounds.size.y - 2f * footRadius);
+        Vector3 heading = Horizontal(agent.steeringTarget - body.position).normalized;
+        return Physics.CapsuleCast(bottom, top, radius, heading, out RaycastHit hit, reach, layers, QueryTriggerInteraction.Ignore)
+            ? hit.collider
+            : null;
     }
 
     public void Stop()
@@ -206,7 +228,7 @@ public class NPCMotor : MonoBehaviour
         Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + radius + GroundLift, bounds.center.z);
         float reach = IsGrounded ? GroundFollow : GroundContact;
         int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, groundHits,
-            GroundLift + reach + SlopeDrop(radius, SteepestNormal), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            GroundLift + reach + SlopeDrop(radius, SteepestNormal), groundLayers, QueryTriggerInteraction.Ignore);
         support = default;
         gap = 0f;
         float closest = float.PositiveInfinity;

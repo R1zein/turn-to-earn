@@ -41,6 +41,8 @@ public class Structure : MonoBehaviour
     [SerializeField] private string title;
     [SerializeField] private Sprite icon;
     [SerializeField] private StructureUpgrade[] upgrades = new StructureUpgrade[0];
+    [Tooltip("Its health is how many uses it has left: a hammer does not bring them back, and dismantling pays only for those left")]
+    [SerializeField] private bool isConsumable;
 
     private StatsHandler stats;
 
@@ -48,11 +50,14 @@ public class Structure : MonoBehaviour
     public Sprite Icon => icon;
     public StatsHandler Stats => stats;
     public IReadOnlyList<StructureUpgrade> Upgrades => upgrades;
+    public bool IsConsumable => isConsumable;
 
     private void Awake()
     {
         stats = GetComponent<StatsHandler>();
     }
+
+    public bool CanRepair => !isConsumable && stats.currHP < stats.maxHP;
 
     public void Repair(float amount) => stats.Heal(amount);
 }

@@ -49,6 +49,7 @@ public class Scene5Installer : GameplayInstaller
         Container.BindInterfacesAndSelfTo<WaveService>().AsSingle();
         Container.BindInterfacesAndSelfTo<CampService>().AsSingle();
         Container.BindInterfacesAndSelfTo<DefeatService>().AsSingle();
+        Container.BindInterfacesTo<CoreDefense>().AsSingle();
 
         // UI. StructureWindowController is opened by PlayerInteraction, so it is also bound to itself.
         Container.Bind<ItemCards>().AsSingle();

@@ -11,6 +11,9 @@ public class BaseCore : MonoBehaviour
 
     public StatsHandler Health { get; private set; }
 
+    // Where its lightning comes from.
+    public Vector3 CrystalPoint => crystal.transform.position;
+
     private void Awake() => Health = GetComponent<StatsHandler>();
 
     private void OnEnable() => Health.OnDeath += Shatter;

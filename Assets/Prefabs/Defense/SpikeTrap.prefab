@@ -204,9 +204,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61a82aaaea336b44fa70bff8fcad5022, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsHandler
-  maxHP: 300
-  currHP: 300
-  fraction: 1
+  maxHP: 5
+  currHP: 5
+  fraction: 3
 --- !u!82 &4756782364157068327
 AudioSource:
   m_ObjectHideFlags: 0
@@ -335,6 +335,7 @@ MonoBehaviour:
   title: SPIKE TRAP
   icon: {fileID: 21300000, guid: ebd12a4b6552089429d847480fa38b65, type: 3}
   upgrades: []
+  isConsumable: 1
 --- !u!114 &2375317993747286535
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,7 +409,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpikeTrap
   cooldown: 1.5
-  damage: 25
-  wearPerHit: 5
+  damage: 50
   spikes: {fileID: 6835424151554610513}
   hiddenY: -0.56

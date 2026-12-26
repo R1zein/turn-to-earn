@@ -14,12 +14,15 @@ public class DamageDealer : MonoBehaviour
     [SerializeField, Min(0f)] private float repeatSeconds;
 
     private readonly Dictionary<StatsHandler, float> nextHits = new Dictionary<StatsHandler, float>();
+    private StatsHandler wielder;
 
     // Set by whoever holds the weapon: a wave's growth, a bot's level, a tool's tier.
     public float Multiplier { get; set; } = 1f;
 
     // Replaces the prefab's number where the damage comes from a config.
     public void SetDamage(float value) => damage = value;
+
+    private void Awake() => wielder = GetComponentInParent<StatsHandler>();
 
     private void OnTriggerEnter(Collider other) => Touch(other);
 
@@ -31,7 +34,8 @@ public class DamageDealer : MonoBehaviour
 
     private void Touch(Collider other)
     {
-        if (other.isTrigger)
+        // A corpse lies with its hands in what it was hitting for a few seconds.
+        if (other.isTrigger || (wielder != null && wielder.IsDead))
             return;
 
         StatsHandler stats = other.GetComponentInParent<StatsHandler>();
@@ -44,6 +48,6 @@ public class DamageDealer : MonoBehaviour
                 return;
             nextHits[stats] = Time.time + repeatSeconds;
         }
-        stats.TakeDamage(damage * Multiplier);
+        stats.TakeDamage(damage * Multiplier, wielder);
     }
 }

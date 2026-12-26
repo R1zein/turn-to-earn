@@ -14,6 +14,8 @@ public abstract class NPCFacade : MonoBehaviour
     protected StatsHandler statsHandler;
     private Collider bodyCollider;
     private TargetSeeker seeker;
+    private Targetable chosen;
+    private Targetable barrier;
     private bool isHeldStill;
     private bool wasFollowingPortalRoute;
     private IReadOnlyList<Vector3> route;
@@ -26,7 +28,8 @@ public abstract class NPCFacade : MonoBehaviour
     public StatsHandler Health => statsHandler;
     public Vector3 AimPoint => bodyCollider.bounds.center;
     protected virtual Vector3 AttackOrigin => AimPoint;
-    protected Targetable Target { get; private set; }
+    // What it is after, or what stands in the way of that.
+    protected Targetable Target => barrier != null ? barrier : chosen;
     protected virtual float EngageDistance => attackDistance;
 
     private void Awake()
@@ -42,17 +45,18 @@ public abstract class NPCFacade : MonoBehaviour
     {
         statsHandler.OnDeath += Death;
         seeker.OnTargetChanged += OnTargetChanged;
-        Target = seeker.Current;
+        chosen = seeker.Current;
     }
 
     private void OnDisable()
     {
         statsHandler.OnDeath -= Death;
         seeker.OnTargetChanged -= OnTargetChanged;
-        Target = null;
+        chosen = null;
+        barrier = null;
     }
 
-    private void OnTargetChanged(Targetable target) => Target = target;
+    private void OnTargetChanged(Targetable target) => chosen = target;
 
     private void Update()
     {
@@ -63,23 +67,36 @@ public abstract class NPCFacade : MonoBehaviour
         if (wasFollowingPortalRoute && !hasPortalOrder)
             seeker.RequestRescan();
         wasFollowingPortalRoute = hasPortalOrder;
+        barrier = null;
         Vector3 point = default;
         bool engaging = !hasPortalOrder && CanEngage(out point);
+        if (!engaging && !hasPortalOrder)
+        {
+            // It keeps its way in mind while it breaks through, so that a target that
+            // walked off to the side is followed instead of the barrier.
+            Advance();
+            barrier = FindBarrier();
+            engaging = barrier != null && CanEngage(out point);
+        }
         if (engaging)
         {
             motor.Stop();
             motor.Face(point);
         }
-        else if (!hasPortalOrder)
-        {
-            if (Target != null && Target.IsAvailable)
-                motor.MoveTo(seeker.NavigationPoint ?? Target.ClosestPoint(transform.position));
-            else if (route != null)
-                FollowRoute();
-            else
-                motor.Stop();
-        }
         NPCAnimationControl(engaging);
+    }
+
+    // What has to be broken down to go on. Friends have nothing of the kind.
+    protected virtual Targetable FindBarrier() => null;
+
+    private void Advance()
+    {
+        if (chosen != null && chosen.IsAvailable)
+            motor.MoveTo(seeker.NavigationPoint ?? chosen.ClosestPoint(transform.position));
+        else if (route != null)
+            FollowRoute();
+        else
+            motor.Stop();
     }
 
     // What it does while it has no target: walks these points in a circle, or stands at

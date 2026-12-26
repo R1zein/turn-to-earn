@@ -37,6 +37,8 @@ public class Dismantler
             return;
 
         AllResources price = target.Price;
+        if (target.TryGetComponent(out Structure structure) && structure.IsConsumable)
+            price = price.Share(structure.Stats.currHP / structure.Stats.maxHP);
         if (target.TryGetComponent(out TowerMount mount))
             price += mount.InstalledCost;
         if (target.TryGetComponent(out Storage storage))
