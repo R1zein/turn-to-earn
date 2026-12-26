@@ -321,6 +321,10 @@ MonoBehaviour:
   spiderEnemy: {fileID: 54674587218716006, guid: 703eb41ae91721c45b46e3464dba8ad8, type: 3}
   spiderFirstWave: 3
   spidersPerWave: 1
+  campProfile: {fileID: 11400000, guid: 96d5e9dfbc97648409b7aa4665ca0bfd, type: 2}
+  campWakeDistance: 140
+  campSleepDistance: 180
+  campRespawnSeconds: 600
   bombPrefab: {fileID: 7225166753703294219, guid: 02544cefd2fd4a749b563036e67fe1ca, type: 3}
   bombRadius: 9
   bombCenterDamage: 300
@@ -329,6 +333,7 @@ MonoBehaviour:
   bombEffectScale: 2.5
   rangeTarget: {fileID: 1284650868752199256, guid: 6dc4cf4496348884d8ee27743ae38562, type: 3}
   rangeRespawnDelay: 3
+  buildRadius: 60
   buildCellSize: 1
   buildHeightStep: 0.5
   buildGridRadius: 14

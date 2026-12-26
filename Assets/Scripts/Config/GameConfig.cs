@@ -44,6 +44,16 @@ public class GameConfig : ScriptableObject
     [Tooltip("Spiders per wave, across all portals, added for every wave from the first spider wave on")]
     [SerializeField] private int spidersPerWave = 1;
 
+    [Header("Camps: enemies living on the map, apart from the waves")]
+    [Tooltip("What guards and patrols go after and from how far; its Max Distance is how near the player has to come")]
+    [SerializeField] private TargetProfile campProfile;
+    [Tooltip("A camp's enemies appear when the player is this near its centre, m, and not nearer than half of it")]
+    [SerializeField] private float campWakeDistance = 140f;
+    [Tooltip("They vanish when the player is this far, m")]
+    [SerializeField] private float campSleepDistance = 180f;
+    [Tooltip("Seconds before a camp killed to the last one comes back")]
+    [SerializeField] private float campRespawnSeconds = 600f;
+
     [Header("Drone bomb")]
     [SerializeField] private DroneBomb bombPrefab;
     [Tooltip("Blast radius, m. With the damages below a 100 HP zombie dies within ~7 m: a crowd of ten")]
@@ -63,6 +73,8 @@ public class GameConfig : ScriptableObject
     [SerializeField] private float rangeRespawnDelay = 3f;
 
     [Header("Build grid")]
+    [Tooltip("How far from the core of the base anything can be built, m")]
+    [SerializeField] private float buildRadius = 60f;
     [Tooltip("Cell side, m. Footprints are set per building on GridBuilding: wall 4x2, tower 3x3, gate 6x2")]
     [SerializeField] private float buildCellSize = 1f;
     [Tooltip("Buildings stand on multiples of this height, m, so neighbours on almost level ground line up")]
@@ -153,6 +165,12 @@ public class GameConfig : ScriptableObject
     public Enemy RangeTarget => rangeTarget;
     public float RangeRespawnDelay => rangeRespawnDelay;
 
+    public TargetProfile CampProfile => campProfile;
+    public float CampWakeDistance => campWakeDistance;
+    public float CampSleepDistance => campSleepDistance;
+    public float CampRespawnSeconds => campRespawnSeconds;
+
+    public float BuildRadius => buildRadius;
     public float BuildCellSize => buildCellSize;
     public float BuildHeightStep => buildHeightStep;
     public int BuildGridRadius => buildGridRadius;

@@ -21,6 +21,8 @@ MonoBehaviour:
     weight: 10
   - type: {fileID: 11400000, guid: b4787118e28ec444d877e9e23b523e0a, type: 2}
     weight: 25
+  - type: {fileID: 11400000, guid: 629fdef2cc9b5d142a2cdae95b93b442, type: 2}
+    weight: 150
   distanceCurve:
     serializedVersion: 2
     m_Curve:

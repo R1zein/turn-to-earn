@@ -36,6 +36,7 @@ public class BuildHintController : IInitializable, ITickable
             return null;
 
         string place = !buildService.CanAfford(buildService.Current) ? "NOT ENOUGH RESOURCES"
+            : !buildService.IsNearCore ? "TOO FAR FROM THE CORE"
             : !buildService.CanPlace ? "NO ROOM HERE"
             : "F - PLACE";
         string end = "     " + place + "     TAB - CHANGE OR CANCEL";

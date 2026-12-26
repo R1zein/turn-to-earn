@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a2c6a4bd1c01649908003f7066e9c9, type: 3}
+  m_Name: ResourceScatterRules
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::ResourceScatterRules
+  seed: 1
+  spacing: 14
+  portalClearance: 30
+  obstacleClearance: 2.5
+  rules:
+  - Name: StartPalms
+    Prefabs:
+    - {fileID: 188006, guid: c6b7fb383a3534b039692b5485b6e739, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: 3c9992f6aab078446a3d9c8c8630cb0b, type: 2}
+    Count: 14
+    MinDistance: 25
+    MaxDistance: 170
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 20
+  - Name: StartStones
+    Prefabs:
+    - {fileID: 5207556482062960348, guid: 2d8498e3e5531a44fbe207b36031e403, type: 3}
+    - {fileID: 6686053264501021227, guid: 0261cf1562d152e4a8ec60ccbbdf66dc, type: 3}
+    Biomes: []
+    Count: 12
+    MinDistance: 25
+    MaxDistance: 170
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 25
+  - Name: StartCoal
+    Prefabs:
+    - {fileID: 5666833551742900501, guid: 2f27e63d3ba7d6a47a33eead01866342, type: 3}
+    - {fileID: 2152458527200414033, guid: 9dd541b36af025e4b814a23e4d0452db, type: 3}
+    - {fileID: 1155895534217057292, guid: 32653d27a4b01c242955aec22bad11aa, type: 3}
+    Biomes: []
+    Count: 6
+    MinDistance: 60
+    MaxDistance: 200
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 25
+  - Name: NearCopper
+    Prefabs:
+    - {fileID: 905803992639954484, guid: 4cc7804b83cbfdb47826ccf128448d15, type: 3}
+    - {fileID: 8177656777541547687, guid: c9918da3fd50a924b94b1af018477421, type: 3}
+    - {fileID: 5979340514368628309, guid: f98f6b2b3bc32724e9d54c82bf7d0cc2, type: 3}
+    Biomes: []
+    Count: 8
+    MinDistance: 120
+    MaxDistance: 350
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 25
+  - Name: NearIron
+    Prefabs:
+    - {fileID: 4217784339725792119, guid: 700de4d5b78f2974ca3229bae8660b95, type: 3}
+    - {fileID: 3655105686453797490, guid: 92b774d66c45b0141a93acadc4d788a4, type: 3}
+    - {fileID: 6915695341896384918, guid: ede941293f32cbb4eab72248ac869738, type: 3}
+    Biomes: []
+    Count: 8
+    MinDistance: 180
+    MaxDistance: 450
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 28
+  - Name: Palms
+    Prefabs:
+    - {fileID: 188006, guid: c6b7fb383a3534b039692b5485b6e739, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: 3c9992f6aab078446a3d9c8c8630cb0b, type: 2}
+    Count: 7
+    MinDistance: 170
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 18
+  - Name: LeafTrees
+    Prefabs:
+    - {fileID: 191266, guid: c44bd9bdc114d4a60932c0087d9d1732, type: 3}
+    - {fileID: 137650, guid: 826b6a0b570e8460990010fa615b5a2a, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: 102833d4321102b4db2138f3812fdb1b, type: 2}
+    - {fileID: 8574412962073106934, guid: 9775dfdf9bc6091439a7f696f60d2596, type: 2}
+    - {fileID: 8574412962073106934, guid: 20e3a47d6d88c6549a5087925b680ed8, type: 2}
+    - {fileID: 8574412962073106934, guid: 8a29d82e60f73484685afe9f39b9a67a, type: 2}
+    Count: 90
+    MinDistance: 150
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 25
+  - Name: Firs
+    Prefabs:
+    - {fileID: 192044, guid: 19682540d8a014522a319b1cf788aee2, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: fc14e8d9ab1cc994188e7a3738462fba, type: 2}
+    - {fileID: 8574412962073106934, guid: 9775dfdf9bc6091439a7f696f60d2596, type: 2}
+    - {fileID: 8574412962073106934, guid: 8a29d82e60f73484685afe9f39b9a67a, type: 2}
+    Count: 40
+    MinDistance: 300
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 28
+  - Name: Stones
+    Prefabs:
+    - {fileID: 5207556482062960348, guid: 2d8498e3e5531a44fbe207b36031e403, type: 3}
+    - {fileID: 6686053264501021227, guid: 0261cf1562d152e4a8ec60ccbbdf66dc, type: 3}
+    Biomes: []
+    Count: 60
+    MinDistance: 170
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 30
+  - Name: Coal
+    Prefabs:
+    - {fileID: 5666833551742900501, guid: 2f27e63d3ba7d6a47a33eead01866342, type: 3}
+    - {fileID: 2152458527200414033, guid: 9dd541b36af025e4b814a23e4d0452db, type: 3}
+    - {fileID: 1155895534217057292, guid: 32653d27a4b01c242955aec22bad11aa, type: 3}
+    Biomes: []
+    Count: 35
+    MinDistance: 200
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 30
+  - Name: Copper
+    Prefabs:
+    - {fileID: 905803992639954484, guid: 4cc7804b83cbfdb47826ccf128448d15, type: 3}
+    - {fileID: 8177656777541547687, guid: c9918da3fd50a924b94b1af018477421, type: 3}
+    - {fileID: 5979340514368628309, guid: f98f6b2b3bc32724e9d54c82bf7d0cc2, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: 102833d4321102b4db2138f3812fdb1b, type: 2}
+    - {fileID: 8574412962073106934, guid: fc14e8d9ab1cc994188e7a3738462fba, type: 2}
+    - {fileID: 8574412962073106934, guid: 9775dfdf9bc6091439a7f696f60d2596, type: 2}
+    - {fileID: 8574412962073106934, guid: 20e3a47d6d88c6549a5087925b680ed8, type: 2}
+    - {fileID: 8574412962073106934, guid: 8a29d82e60f73484685afe9f39b9a67a, type: 2}
+    - {fileID: 8574412962073106934, guid: 76f2678c3b6d88a43bf05a638efe8aff, type: 2}
+    - {fileID: 8574412962073106934, guid: f59ad4dfc3d8da24995f0df8ba7ebd2b, type: 2}
+    Count: 45
+    MinDistance: 350
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 30
+  - Name: Iron
+    Prefabs:
+    - {fileID: 4217784339725792119, guid: 700de4d5b78f2974ca3229bae8660b95, type: 3}
+    - {fileID: 3655105686453797490, guid: 92b774d66c45b0141a93acadc4d788a4, type: 3}
+    - {fileID: 6915695341896384918, guid: ede941293f32cbb4eab72248ac869738, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: 102833d4321102b4db2138f3812fdb1b, type: 2}
+    - {fileID: 8574412962073106934, guid: fc14e8d9ab1cc994188e7a3738462fba, type: 2}
+    - {fileID: 8574412962073106934, guid: 9775dfdf9bc6091439a7f696f60d2596, type: 2}
+    - {fileID: 8574412962073106934, guid: 76f2678c3b6d88a43bf05a638efe8aff, type: 2}
+    - {fileID: 8574412962073106934, guid: f59ad4dfc3d8da24995f0df8ba7ebd2b, type: 2}
+    Count: 45
+    MinDistance: 450
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 32
+  - Name: Gold
+    Prefabs:
+    - {fileID: 4217784339725792119, guid: 7f20014a270c95a4294798b141a4f9e4, type: 3}
+    - {fileID: 3655105686453797490, guid: 883fac5d429fb284dbf56ab528365b15, type: 3}
+    - {fileID: 6915695341896384918, guid: 56a1e7267f31a50408392d2ccde85a34, type: 3}
+    Biomes:
+    - {fileID: 8574412962073106934, guid: fc14e8d9ab1cc994188e7a3738462fba, type: 2}
+    - {fileID: 8574412962073106934, guid: 9775dfdf9bc6091439a7f696f60d2596, type: 2}
+    - {fileID: 8574412962073106934, guid: 76f2678c3b6d88a43bf05a638efe8aff, type: 2}
+    - {fileID: 8574412962073106934, guid: f59ad4dfc3d8da24995f0df8ba7ebd2b, type: 2}
+    Count: 25
+    MinDistance: 700
+    MaxDistance: 2500
+    MinHeight: 41.8
+    MaxHeight: 650
+    MaxSlope: 32

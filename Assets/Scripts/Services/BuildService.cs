@@ -20,6 +20,10 @@ public class BuildService
     [Inject] private BuildGrid grid;
     [Inject] private BuildGridOverlay overlay;
     [Inject] private GameConfig config;
+    [Inject] private BaseCore core;
+
+    // Kept free around the middle of the core, which is not on the grid itself.
+    private const float CoreClearance = 2.5f;
 
     private readonly HashSet<GridBuilding> tinted = new HashSet<GridBuilding>();
     private readonly HashSet<GridBuilding> inConflict = new HashSet<GridBuilding>();
@@ -37,8 +41,29 @@ public class BuildService
     // -1, 0 or 1 steps of GameConfig.BuildHeightStep from where the building would stand.
     public int HeightSteps { get; private set; }
 
-    // On the grid: aimed at free cells. Free placement: always.
-    public bool CanPlace => gridPrefab == null || (isAimed && inConflict.Count == 0);
+    // Everything is built around the core of the base.
+    public bool IsNearCore => Current != null && FromCore(Current.transform.position) <= config.BuildRadius;
+
+    // Near the core but not on it, and on the grid - aimed at free cells.
+    public bool CanPlace => IsNearCore && !IsOnCore && (gridPrefab == null || (isAimed && inConflict.Count == 0));
+
+    private bool IsOnCore
+    {
+        get
+        {
+            Vector3 middle = core.transform.position;
+            if (gridPrefab == null)
+                return FromCore(Current.transform.position) < CoreClearance * 1.6f;
+
+            Vector2 min = (Vector2)footprint.Min * grid.CellSize;
+            Vector2 max = min + (Vector2)footprint.Size * grid.CellSize;
+            var nearest = new Vector2(Mathf.Clamp(middle.x, min.x, max.x), Mathf.Clamp(middle.z, min.y, max.y));
+            return Vector2.Distance(nearest, new Vector2(middle.x, middle.z)) < CoreClearance;
+        }
+    }
+
+    private float FromCore(Vector3 point) =>
+        Vector3.ProjectOnPlane(point - core.transform.position, Vector3.up).magnitude;
 
     public bool CanAfford(Ghost ghost) => wallet.Current >= ghost.requiredResources;
 

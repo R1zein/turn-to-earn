@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using Zenject;
@@ -37,6 +38,17 @@ public class EnemySpawner
 
         Debug.LogWarning($"No NavMesh near enemy portal at {position}");
         return null;
+    }
+
+    // One that lives on the map and walks its own route. Null when there is no NavMesh there.
+    public Enemy SpawnRoaming(Enemy prefab, IReadOnlyList<Vector3> route, TargetProfile profile)
+    {
+        if (!prefab.GetComponent<NPCMotor>().TrySample(route[0], 6f, out NavMeshHit hit))
+            return null;
+
+        Enemy enemy = Spawn(prefab, hit.position);
+        enemy.Roam(route, profile);
+        return enemy;
     }
 
     private Enemy SpawnAtPortal(Enemy prefab, Portal portal, Vector3 point, float health, float damage)

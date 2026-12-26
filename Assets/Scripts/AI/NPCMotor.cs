@@ -14,11 +14,13 @@ public class NPCMotor : MonoBehaviour
     private const float GroundFollow = 0.32f;
     private const float MaxStickSpeed = 5f;
     private const float PushGrace = 0.12f;
+    private const float SteepestNormal = 0.38f;    // y of the normal, about 67 degrees
 
     private readonly RaycastHit[] groundHits = new RaycastHit[8];
     private NavMeshAgent agent;
     private Rigidbody body;
     private CapsuleCollider capsule;
+    private float footRadius;    // of the widest collider it stands on: a spider's is a sphere
     private Vector3 orderedPoint;
     private float nextRepath;
     private float pushUntil;
@@ -43,6 +45,9 @@ public class NPCMotor : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         body = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
+        footRadius = capsule.radius;
+        if (TryGetComponent(out SphereCollider sphere) && !sphere.isTrigger)
+            footRadius = Mathf.Max(footRadius, sphere.radius);
         agent.updatePosition = false;
         agent.updateRotation = false;
         agent.autoTraverseOffMeshLink = false;
@@ -138,6 +143,17 @@ public class NPCMotor : MonoBehaviour
         body.AddForce(impulse, ForceMode.Impulse);
     }
 
+    // Puts the body somewhere else at once and forgets where it was going.
+    public void Relocate(Vector3 point)
+    {
+        IsAirborne = false;
+        agent.Warp(point);
+        body.position = point;
+        body.linearVelocity = Vector3.zero;
+        hasOrder = false;
+        hasRequestedPath = false;
+    }
+
     private void Update()
     {
         if (!CanPlanRoute)
@@ -173,9 +189,13 @@ public class NPCMotor : MonoBehaviour
         Vector3 planar = Vector3.MoveTowards(Horizontal(velocity), wish, agent.acceleration * dt);
         Vector3 normal = ground.normal;
         float vertical = -Vector3.Dot(planar, normal) / normal.y;
-        // Follow the down-slope or a short step when leaving a crest.
-        vertical -= Mathf.Clamp(gap / dt, 0f, MaxStickSpeed);
-        body.linearVelocity = planar + Vector3.up * vertical;
+        // Follow the down-slope or a short step when leaving a crest. Pressed into the
+        // surface, not straight down: down would also push the body along the slope.
+        Vector3 stick = normal * Mathf.Clamp(gap * normal.y / dt, 0f, MaxStickSpeed);
+        // Gravity acts after this and would drag the body down the slope: on a steep one
+        // that beats its acceleration, and it stands or slides where the NavMesh lets it go.
+        Vector3 slide = Vector3.ProjectOnPlane(Physics.gravity, normal) * dt;
+        body.linearVelocity = planar + Vector3.up * vertical - stick - slide;
         Turn(facingPoint is Vector3 point && !IsTraversingLink ? Horizontal(point - body.position) : planar);
     }
 
@@ -186,21 +206,31 @@ public class NPCMotor : MonoBehaviour
         Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + radius + GroundLift, bounds.center.z);
         float reach = IsGrounded ? GroundFollow : GroundContact;
         int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, groundHits,
-            GroundLift + reach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            GroundLift + reach + SlopeDrop(radius, SteepestNormal), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         support = default;
+        gap = 0f;
         float closest = float.PositiveInfinity;
         for (int i = 0; i < count; i++)
         {
             RaycastHit hit = groundHits[i];
             if (hit.rigidbody == body || (hit.rigidbody != null && !hit.rigidbody.isKinematic)
-                || hit.normal.y < 0.38f || hit.distance >= closest)
+                || hit.normal.y < SteepestNormal || hit.distance >= closest)
+                continue;
+
+            float hitGap = hit.distance - GroundLift - SlopeDrop(radius, hit.normal.y);
+            if (hitGap > reach)
                 continue;
             closest = hit.distance;
             support = hit;
+            gap = hitGap;
         }
-        gap = closest - GroundLift;
         return closest < float.PositiveInfinity;
     }
+
+    // The probe is thinner than the body, so on a slope it goes this much lower than a body
+    // that already touches the ground. Not a gap: pressing the body down into it would only
+    // push it down the slope.
+    private float SlopeDrop(float probeRadius, float normalY) => (footRadius - probeRadius) * (1f / normalY - 1f);
 
     private void Reattach()
     {

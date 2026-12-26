@@ -52,6 +52,13 @@ public class TargetSeeker : MonoBehaviour
 
     private void OnPathInterrupted() => targeting.ReportInterruptedPath(this);
 
+    // Another set of priorities for this one body, such as a camp's guard.
+    public void Use(TargetProfile other)
+    {
+        profile = other;
+        RequestRescan();
+    }
+
     public void RequestRescan() => targeting.RequestRescan(this);
 
     public void ConfigureSight(Transform muzzle, Predicate<Targetable> filter)

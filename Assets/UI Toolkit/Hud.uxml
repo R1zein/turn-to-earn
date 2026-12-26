@@ -78,6 +78,11 @@
                 <ui:Label name="WaveTitle" text="WAVE 1 IN" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
                 <ui:Label name="WaveValue" text="0:00" picking-mode="Ignore" class="text-accent text-md bold tracking" />
             </ui:VisualElement>
+            <!-- Health of the core: at 0% the game is lost (CoreHudController) -->
+            <ui:VisualElement picking-mode="Ignore" class="divider-top" style="align-self: stretch; align-items: flex-end; margin-top: 8px; padding-top: 6px;">
+                <ui:Label text="CORE" picking-mode="Ignore" class="text-muted text-sm tracking heavy" />
+                <ui:Label name="CoreValue" text="100%" picking-mode="Ignore" class="text-accent text-md bold tracking" />
+            </ui:VisualElement>
         </ui:VisualElement>
 
         <!-- Tools on the number keys, bottom centre: filled from the ToolSlot template -->

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
@@ -15,6 +16,12 @@ public abstract class NPCFacade : MonoBehaviour
     private TargetSeeker seeker;
     private bool isHeldStill;
     private bool wasFollowingPortalRoute;
+    private IReadOnlyList<Vector3> route;
+    private int routeIndex;
+    private float restUntil;
+
+    private const float RouteArrival = 2f;
+    private const float RouteRest = 3f;
 
     public StatsHandler Health => statsHandler;
     public Vector3 AimPoint => bodyCollider.bounds.center;
@@ -67,10 +74,45 @@ public abstract class NPCFacade : MonoBehaviour
         {
             if (Target != null && Target.IsAvailable)
                 motor.MoveTo(seeker.NavigationPoint ?? Target.ClosestPoint(transform.position));
+            else if (route != null)
+                FollowRoute();
             else
                 motor.Stop();
         }
         NPCAnimationControl(engaging);
+    }
+
+    // What it does while it has no target: walks these points in a circle, or stands at
+    // the only one. It notices and loses targets by `profile` instead of its own.
+    public void Roam(IReadOnlyList<Vector3> points, TargetProfile profile)
+    {
+        route = points;
+        routeIndex = 0;
+        seeker.Use(profile);
+    }
+
+    private void FollowRoute()
+    {
+        Vector3 offset = Vector3.ProjectOnPlane(route[routeIndex] - transform.position, Vector3.up);
+        if (offset.sqrMagnitude > RouteArrival * RouteArrival)
+        {
+            motor.MoveTo(route[routeIndex]);
+            restUntil = Time.time + RouteRest;
+            return;
+        }
+
+        motor.Stop();
+        if (route.Count > 1 && Time.time >= restUntil)
+            routeIndex = (routeIndex + 1) % route.Count;
+    }
+
+    public bool IsNearTarget(float distance) => Target != null && Target.IsAvailable
+        && (Target.ClosestPoint(AimPoint) - AimPoint).sqrMagnitude <= distance * distance;
+
+    public void ReturnTo(Vector3 point)
+    {
+        motor.Relocate(point);
+        seeker.RequestRescan();
     }
 
     private bool CanEngage(out Vector3 point)

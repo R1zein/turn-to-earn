@@ -15,6 +15,7 @@ public class Scene5Installer : GameplayInstaller
     {
         // Single instances already placed in the scene.
         Container.Bind<LevelAnchors>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<BaseCore>().FromComponentInHierarchy().AsSingle();
         Container.Bind<Player>().FromComponentInHierarchy().AsSingle();
         Container.Bind<ToolsSwap>().FromComponentInHierarchy().AsSingle();
         Container.Bind<Terrain>().FromComponentInHierarchy().AsSingle();
@@ -44,7 +45,10 @@ public class Scene5Installer : GameplayInstaller
         Container.Bind<DayCycle>().AsSingle();
         Container.BindInterfacesAndSelfTo<TimeManager>().AsSingle();
         Container.BindInterfacesTo<DayLighting>().AsSingle();
+        Container.BindInterfacesAndSelfTo<WaveStragglers>().AsSingle();
         Container.BindInterfacesAndSelfTo<WaveService>().AsSingle();
+        Container.BindInterfacesTo<CampService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<DefeatService>().AsSingle();
 
         // UI. StructureWindowController is opened by PlayerInteraction, so it is also bound to itself.
         Container.Bind<ItemCards>().AsSingle();
@@ -53,6 +57,8 @@ public class Scene5Installer : GameplayInstaller
         Container.BindInterfacesTo<NoticeHudController>().AsSingle();
         Container.BindInterfacesTo<ClockHudController>().AsSingle();
         Container.BindInterfacesTo<WaveHudController>().AsSingle();
+        Container.BindInterfacesTo<CoreHudController>().AsSingle();
+        Container.BindInterfacesTo<DefeatPanelController>().AsSingle();
         Container.BindInterfacesTo<PlayerHealthHudController>().AsSingle();
         Container.BindInterfacesTo<ToolBarController>().AsSingle();
         Container.BindInterfacesTo<BuildPanelController>().AsSingle();

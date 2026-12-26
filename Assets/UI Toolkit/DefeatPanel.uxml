@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="MainStyle.uss" />
+    <!-- The core is destroyed: the last screen of a game, over everything else -->
+    <ui:VisualElement name="DefeatPanel" class="hidden fill bg-scrim center">
+        <ui:VisualElement class="bg-surface frame" style="padding: 40px 70px; align-items: center;">
+            <ui:Label text="THE CORE IS DESTROYED" class="text-hot text-xl bold tracking" />
+            <ui:Label name="DefeatResult" text="REACHED WAVE 1" class="text-accent text-md tracking" style="margin-top: 12px; margin-bottom: 30px;" />
+            <ui:Button name="RestartButton" text="RESTART" class="btn" style="font-size: 28px; padding: 12px 40px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

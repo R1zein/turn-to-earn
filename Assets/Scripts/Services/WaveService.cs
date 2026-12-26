@@ -20,6 +20,7 @@ public class WaveService : IInitializable, IDisposable
     [Inject] private EnemySpawner spawner;
     [Inject] private ResourceWallet wallet;
     [Inject] private Notices notices;
+    [Inject] private WaveStragglers stragglers;
 
     private class Wave
     {
@@ -134,6 +135,7 @@ public class WaveService : IInitializable, IDisposable
             return;
         }
 
+        stragglers.Watch(enemy);
         enemy.Health.OnDeath += () =>
         {
             wallet.Add(balance.KillReward);
