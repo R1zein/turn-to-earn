@@ -72,6 +72,9 @@ public class AllResources : IEquatable<AllResources>
     // What is left of this amount when no kind may exceed `cap`.
     public AllResources CappedBy(AllResources cap) => Combine(this, cap, Math.Min);
 
+    // This part of it, 0..1, rounded down.
+    public AllResources Share(float part) => Combine(this, this, (a, _) => (int)(a * part));
+
     public static bool operator >(AllResources left, AllResources right) => right < left;
 
     public static bool operator <(AllResources left, AllResources right) =>

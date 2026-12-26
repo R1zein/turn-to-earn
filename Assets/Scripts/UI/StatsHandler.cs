@@ -9,19 +9,24 @@ public class StatsHandler : MonoBehaviour
     public event Action OnDeath;
     // HP or its maximum went up.
     public event Action OnHealed;
+    // Hit by someone's own hand or blade, and by whom: what a barricade pays back.
+    public event Action<StatsHandler> OnStruck;
     public Fraction fraction;
 
     // Turrets and damage zones keep hitting a body until it is destroyed;
     // without this flag every such hit would raise OnDeath again.
     public bool IsDead { get; private set; }
 
-    public void TakeDamage(float damage)
+    // Shots, blasts and traps leave the striker out: there is no one within reach to answer.
+    public void TakeDamage(float damage, StatsHandler striker = null)
     {
         if (IsDead)
             return;
 
         currHP -= damage;
         OnDamage?.Invoke();
+        if (striker != null)
+            OnStruck?.Invoke(striker);
         if (currHP <= 0)
         {
             IsDead = true;

@@ -187,7 +187,7 @@ public class BuildPanelController : IInitializable, IDisposable
         Structure structure = ghost.prefab.GetComponent<Structure>();
         detailHealth.EnableInClassList("hidden", structure == null);
         if (structure != null)
-            detailHealth.text = $"HP {Mathf.CeilToInt(structure.GetComponent<StatsHandler>().maxHP)}";
+            detailHealth.text = $"{(structure.IsConsumable ? "USES" : "HP")} {Mathf.CeilToInt(structure.GetComponent<StatsHandler>().maxHP)}";
 
         bool canAfford = buildService.CanAfford(ghost);
         detailHint.text = canAfford ? "CLICK - PICK   F - PLACE AND PAY" : "NOT ENOUGH";

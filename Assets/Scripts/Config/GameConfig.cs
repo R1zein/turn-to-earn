@@ -54,6 +54,18 @@ public class GameConfig : ScriptableObject
     [Tooltip("Seconds before a camp killed to the last one comes back")]
     [SerializeField] private float campRespawnSeconds = 600f;
 
+    [Header("Core of the base: strikes back when it is hurt")]
+    [Tooltip("A discharge each time the core loses this share of its full health")]
+    [SerializeField, Range(0.01f, 1f)] private float coreDischargeShare = 0.05f;
+    [Tooltip("Enemies struck by one discharge, the nearest first")]
+    [SerializeField] private int coreDischargeTargets = 5;
+    [SerializeField] private float coreDischargeDamage = 60f;
+    [Tooltip("How far lightning reaches from the core, m")]
+    [SerializeField] private float coreDischargeRadius = 15f;
+    [SerializeField] private LightningBolt coreBolt;
+    [Tooltip("Visual spawned on each enemy struck")]
+    [SerializeField] private GameObject coreBoltHit;
+
     [Header("Drone bomb")]
     [SerializeField] private DroneBomb bombPrefab;
     [Tooltip("Blast radius, m. With the damages below a 100 HP zombie dies within ~7 m: a crowd of ten")]
@@ -169,6 +181,13 @@ public class GameConfig : ScriptableObject
     public float CampWakeDistance => campWakeDistance;
     public float CampSleepDistance => campSleepDistance;
     public float CampRespawnSeconds => campRespawnSeconds;
+
+    public float CoreDischargeShare => coreDischargeShare;
+    public int CoreDischargeTargets => coreDischargeTargets;
+    public float CoreDischargeDamage => coreDischargeDamage;
+    public float CoreDischargeRadius => coreDischargeRadius;
+    public LightningBolt CoreBolt => coreBolt;
+    public GameObject CoreBoltHit => coreBoltHit;
 
     public float BuildRadius => buildRadius;
     public float BuildCellSize => buildCellSize;

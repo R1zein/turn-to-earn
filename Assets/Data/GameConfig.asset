@@ -325,6 +325,12 @@ MonoBehaviour:
   campWakeDistance: 140
   campSleepDistance: 180
   campRespawnSeconds: 600
+  coreDischargeShare: 0.05
+  coreDischargeTargets: 5
+  coreDischargeDamage: 60
+  coreDischargeRadius: 15
+  coreBolt: {fileID: 1928873124900100462, guid: b4ee626e36132ff4c9883fb856f384b7, type: 3}
+  coreBoltHit: {fileID: 1065618375357958, guid: 6f8068e2c99ffb04b932ec74e5773db5, type: 3}
   bombPrefab: {fileID: 7225166753703294219, guid: 02544cefd2fd4a749b563036e67fe1ca, type: 3}
   bombRadius: 9
   bombCenterDamage: 300
