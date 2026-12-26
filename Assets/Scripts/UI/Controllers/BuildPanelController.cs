@@ -178,11 +178,12 @@ public class BuildPanelController : IInitializable, IDisposable
         // Size and health are read off what the ghost places. The shop table stands
         // off the grid, so it has no size in cells.
         GridBuilding onGrid = ghost.prefab.GetComponent<GridBuilding>();
+        bool line = ghost.prefab.TryGetComponent(out WallSegment wall) && !wall.IsGate;
         detailSize.EnableInClassList("hidden", onGrid == null);
         if (onGrid != null)
         {
             Vector2Int size = onGrid.SizeTurned(0);
-            detailSize.text = $"SIZE {size.x} x {size.y}";
+            detailSize.text = line ? "SECTION 2 x 2" : $"SIZE {size.x} x {size.y}";
         }
         Structure structure = ghost.prefab.GetComponent<Structure>();
         detailHealth.EnableInClassList("hidden", structure == null);
@@ -191,6 +192,8 @@ public class BuildPanelController : IInitializable, IDisposable
 
         bool canAfford = buildService.CanAfford(ghost);
         detailHint.text = canAfford ? "CLICK - PICK   F - PLACE AND PAY" : "NOT ENOUGH";
+        if (line && canAfford)
+            detailHint.text = "F - START   AIM   F - BUILD";
         // .heavy is only for muted captions: it outlines in the muted colour.
         detailHint.EnableInClassList("text-muted", canAfford);
         detailHint.EnableInClassList("heavy", canAfford);

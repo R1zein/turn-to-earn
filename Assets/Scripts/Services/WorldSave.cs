@@ -37,6 +37,7 @@ public class UnitState
 public class BuildingState : UnitState
 {
     public bool onGrid;
+    public bool shortWall;
     public Vector2Int min;
     public int turns, storage;
     public AllResources price, upgrades, weaponCost;

@@ -45,6 +45,8 @@ public class Inventory : MonoBehaviour
             dismantler.Aim(isHit ? hit.collider : null);
         else if (isHit)
             buildService.Aim(hit.point);
+        else
+            buildService.Miss();
     }
 
     private void Confirm()

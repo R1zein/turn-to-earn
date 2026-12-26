@@ -38,7 +38,12 @@ public class BuildHintController : IInitializable, ITickable
         string place = !buildService.CanAfford(buildService.Current) ? "NOT ENOUGH RESOURCES"
             : !buildService.IsNearCore ? "TOO FAR FROM THE CORE"
             : !buildService.CanPlace ? "NO ROOM HERE"
-            : "F - PLACE";
+            : buildService.IsWall && !buildService.Drawing ? "F - START" : "F - PLACE";
+        if (buildService.IsWall)
+        {
+            string action = buildService.Drawing ? "WHEEL - FLIP" : "WHEEL - TURN";
+            return $"{buildService.WallCount} x 2m   /   {buildService.WallCost} WOOD     {place}     {action}     Z/X - HEIGHT     TAB - CANCEL";
+        }
         string end = "     " + place + "     TAB - CHANGE OR CANCEL";
         if (!buildService.IsOnGrid)
             return "WHEEL - TURN" + end;

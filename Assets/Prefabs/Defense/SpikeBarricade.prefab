@@ -259,6 +259,7 @@ MonoBehaviour:
   size: {x: 2, y: 1}
   footprintCentre: {x: 0, y: 0}
   sockets: []
+  followSurface: 1
   hasWalkway: 0
   extraCells: []
 --- !u!114 &6354729139745807209

@@ -33,7 +33,7 @@ public class WallMeshCuts
     {
         if (!walls.TryGetValue(wall, out WallCuts cuts))
         {
-            cuts = new WallCuts { Original = wall.GetComponent<MeshFilter>().sharedMesh };
+            cuts = new WallCuts { Original = wall.Frame.sharedMesh };
             walls.Add(wall, cuts);
         }
         cuts.Cuts.Add(new Cut { Owner = owner, Frame = frame, Boxes = new List<Bounds>(boxes).ToArray(), FreesWay = freesWay });
@@ -62,8 +62,8 @@ public class WallMeshCuts
     private void Rebuild(WallSegment wall, WallCuts cuts)
     {
         DestroyCopies(cuts);
-        var filter = wall.GetComponent<MeshFilter>();
-        var collider = wall.GetComponent<MeshCollider>();
+        var filter = wall.Frame;
+        var collider = filter.GetComponent<MeshCollider>();
         if (cuts.Cuts.Count == 0)
         {
             filter.sharedMesh = cuts.Original;

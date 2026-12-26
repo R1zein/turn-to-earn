@@ -67,6 +67,7 @@ public class SettlementSave
             if (body.TryGetComponent(out GridBuilding grid))
             {
                 b.onGrid = true;
+                b.shortWall = grid.Footprint.Size == new Vector2Int(2, 2) && body.TryGetComponent<WallSegment>(out _);
                 b.min = grid.Footprint.Min;
                 b.turns = grid.QuarterTurns;
                 b.price = grid.Price;
@@ -101,6 +102,8 @@ public class SettlementSave
             if (b.onGrid)
             {
                 var grid = body.GetComponent<GridBuilding>();
+                if (b.shortWall)
+                    grid.FitWallSection();
                 build.Settle(grid, new GridFootprint(b.min, grid.SizeTurned(b.turns)), b.turns, b.price);
             }
             if (b.storage > 1)

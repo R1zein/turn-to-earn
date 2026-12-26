@@ -88,7 +88,7 @@ public class WallStairs
         float along = Vector3.Dot(offset, first.Along);
         Vector3 across = Vector3.ProjectOnPlane(offset - first.Along * along, Vector3.up);
         float rise = Mathf.Abs(offset.y);
-        if (Mathf.Abs(Mathf.Abs(along) - WallSegment.HalfLength * 2f) > LineTolerance
+        if (Mathf.Abs(Mathf.Abs(along) - first.HalfLength - second.HalfLength) > LineTolerance
             || across.magnitude > LineTolerance
             || rise < MinRise || rise > MaxRise)
             return;
@@ -98,9 +98,10 @@ public class WallStairs
         // Which end of the lower wall touches the upper one.
         int end = Vector3.Dot(upper.transform.position - lower.transform.position, lower.Along) > 0f ? 1 : -1;
         float run = StepCount(rise) * StepRun;
-        Vector2 span = end > 0
-            ? new Vector2(WallSegment.HalfLength - run, WallSegment.HalfLength)
-            : new Vector2(-WallSegment.HalfLength, -WallSegment.HalfLength + run);
+        float scale = lower.transform.localScale.x;
+        Vector2 span = (end > 0
+            ? new Vector2(lower.HalfLength - run, lower.HalfLength)
+            : new Vector2(-lower.HalfLength, -lower.HalfLength + run)) / scale;
         var stair = new Stair { Lower = lower, Upper = upper, Root = Build(lower, end, rise) };
         stairs.Add(stair);
         // The deck boards under the steps, in the lower wall's own frame.
@@ -122,7 +123,7 @@ public class WallStairs
         // means a half turn, which the symmetric step mesh does not mind.
         Transform body = lower.transform;
         Quaternion rotation = body.rotation * Quaternion.Euler(0f, end > 0 ? 0f : 180f, 0f);
-        Vector3 start = body.TransformPoint(new Vector3(end * (WallSegment.HalfLength - run), DeckHeight, WalkwayMiddle));
+        Vector3 start = body.position + rotation * new Vector3(lower.HalfLength - run, DeckHeight, end * WalkwayMiddle);
 
         var root = new GameObject("WallStairs");
         root.transform.SetPositionAndRotation(start, rotation);

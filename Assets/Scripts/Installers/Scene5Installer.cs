@@ -37,6 +37,7 @@ public class Scene5Installer : GameplayInstaller
         Container.Bind<WallCorners>().AsSingle();
         Container.Bind<StructureLookup>().AsSingle();
         Container.Bind<WallStairs>().AsSingle();
+        Container.Bind<WallRun>().AsSingle();
         Container.Bind<BuildService>().AsSingle();
         Container.Bind<StructureUpgrades>().AsSingle();
         Container.Bind<Dismantler>().AsSingle();

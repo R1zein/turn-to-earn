@@ -21,6 +21,7 @@ public class BuildService
     [Inject] private BuildGridOverlay overlay;
     [Inject] private GameConfig config;
     [Inject] private BaseCore core;
+    [Inject] private WallRun line;
 
     // Kept free around the middle of the core, which is not on the grid itself.
     private const float CoreClearance = 2.5f;
@@ -30,6 +31,7 @@ public class BuildService
 
     private GridBuilding gridPrefab;   // null = free placement
     private int quarterTurns;
+    private int aimedTurns;
     private float scrollSum;
     private GridFootprint footprint;
     private bool isAimed;
@@ -37,12 +39,17 @@ public class BuildService
     public Ghost Current { get; private set; }
 
     public bool IsOnGrid => gridPrefab != null;
+    public bool IsWall => line.Active;
+    public bool Drawing => line.Drawing;
+    public int WallCount => line.Count;
+    public int WallCost => line.Cost;
 
     // -1, 0 or 1 steps of GameConfig.BuildHeightStep from where the building would stand.
     public int HeightSteps { get; private set; }
 
     // Everything is built around the core of the base.
-    public bool IsNearCore => Current != null && FromCore(Current.transform.position) <= config.BuildRadius;
+    public bool IsNearCore => Current != null && FromCore(Current.transform.position) <= config.BuildRadius
+        && (!IsWall || FromCore(line.Last) <= config.BuildRadius);
 
     // Near the core but not on it, and on the grid - aimed at free cells.
     public bool CanPlace => IsNearCore && !IsOnCore && (gridPrefab == null || (isAimed && inConflict.Count == 0));
@@ -65,7 +72,8 @@ public class BuildService
     private float FromCore(Vector3 point) =>
         Vector3.ProjectOnPlane(point - core.transform.position, Vector3.up).magnitude;
 
-    public bool CanAfford(Ghost ghost) => wallet.Current >= ghost.requiredResources;
+    public bool CanAfford(Ghost ghost) => wallet.Current >=
+        (IsWall && ghost == Current ? ghost.requiredResources * line.Count : ghost.requiredResources);
 
     // Changing one's mind: the ghost already in hand gives way to the new one.
     public void Pick(Ghost prefab)
@@ -76,6 +84,8 @@ public class BuildService
         Cancel();
         Current = placer.SpawnGhost(prefab);
         gridPrefab = prefab.prefab.GetComponent<GridBuilding>();
+        if (prefab.prefab.TryGetComponent(out WallSegment wall) && !wall.IsGate)
+            line.Begin(prefab, Current);
         quarterTurns = 0;
         scrollSum = 0f;
         isAimed = false;
@@ -93,6 +103,7 @@ public class BuildService
             ClearConflicts();
             overlay.Hide();
         }
+        line.Clear();
         Object.Destroy(Current.gameObject);
         Current = null;
         gridPrefab = null;
@@ -102,6 +113,12 @@ public class BuildService
     {
         if (gridPrefab != null)
             HeightSteps = Mathf.Clamp(HeightSteps + steps, -1, 1);
+    }
+
+    public void Miss()
+    {
+        if (IsWall)
+            isAimed = false;
     }
 
     // The player's aim landed here.
@@ -116,10 +133,18 @@ public class BuildService
             return;
         }
 
+        if (IsWall)
+        {
+            footprint = line.Aim(point, quarterTurns, HeightSteps);
+            isAimed = true;
+            ShowConflicts();
+            overlay.Show(footprint);
+            return;
+        }
         footprint = SnappedFootprint(point, out GridBuilding joined);
         isAimed = true;
 
-        Quaternion rotation = Quaternion.Euler(0f, quarterTurns * 90f, 0f);
+        Quaternion rotation = Quaternion.Euler(0f, aimedTurns * 90f, 0f);
         Vector3 pivot = gridPrefab.PivotFor(grid.Centre(footprint), rotation);
         pivot.y = StandingHeight(joined) + HeightSteps * config.BuildHeightStep;
         Current.transform.SetPositionAndRotation(pivot, rotation);
@@ -144,19 +169,37 @@ public class BuildService
         if (Mathf.Abs(scrollSum) < 1f)
             return;
 
-        quarterTurns = (quarterTurns + (scrollSum > 0f ? 1 : 3)) % 4;
+        if (Drawing)
+            line.Flip();
+        else
+            quarterTurns = (quarterTurns + (scrollSum > 0f ? 1 : 3)) % 4;
         scrollSum = 0f;
     }
 
     public bool TryPlaceCurrent()
     {
-        if (Current == null || !CanPlace || !wallet.TrySpend(Current.requiredResources))
+        if (Current == null || !CanPlace)
+            return false;
+        if (IsWall)
+        {
+            if (!Drawing)
+            {
+                line.Pin();
+                return false;
+            }
+            if (!IsFree(footprint.Cells) || !wallet.TrySpend(Current.requiredResources * line.Count))
+                return false;
+            line.Place(this);
+            Cancel();
+            return true;
+        }
+        if (!wallet.TrySpend(Current.requiredResources))
             return false;
 
         GameObject placed = placer.PlaceStructure(Current.prefab, Current.transform.position, Current.transform.rotation);
         if (gridPrefab != null)
         {
-            Settle(placed.GetComponent<GridBuilding>(), footprint, quarterTurns, Current.requiredResources);
+            Settle(placed.GetComponent<GridBuilding>(), footprint, aimedTurns, Current.requiredResources);
             ClearConflicts();
             overlay.Hide();
         }
@@ -171,6 +214,8 @@ public class BuildService
     // its neighbours in corners and stairs. `price` is what dismantling pays back.
     public void Settle(GridBuilding placed, GridFootprint cells, int turns, AllResources price)
     {
+        if (cells.Size == new Vector2Int(2, 2) && placed.TryGetComponent<WallSegment>(out _))
+            placed.FitWallSection();
         placed.Claim(cells, turns, price);
         if (placed.TryGetComponent(out WallSegment wall))
             wall.Join();
@@ -180,10 +225,39 @@ public class BuildService
     // GameConfig.BuildSnapDistance of the aim; if there is none, the cells under the aim.
     private GridFootprint SnappedFootprint(Vector3 point, out GridBuilding joined)
     {
+        aimedTurns = quarterTurns;
         Vector2Int size = gridPrefab.SizeTurned(quarterTurns);
         GridFootprint best = grid.FootprintAt(point, size);
+        if (gridPrefab.Sockets.Count == 0)
+        {
+            joined = null;
+            return best;
+        }
         float bestDistance = config.BuildSnapDistance;
-        joined = null;
+        GridBuilding closest = null;
+        bool gate = gridPrefab.TryGetComponent<Gate>(out _);
+        Vector2Int block = new(2, 2);
+        bool closesGap = false;
+
+        void Consider(GridBuilding other, Vector2Int min, Vector2Int facing, int turn)
+        {
+            var candidate = new GridFootprint(min, size);
+            Vector3 centre = grid.Centre(candidate);
+            float distance = Vector2.Distance(new Vector2(point.x, point.z), new Vector2(centre.x, centre.z));
+            if (distance >= config.BuildSnapDistance)
+                return;
+            // Prefer a gate joining both sides of an opening over an equally
+            // close corner that would leave one side of the enclosure open.
+            bool closes = gate && HasOppositeWall(candidate, -facing);
+            if ((closesGap && !closes) || (closesGap == closes && distance >= bestDistance)
+                || !IsFree(gridPrefab.CellsAt(candidate, turn)))
+                return;
+            closesGap = closes;
+            aimedTurns = turn;
+            best = candidate;
+            bestDistance = distance;
+            closest = other;
+        }
 
         foreach (GridBuilding building in grid.Placed)
         {
@@ -195,23 +269,43 @@ public class BuildService
                 Vector2Int outward = building.SocketOutward(theirs);
                 foreach (GridSocket ours in gridPrefab.Sockets)
                 {
-                    if (GridBuilding.TurnedOutward(ours, quarterTurns) != -outward)
-                        continue;
-
-                    Vector2Int min = building.SocketCell(theirs) + outward - gridPrefab.TurnedCell(ours, quarterTurns);
-                    var candidate = new GridFootprint(min, size);
-                    Vector3 centre = grid.Centre(candidate);
-                    float distance = Vector2.Distance(new Vector2(point.x, point.z), new Vector2(centre.x, centre.z));
-                    if (distance < bestDistance && IsFree(gridPrefab.CellsAt(candidate, quarterTurns)))
+                    Vector2Int facing = GridBuilding.TurnedOutward(ours, quarterTurns);
+                    if (facing == -outward)
+                        Consider(building, building.SocketCell(theirs) + outward - gridPrefab.TurnedCell(ours, quarterTurns),
+                            facing, quarterTurns);
+                    else if (gate && facing != outward && building.TryGetComponent<WallSegment>(out _))
                     {
-                        best = candidate;
-                        bestDistance = distance;
-                        joined = building;
+                        // A gate can finish either leg of a right angle. Match the
+                        // two terminal squares, never the animated door opening.
+                        Vector2Int offset = building.Footprint.Min
+                            + Vector2Int.Scale(Vector2Int.Max(outward, Vector2Int.zero), building.Footprint.Size - block)
+                            - Vector2Int.Scale(Vector2Int.Max(facing, Vector2Int.zero), size - block);
+                        Vector3 front = Quaternion.Euler(0, quarterTurns * 90f, 0) * Vector3.forward;
+                        float a = Vector3.Dot(front, new Vector3(outward.x, 0, outward.y));
+                        float b = Vector3.Dot(building.transform.forward, new Vector3(facing.x, 0, facing.y));
+                        int turn = a * b < 0 ? (quarterTurns + 2) % 4 : quarterTurns;
+                        Consider(building, offset + outward * 2, facing, turn);
+                        Consider(building, offset - facing * 2, facing, turn);
                     }
                 }
             }
         }
+        joined = closest;
         return best;
+    }
+
+    private bool HasOppositeWall(GridFootprint gate, Vector2Int end)
+    {
+        Vector2Int terminal = gate.Min + Vector2Int.Scale(Vector2Int.Max(end, Vector2Int.zero),
+            gate.Size - new Vector2Int(2, 2));
+        Vector2Int side = new(-end.y, end.x);
+        return HasWall(terminal + end * 2) || HasWall(terminal + side * 2) || HasWall(terminal - side * 2);
+    }
+
+    private bool HasWall(Vector2Int min)
+    {
+        GridBuilding body = grid.At(min);
+        return body != null && grid.At(min + Vector2Int.one) == body && body.TryGetComponent<WallSegment>(out _);
     }
 
     private bool IsFree(IEnumerable<Vector2Int> cells)

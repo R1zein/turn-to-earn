@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1006960756931416901}
   - component: {fileID: 5370401879430597476}
   - component: {fileID: 6164451324744821522}
+  - component: {fileID: 8277214445926557531}
   m_Layer: 0
   m_Name: Fortification_Gate
   m_TagString: Untagged
@@ -766,3 +767,16 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 2.422569, y: 1.904544, z: 0.5999345}
   m_TimeToStationary: 0.5
+--- !u!114 &8277214445926557531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118856984699074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b18d306a0ad3d44b9256257c1783a78, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WallSegment
+  frame: {fileID: 33551546327598978}

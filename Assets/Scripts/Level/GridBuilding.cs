@@ -66,6 +66,30 @@ public class GridBuilding : MonoBehaviour
 
     public int QuarterTurns => quarterTurns;
 
+    // The source wall is four metres wide. Only instances of new runs use
+    // the shorter span, so old saves keep their original four occupied columns.
+    public void FitWallSection()
+    {
+        if (size.x != 4)
+            return;
+        size.x = 2;
+        footprintCentre.x *= 0.5f;
+        transform.localScale = new Vector3(0.5f, 1f, 1f);
+        for (int i = 0; i < sockets.Length; i++)
+            sockets[i].cell.x /= 2;
+        for (int i = 0; i < extraCells.Length; i++)
+            extraCells[i].x /= 2;
+        // Ladder width stays full size and its foot stays in the reserved cell.
+        if (extraCells.Length > 0)
+        {
+            Transform ladder = transform.GetChild(0);
+            var offset = ladder.localPosition;
+            offset.x = extraCells[0].x == 0 ? -1f : 1f;
+            ladder.localPosition = offset;
+            ladder.localScale = new Vector3(2f, 1f, 1f);
+        }
+    }
+
     // World height of the top of the mesh, once placed.
     public float Top { get; private set; }
 
@@ -79,7 +103,17 @@ public class GridBuilding : MonoBehaviour
         foreach (Vector2Int cell in cells.Cells)
             yield return cell;
         foreach (Vector2Int extra in extraCells)
-            yield return cells.Min + TurnedCell(extra, turns);
+        {
+            // Upgrade checks use the original four-column ladder prefab
+            // before the new instance has been fitted to the shorter span.
+            if (size.x == 4 && cells.Size == new Vector2Int(2, 2) && hasWalkway)
+            {
+                Vector2Int foot = new(extra.x / 2, extra.y);
+                yield return cells.Min + RotateCell(foot, turns, cells.Size);
+            }
+            else
+                yield return cells.Min + TurnedCell(extra, turns);
+        }
     }
 
     // Where the prefab's pivot goes for its cells to be centred on `centre`.
@@ -88,7 +122,9 @@ public class GridBuilding : MonoBehaviour
 
     // A cell in the prefab's frame (a socket's, an extra one), as an offset from the
     // footprint's corner, after quarter turns. Cells outside the footprint turn with it.
-    public Vector2Int TurnedCell(Vector2Int c, int turns)
+    public Vector2Int TurnedCell(Vector2Int c, int turns) => RotateCell(c, turns, size);
+
+    private Vector2Int RotateCell(Vector2Int c, int turns, Vector2Int size)
     {
         switch (turns)
         {

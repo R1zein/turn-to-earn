@@ -125,7 +125,7 @@ public class WallCorners
         if (model != null)
         {
             Transform body = corner.Through.transform;
-            Vector3 end = body.TransformPoint(new Vector3(corner.ThroughEnd * WallSegment.HalfLength, 0f, 0f));
+            Vector3 end = body.position + body.right * (corner.ThroughEnd * corner.Through.HalfLength);
             GameObject part = placer.Place(model, end, body.rotation);
             part.transform.localScale = new Vector3(corner.ThroughEnd, 1f, 1f);
             corner.Parts.Add(part);
@@ -154,8 +154,8 @@ public class WallCorners
     // The corner the two walls make, if they touch the right way; its parts not built yet.
     private Corner Match(WallSegment first, WallSegment second)
     {
-        Vector2Int firstAxis = Axis(first.Cells);
-        if (firstAxis == Axis(second.Cells))
+        Vector2Int firstAxis = Axis(first);
+        if (firstAxis == Axis(second))
             return null;
 
         for (int firstEnd = -1; firstEnd <= 1; firstEnd += 2)
@@ -178,6 +178,12 @@ public class WallCorners
                     ButtingEnd = firstButts ? firstEnd : secondEnd,
                 };
                 Vector3 towardsThrough = new Vector3(step.x, 0f, step.y).normalized * (firstButts ? 1f : -1f);
+                if (Vector3.Dot(corner.Butting.Along * corner.ButtingEnd, towardsThrough) < 0.5f)
+                    continue;
+                // A square section has the same end block on both ends.
+                // Never cut the end that continues straight into another wall.
+                if (Continues(corner.Through, corner.ThroughEnd))
+                    continue;
                 Vector3 towardsThroughBody = corner.Through.Along * -corner.ThroughEnd;
 
                 // Inner: the butting wall is on the through wall's walkway side and its own
@@ -187,21 +193,29 @@ public class WallCorners
                 if (side < -0.5f && facing > 0.5f)
                     corner.IsInner = true;
                 else if (!(side > 0.5f && facing < -0.5f))
-                    return null;
+                    continue;
                 return corner;
             }
         }
         return null;
     }
 
-    private static Vector2Int Axis(GridFootprint cells) =>
-        cells.Size.x > cells.Size.y ? Vector2Int.right : Vector2Int.up;
+    private Vector2Int Axis(WallSegment wall) =>
+        Mathf.Abs(wall.Along.x) > 0.5f ? Vector2Int.right : Vector2Int.up;
+
+    private bool Continues(WallSegment wall, int end)
+    {
+        Vector3 direction = wall.Along * end;
+        Vector2Int step = new Vector2Int(Mathf.RoundToInt(direction.x), Mathf.RoundToInt(direction.z));
+        GridBuilding next = grid.At(EndBlock(wall, end) + step * EndCells);
+        return next != null && next.TryGetComponent(out WallSegment other) && Axis(other) == Axis(wall);
+    }
 
     // The corner cell of the 2 x 2 block at the wall's -1 or +1 end (along its X).
     private Vector2Int EndBlock(WallSegment wall, int end)
     {
         GridFootprint cells = wall.Cells;
-        Vector2Int axis = Axis(cells);
+        Vector2Int axis = Axis(wall);
         Vector2Int last = cells.Min + axis * (Mathf.Max(cells.Size.x, cells.Size.y) - EndCells);
         Vector3 lastCentre = grid.Centre(new GridFootprint(last, Vector2Int.one * EndCells));
         bool lastIsPlusEnd = Vector3.Dot(lastCentre - wall.transform.position, wall.Along) > 0f;
@@ -246,12 +260,12 @@ public class WallCorners
 
     private void AddArm(Corner corner, WallSegment wall, int end, float offset, float drop)
     {
-        float length = offset - WallSegment.HalfLength;
+        float length = offset - wall.HalfLength;
         if (length < MinArmLength)
             return;
 
         Transform body = wall.transform;
-        Vector3 position = body.position + wall.Along * (end * WallSegment.HalfLength) + Vector3.down * drop;
+        Vector3 position = body.position + wall.Along * (end * wall.HalfLength) + Vector3.down * drop;
         GameObject arm = placer.Place(end > 0 ? config.WallArmRight : config.WallArmLeft, position, body.rotation);
         arm.transform.localScale = new Vector3(length / ArmMeshLength, 1f, 1f);
         corner.Parts.Add(arm);
