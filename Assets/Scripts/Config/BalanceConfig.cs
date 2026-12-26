@@ -105,6 +105,8 @@ public class ToolTier
     public float Damage;
     [Tooltip("Pickaxe and axe: times what a node gives per hit")]
     public float Yield = 1f;
+    [Tooltip("Maximum units per strike after the yield multiplier. Zero means no limit.")]
+    [Min(0)] public int MaxPerHit;
     [Tooltip("Pickaxe and axe: what it can mine")]
     public MineableResource[] Mines = new MineableResource[0];
     [Tooltip("Hammer: HP given back per hit")]

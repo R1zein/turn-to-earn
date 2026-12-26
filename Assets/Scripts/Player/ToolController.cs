@@ -62,7 +62,8 @@ public class ToolController : MonoBehaviour
             notices.Show("NEEDS A BETTER " + kind.ToString().ToUpperInvariant());
         else if (equipment.CanMine(kind, node.resource))
         {
-            if (node.TakeHit(equipment.Tier(kind).Yield))
+            ToolTier tier = equipment.Tier(kind);
+            if (node.TakeHit(tier.Yield, tier.MaxPerHit))
                 soundController.PlayMiningSound();
             else
                 notices.Show("STORAGE IS FULL");

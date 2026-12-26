@@ -39,6 +39,10 @@ public class GridBuilding : MonoBehaviour
     [Tooltip("Centre of those cells in the prefab's own frame (X, Z), in metres: meshes are rarely centred on their pivot")]
     [SerializeField] private Vector2 footprintCentre;
     [SerializeField] private GridSocket[] sockets = new GridSocket[0];
+    [Tooltip("Rest a thin structure on the terrain at its centre instead of rounding its base down")]
+    [SerializeField] private bool followSurface;
+    public bool FollowSurface => followSurface;
+
     [Tooltip("Has a walkway on its +Z side, which a tower opens up to")]
     [SerializeField] private bool hasWalkway;
     [Tooltip("Cells outside the footprint it also blocks (the foot of a wall's ladder), in the same frame as the sockets' cells")]

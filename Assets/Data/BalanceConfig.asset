@@ -433,6 +433,7 @@ MonoBehaviour:
     Icon: {fileID: 21300000, guid: 38d4ae0ab8a36b54293a4a37f6cca764, type: 3}
     Damage: 0
     Yield: 0.5
+    MaxPerHit: 10
     Mines: 0000000005000000
     Repair: 0
   - Kind: 1

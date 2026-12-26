@@ -20,6 +20,8 @@ public class ResourceScatterRules : ScriptableObject
         [Tooltip("Grows where one of these layers is the strongest; empty - anywhere")]
         public TerrainLayer[] Biomes = new TerrainLayer[0];
         public int Count = 20;
+        [Tooltip("Prefer short trips from the core for the first few nodes of this rule")]
+        [Min(0)] public int StarterCount;
         [Tooltip("Metres from the core")]
         public float MinDistance = 30f;
         public float MaxDistance = 2500f;
@@ -28,7 +30,7 @@ public class ResourceScatterRules : ScriptableObject
         public float MaxSlope = 25f;
     }
 
-    private const int AttemptsPerPoint = 150;
+    private const int AttemptsPerPoint = 1200;
     private const float NavMeshTolerance = 1.5f;
 
     [SerializeField] private int seed = 1;
@@ -68,9 +70,35 @@ public class ResourceScatterRules : ScriptableObject
         {
             ResourceArea area = CreateArea(rule, root);
             int placed = 0;
-            for (int attempt = 0; attempt < rule.Count * AttemptsPerPoint && placed < rule.Count; attempt++)
+            int attempts = rule.Count * AttemptsPerPoint;
+            Vector3 centre = core.transform.position;
+            while (placed < rule.Count && attempts > 0)
             {
-                if (!TryFindPlace(rule, random, core.transform.position, terrain, map, anchors, taken, out Vector3 place))
+                // Pick the least crowded of several reachable sites. Prefer nearby
+                // sites for the first few starter nodes, retaining all safety checks.
+                bool starter = placed < rule.StarterCount;
+                float best = float.NegativeInfinity;
+                Vector3 place = default;
+                int candidates = 0;
+                int budget = Mathf.Max(1, attempts / (rule.Count - placed));
+                while (budget-- > 0 && candidates < (starter ? 8 : 4))
+                {
+                    attempts--;
+                    if (!TryFindPlace(rule, random, centre, terrain, map, anchors, taken, out Vector3 site))
+                        continue;
+
+                    candidates++;
+                    float score = starter ? -(site - centre).sqrMagnitude : float.PositiveInfinity;
+                    if (!starter)
+                        foreach (Vector3 other in taken)
+                            score = Mathf.Min(score, (other - site).sqrMagnitude);
+                    if (score > best)
+                    {
+                        best = score;
+                        place = site;
+                    }
+                }
+                if (candidates == 0)
                     continue;
 
                 var point = new GameObject(rule.Name + " " + placed).transform;
@@ -119,7 +147,9 @@ public class ResourceScatterRules : ScriptableObject
         foreach (Collider near in Physics.OverlapSphere(place, obstacleClearance, Physics.AllLayers, QueryTriggerInteraction.Ignore))
             if (near is not TerrainCollider)
                 return false;
-        if (Physics.Raycast(place + Vector3.up * 60f, Vector3.down, out RaycastHit above, 59f) && above.collider is not TerrainCollider)
+        // The sea trigger extends over dry beach. Only solid overhead geometry blocks a node.
+        if (Physics.Raycast(place + Vector3.up * 60f, Vector3.down, out RaycastHit above, 59f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && above.collider is not TerrainCollider)
             return false;
 
         var route = new NavMeshPath();

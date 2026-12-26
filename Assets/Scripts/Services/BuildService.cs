@@ -226,6 +226,12 @@ public class BuildService
     // away: walkways then meet, where a step of ground would otherwise break them.
     private float StandingHeight(GridBuilding joined)
     {
+        if (gridPrefab.FollowSurface)
+        {
+            Vector3 centre = grid.Centre(footprint);
+            return grid.GroundHeight(centre.x, centre.z);
+        }
+
         float ground = grid.BaseHeight(footprint);
         if (joined == null)
             return ground;

@@ -35,7 +35,7 @@ public abstract class ResourceController : MonoBehaviour
 
     // `yield` is the tool's or the bot's: a better one empties the node faster, it does
     // not get more out of it. False when there is nowhere to put the resource.
-    public bool TakeHit(float yield = 1f)
+    public bool TakeHit(float yield = 1f, int maxPerHit = 0)
     {
         if (isDying)
             return true;
@@ -43,6 +43,8 @@ public abstract class ResourceController : MonoBehaviour
             return false;
 
         int amount = Mathf.Min(resourceStore, Mathf.Max(1, Mathf.RoundToInt(oneHitResource * yield)));
+        if (maxPerHit > 0)
+            amount = Mathf.Min(amount, maxPerHit);
         resourceStore -= amount;
         wallet.Add(new AllResources(Kind, amount));
         if (resourceStore <= 0)

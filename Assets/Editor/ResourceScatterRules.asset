@@ -23,6 +23,7 @@ MonoBehaviour:
     Biomes:
     - {fileID: 8574412962073106934, guid: 3c9992f6aab078446a3d9c8c8630cb0b, type: 2}
     Count: 14
+    StarterCount: 3
     MinDistance: 25
     MaxDistance: 170
     MinHeight: 41.8
@@ -34,6 +35,7 @@ MonoBehaviour:
     - {fileID: 6686053264501021227, guid: 0261cf1562d152e4a8ec60ccbbdf66dc, type: 3}
     Biomes: []
     Count: 12
+    StarterCount: 4
     MinDistance: 25
     MaxDistance: 170
     MinHeight: 41.8
@@ -46,6 +48,7 @@ MonoBehaviour:
     - {fileID: 1155895534217057292, guid: 32653d27a4b01c242955aec22bad11aa, type: 3}
     Biomes: []
     Count: 6
+    StarterCount: 2
     MinDistance: 60
     MaxDistance: 200
     MinHeight: 41.8
@@ -58,6 +61,7 @@ MonoBehaviour:
     - {fileID: 5979340514368628309, guid: f98f6b2b3bc32724e9d54c82bf7d0cc2, type: 3}
     Biomes: []
     Count: 8
+    StarterCount: 2
     MinDistance: 120
     MaxDistance: 350
     MinHeight: 41.8
@@ -70,6 +74,7 @@ MonoBehaviour:
     - {fileID: 6915695341896384918, guid: ede941293f32cbb4eab72248ac869738, type: 3}
     Biomes: []
     Count: 8
+    StarterCount: 2
     MinDistance: 180
     MaxDistance: 450
     MinHeight: 41.8
