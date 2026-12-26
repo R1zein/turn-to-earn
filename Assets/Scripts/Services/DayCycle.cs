@@ -13,6 +13,7 @@ public class DayCycle
     private readonly Dictionary<TimePeriod, int> enterCounts = new Dictionary<TimePeriod, int>();
 
     public event Action<TimePeriod> OnPeriodEnter;
+    public event Action<TimePeriod> OnPeriodRestored;
     public event Action<TimePeriod> OnPeriodExit;
     // Progress 0..1 through an active period, raised every advance.
     public event Action<TimePeriod, float> OnPeriodProgress;
@@ -20,6 +21,16 @@ public class DayCycle
     // How many times the period has begun, counting the current one.
     public int EnterCount(TimePeriod period) =>
         enterCounts.TryGetValue(period, out int count) ? count : 0;
+
+    public void Restore(float hour, int wave)
+    {
+        enterCounts[config.WavePeriod] = wave;
+        if (config.WavePeriod.TryGetProgress(hour, out _))
+        {
+            activePeriods.Add(config.WavePeriod);
+            OnPeriodRestored?.Invoke(config.WavePeriod);
+        }
+    }
 
     public void Advance(float hour)
     {

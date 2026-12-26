@@ -22,6 +22,12 @@ public class ResourceWallet : IInitializable
         OnChanged?.Invoke(Current);
     }
 
+    public void Restore(AllResources saved)
+    {
+        Current = saved;
+        OnChanged?.Invoke(Current);
+    }
+
     public bool IsFull(ResourceKind kind) => Current[kind] >= Capacity[kind];
 
     public void Add(AllResources amount)

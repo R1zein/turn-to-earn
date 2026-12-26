@@ -12,7 +12,7 @@
 | Файл | Что это |
 |---|---|
 | `MainStyle.uss` | палитра в `:root` и утилитарные классы — единственная таблица стилей |
-| `GameMain.uxml` | корень `Scene 5`: слои `WorldMarkers`, `Hud`, `BuildPanel`, `StructureWindow` |
+| `GameMain.uxml` | корень `Scene 5` со слоями мира, HUD, строительства, окна строения, поражения и [меню сессии](saves.md) |
 | `DroneMain.uxml` | корень `SampleScene`: слои `WorldMarkers`, `DroneStats`, подсказка клавиш `DroneKeys`, статичный ромб центра `Boresight`, кольцо курсора `Scope` |
 | `Hud.uxml` | прицел и подсказка `E` под ним, ресурсы, часы, здоровье игрока, инструменты на цифрах, подсказка режима стройки, панель строения под прицелом |
 | `BuildPanel.uxml` | меню строительства |

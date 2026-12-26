@@ -20,6 +20,14 @@ public class ToolsSwap : MonoBehaviour
     private int toolIndex;
     private Camera worldCamera;
     private Camera toolCamera;
+    private bool showTools = true;
+
+    public void ShowTools(bool visible)
+    {
+        showTools = visible;
+        if (toolCamera != null)
+            toolCamera.enabled = visible;
+    }
 
     [Inject] private InputService input;
     [Inject] private Equipment equipment;
@@ -54,6 +62,7 @@ public class ToolsSwap : MonoBehaviour
         cameraObject.transform.SetParent(transform, false);
         toolCamera = cameraObject.AddComponent<Camera>();
         toolCamera.CopyFrom(worldCamera);
+        toolCamera.enabled = showTools;
         toolCamera.cullingMask = toolLayerMask;
         toolCamera.nearClipPlane = 0.02f;
         toolCamera.farClipPlane = 10f;
@@ -76,7 +85,7 @@ public class ToolsSwap : MonoBehaviour
         equipment.OnChanged -= OnTierChanged;
     }
 
-    private void Select(int slot)
+    public void Select(int slot)
     {
         if (slot < 0 || slot >= slots.Length || toolIndex == slot)
             return;

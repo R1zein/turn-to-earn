@@ -16,6 +16,24 @@ public class Player : MonoBehaviour
     public bool Stunned => Time.time < stunnedUntil;
     public float PoisonSeconds => ticks > 0 ? Mathf.Max(0f, nextTick + ticks - 1 - Time.time) : 0f;
 
+    public void CaptureEffects(WorldSave save)
+    {
+        save.poisonTicks = ticks;
+        save.poisonDelay = Mathf.Max(0, nextTick - Time.time);
+        save.poisonDamage = tickDamage;
+        save.stun = Mathf.Max(0, stunnedUntil - Time.time);
+        save.immunity = Mathf.Max(0, stunImmuneUntil - Time.time);
+    }
+
+    public void RestoreEffects(WorldSave save)
+    {
+        ticks = save.poisonTicks;
+        nextTick = Time.time + save.poisonDelay;
+        tickDamage = save.poisonDamage;
+        stunnedUntil = Time.time + save.stun;
+        stunImmuneUntil = Time.time + save.immunity;
+    }
+
     public void Stun(float duration)
     {
         if (Time.time < stunImmuneUntil || statsHandler.IsDead)

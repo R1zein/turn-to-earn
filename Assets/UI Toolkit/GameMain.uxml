@@ -12,4 +12,19 @@
     <ui:Instance template="BuildPanel" name="BuildPanelLayer" picking-mode="Ignore" class="fill" />
     <ui:Instance template="StructureWindow" name="StructureWindowLayer" picking-mode="Ignore" class="fill" />
     <ui:Instance template="DefeatPanel" name="DefeatPanelLayer" picking-mode="Ignore" class="fill" />
+    <ui:VisualElement name="SessionMenu" class="fill bg-scrim" style="justify-content: center; padding-left: 9%;">
+        <ui:VisualElement class="bg-surface frame" style="width: 610px; padding: 46px;">
+            <ui:VisualElement style="flex-direction: row; align-items: center;">
+                <ui:VisualElement class="bg-hot" style="width: 44px; height: 5px; margin-right: 14px;" />
+                <ui:Label text="ISLAND  /  SURVIVAL" class="text-muted tracking-wide" style="font-size: 20px;" />
+            </ui:VisualElement>
+            <ui:Label name="SessionTitle" text="TURN TO EARN" class="text-accent bold tracking-wide" style="font-size: 62px; margin-top: 6px; margin-bottom: 30px;" />
+            <ui:Button name="NewGame" text="NEW GAME" class="btn" style="height: 74px;" />
+            <ui:Button name="LoadGame" text="LOAD GAME" class="btn" style="height: 74px; margin-top: 14px;" />
+            <ui:Button name="ResumeGame" text="RESUME" class="btn hidden" style="height: 74px;" />
+            <ui:Button name="SaveExit" text="SAVE AND EXIT" class="btn hidden" style="height: 74px; margin-top: 14px;" />
+            <ui:Label name="SessionStatus" class="text-muted tracking" style="font-size: 21px; margin-top: 15px; -unity-text-align: middle-center; white-space: normal;" />
+            <ui:Button name="QuitGame" text="QUIT" class="btn btn-hot" style="height: 64px; margin-top: 36px; font-size: 24px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

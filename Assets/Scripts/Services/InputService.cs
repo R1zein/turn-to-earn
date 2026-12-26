@@ -36,6 +36,7 @@ public class InputService : IInitializable, ITickable, IDisposable
     // A number key: 0 for 1, 1 for 2 and so on.
     public event Action<int> OnToolSlot;
     public event Action OnUiClose;
+    public event Action OnPause;
 
     public InputMode Mode => modes.Peek();
 
@@ -89,9 +90,18 @@ public class InputService : IInitializable, ITickable, IDisposable
 
     public void Tick()
     {
+        if (Mode == InputMode.Gameplay && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            OnPause?.Invoke();
+            return;
+        }
+
         // Ui first: a press that opens a panel this frame must not also close it.
         if (controls.Ui.enabled && controls.Ui.Close.WasPressedThisFrame())
+        {
             OnUiClose?.Invoke();
+            return;
+        }
 
         if (!controls.Player.enabled || Stunned)
             return;

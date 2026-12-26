@@ -153,7 +153,7 @@ public class BuildService
         if (Current == null || !CanPlace || !wallet.TrySpend(Current.requiredResources))
             return false;
 
-        GameObject placed = placer.Place(Current.prefab, Current.transform.position, Current.transform.rotation);
+        GameObject placed = placer.PlaceStructure(Current.prefab, Current.transform.position, Current.transform.rotation);
         if (gridPrefab != null)
         {
             Settle(placed.GetComponent<GridBuilding>(), footprint, quarterTurns, Current.requiredResources);

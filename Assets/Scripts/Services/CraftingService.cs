@@ -57,6 +57,15 @@ public class CraftingService : ITickable
         return false;
     }
 
+    public void Restore(CraftStation station, List<Recipe> orders, float progress)
+    {
+        var line = new Line { Elapsed = Mathf.Clamp01(progress) * orders[0].Seconds };
+        line.Queue.AddRange(orders);
+        lines.Add(station, line);
+        station.SetWorking(true);
+        OnChanged?.Invoke(station);
+    }
+
     public bool TryEnqueue(CraftStation station, Recipe recipe)
     {
         if (!IsOffered(station, recipe) || IsToolOrdered(recipe) || IsQueueFull(station)
@@ -89,6 +98,8 @@ public class CraftingService : ITickable
 
     public void Tick()
     {
+        if (Time.timeScale == 0f)
+            return;
         // A copy: a station that runs out of work leaves the dictionary.
         foreach (var (station, line) in new List<KeyValuePair<CraftStation, Line>>(lines))
             Advance(station, line);

@@ -6,7 +6,7 @@ using Zenject;
 // Order of bindings is initialization order:
 //  1. DayCycle and TimeManager before everyone subscribed to time
 //     (DayLighting, WaveService, ClockHudController).
-//  2. GameStarter last: it starts the clock after all Initialize calls.
+//  2. The session menu opens last and starts the clock on New or Load.
 public class Scene5Installer : GameplayInstaller
 {
     protected override InputMode BaseInputMode => InputMode.Gameplay;
@@ -47,7 +47,7 @@ public class Scene5Installer : GameplayInstaller
         Container.BindInterfacesTo<DayLighting>().AsSingle();
         Container.BindInterfacesAndSelfTo<WaveStragglers>().AsSingle();
         Container.BindInterfacesAndSelfTo<WaveService>().AsSingle();
-        Container.BindInterfacesTo<CampService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<CampService>().AsSingle();
         Container.BindInterfacesAndSelfTo<DefeatService>().AsSingle();
 
         // UI. StructureWindowController is opened by PlayerInteraction, so it is also bound to itself.
@@ -71,6 +71,9 @@ public class Scene5Installer : GameplayInstaller
         Container.BindInterfacesTo<StorageTab>().AsSingle();
         Container.BindInterfacesTo<ModifyTab>().AsSingle();
 
-        Container.BindInterfacesTo<GameStarter>().AsSingle();
+        Container.Bind<SaveFile>().AsSingle();
+        Container.Bind<SettlementSave>().AsSingle();
+        Container.Bind<GameStarter>().AsSingle();
+        Container.BindInterfacesTo<SessionMenuController>().AsSingle();
     }
 }

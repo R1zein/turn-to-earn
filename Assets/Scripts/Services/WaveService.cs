@@ -30,6 +30,8 @@ public class WaveService : IInitializable, IDisposable
 
     // A portal still spawning the previous wave does not start a second one on top.
     private readonly HashSet<Portal> busyPortals = new HashSet<Portal>();
+    private readonly Dictionary<Portal, PortalState> pending = new();
+    private readonly Dictionary<Enemy, (Wave wave, Enemy prefab)> living = new();
     private bool isDisposed;
 
     // The last wave begun, 0 before the first.
@@ -108,17 +110,29 @@ public class WaveService : IInitializable, IDisposable
         return config.NightCreatures[(portal + wave + index / 6) % unlocked];
     }
 
-    private async Awaitable RunPortal(Wave wave, Portal portal, int zombies, int spiders, int portalIndex)
+    private async Awaitable RunPortal(Wave wave, Portal portal, int zombies, int spiders, int portalIndex, int next = 0, float delay = 0f)
     {
+        var state = new PortalState { index = portalIndex, wave = wave.Number, next = next,
+            regular = zombies, spiders = spiders, delay = Time.time + delay };
+        pending.Add(portal, state);
         portal.SetOpen(true);
-        for (int i = 0; i < zombies + spiders; i++)
+        if (delay > 0)
+        {
+            await Awaitable.WaitForSecondsAsync(delay);
+            if (isDisposed)
+                return;
+        }
+        for (int i = next; i < zombies + spiders; i++)
         {
             Release(wave, i < zombies ? SelectEnemy(wave.Number, portalIndex, i) : config.SpiderEnemy, portal);
+            state.next = i + 1;
+            state.delay = Time.time + config.WaveSpawnInterval;
             await Awaitable.WaitForSecondsAsync(config.WaveSpawnInterval);
             // The scene unloaded while we waited: the portal is gone with it.
             if (isDisposed)
                 return;
         }
+        pending.Remove(portal);
         portal.SetOpen(false);
         busyPortals.Remove(portal);
     }
@@ -135,12 +149,68 @@ public class WaveService : IInitializable, IDisposable
             return;
         }
 
+        Track(wave, prefab, enemy);
+    }
+
+    private void Track(Wave wave, Enemy prefab, Enemy enemy)
+    {
+        living.Add(enemy, (wave, prefab));
         stragglers.Watch(enemy);
         enemy.Health.OnDeath += () =>
         {
+            living.Remove(enemy);
             wallet.Add(balance.KillReward);
             CountOut(wave);
         };
+    }
+
+    public void Capture(WorldSave save)
+    {
+        save.wave = Number;
+        foreach (var pair in living)
+        {
+            Enemy unit = pair.Key;
+            save.enemies.Add(new UnitState { wave = pair.Value.wave.Number, prefab = pair.Value.prefab.name,
+                hp = unit.Health.currHP, position = unit.transform.position, rotation = unit.transform.rotation });
+        }
+        foreach (PortalState p in pending.Values)
+            if (p.next < p.regular + p.spiders)
+                save.portals.Add(new PortalState { index = p.index, wave = p.wave, next = p.next,
+                    regular = p.regular, spiders = p.spiders, delay = Mathf.Max(0, p.delay - Time.time) });
+    }
+
+    public void Restore(WorldSave save)
+    {
+        Number = save.wave;
+        var waves = new Dictionary<int, Wave>();
+        Wave Count(int number, int count)
+        {
+            if (!waves.TryGetValue(number, out Wave wave))
+                waves.Add(number, wave = new Wave { Number = number });
+            wave.Left += count;
+            EnemiesLeft += count;
+            return wave;
+        }
+
+        var types = new List<Enemy>(config.NightCreatures) { config.WaveEnemy, config.SpiderEnemy };
+        foreach (UnitState unit in save.enemies)
+        {
+            Enemy prefab = types.Find(e => e != null && e.name == unit.prefab);
+            Enemy enemy = spawner.Spawn(prefab, unit.position, unit.rotation);
+            int grown = unit.wave - 1;
+            spawner.Scale(enemy, 1f + balance.EnemyHealthPerWave * grown, 1f + balance.EnemyDamagePerWave * grown);
+            enemy.Health.StartWith(unit.hp);
+            Track(Count(unit.wave, 1), prefab, enemy);
+        }
+        foreach (PortalState p in save.portals)
+            Count(p.wave, p.regular + p.spiders - p.next);
+        foreach (PortalState p in save.portals)
+        {
+            Portal portal = anchors.Portals[p.index];
+            busyPortals.Add(portal);
+            _ = RunPortal(waves[p.wave], portal, p.regular, p.spiders, p.index, p.next, p.delay);
+        }
+        OnChanged?.Invoke();
     }
 
     private void CountOut(Wave wave)

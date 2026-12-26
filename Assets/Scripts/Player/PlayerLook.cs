@@ -23,6 +23,13 @@ public class PlayerLook : MonoBehaviour
     public float Yaw => angles.x;
     public float Pitch => angles.y;
 
+    public void Restore(float yaw, float pitch)
+    {
+        angles = new Vector2(yaw, pitch);
+        frameVelocity = Vector2.zero;
+        transform.rotation = Quaternion.Euler(-pitch, yaw, 0f);
+    }
+
     private void Awake()
     {
         character = GetComponentInParent<Player>();

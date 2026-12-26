@@ -54,13 +54,18 @@ public class EnemySpawner
     private Enemy SpawnAtPortal(Enemy prefab, Portal portal, Vector3 point, float health, float damage)
     {
         Enemy enemy = Spawn(prefab, point);
+        Scale(enemy, health, damage);
+        if (portal.ApproachPoint is Vector3 waypoint)
+            enemy.GetComponent<NPCMotor>().SetPortalExit(waypoint);
+        return enemy;
+    }
+
+    public void Scale(Enemy enemy, float health, float damage)
+    {
         enemy.Health.ScaleMax(health);
         if (enemy is NightCreature creature)
             creature.DamageMultiplier = damage;
         foreach (DamageDealer dealer in enemy.GetComponentsInChildren<DamageDealer>(true))
             dealer.Multiplier = damage;
-        if (portal.ApproachPoint is Vector3 waypoint)
-            enemy.GetComponent<NPCMotor>().SetPortalExit(waypoint);
-        return enemy;
     }
 }

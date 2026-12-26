@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Zenject;
 
-// The world clock. Stands still until GameStarter calls Begin.
+// The world clock starts when the player leaves the main menu.
 public class TimeManager : ITickable
 {
     [Inject] private GameConfig config;
@@ -18,15 +18,16 @@ public class TimeManager : ITickable
     public int Minutes { get; private set; }
     public event Action OnClockChanged;
 
-    public void Begin()
+    public void Begin(float? hour = null)
     {
-        timer = config.StartHour * config.SecondsPerHour;
+        timer = (hour ?? config.StartHour) * config.SecondsPerHour;
+        Hours = Minutes = -1;
         isRunning = true;
     }
 
     public void Tick()
     {
-        if (!isRunning)
+        if (!isRunning || Time.timeScale == 0f)
             return;
 
         float secondsPerHour = config.SecondsPerHour;

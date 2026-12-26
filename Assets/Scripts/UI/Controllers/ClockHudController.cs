@@ -18,12 +18,14 @@ public class ClockHudController : IInitializable, IDisposable
         phase = document.rootVisualElement.Q<Label>("PhaseValue");
         timeManager.OnClockChanged += Redraw;
         dayCycle.OnPeriodEnter += ShowPhase;
+        dayCycle.OnPeriodRestored += ShowPhase;
     }
 
     public void Dispose()
     {
         timeManager.OnClockChanged -= Redraw;
         dayCycle.OnPeriodEnter -= ShowPhase;
+        dayCycle.OnPeriodRestored -= ShowPhase;
     }
 
     // Minutes are zero-padded: 7:05, not 7:5.

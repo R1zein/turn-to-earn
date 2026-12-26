@@ -27,6 +27,15 @@ public class BotUpgrades
 
     public static BotKind KindOf(NPCFacade bot) => bot is BotMiner ? BotKind.Miner : BotKind.Defender;
 
+    public IReadOnlyList<NPCFacade> Living => living;
+
+    public void RestoreLevels(int miners, int defenders)
+    {
+        levels[BotKind.Miner] = miners;
+        levels[BotKind.Defender] = defenders;
+        OnChanged?.Invoke();
+    }
+
     public int Level(BotKind kind) => levels[kind];
 
     public BotLevel Current(BotKind kind) => LevelsOf(kind)[levels[kind] - 1];

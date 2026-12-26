@@ -23,6 +23,9 @@ public abstract class ResourceController : MonoBehaviour
     protected abstract ResourceKind Kind { get; }
 
     // The storage can take more of what it holds.
+    public int Remaining => resourceStore;
+    public void RestoreRemaining(int amount) => resourceStore = amount;
+
     public bool HasRoom => !wallet.IsFull(Kind);
 
     private void Start()

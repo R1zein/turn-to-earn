@@ -21,6 +21,8 @@ public class ResourceNodeSpawner : IInitializable, ITickable
 
     private class SpawnSlot
     {
+        public string Key;
+        public int Remaining;
         public Transform Point;
         public GameObject Prefab;
         public float ReadyAt;   // Time.time from which it may grow again
@@ -51,14 +53,53 @@ public class ResourceNodeSpawner : IInitializable, ITickable
                     bag.RemoveAt(pick);
                 }
 
-                state.FreePoints.Add(new SpawnSlot { Point = point, Prefab = prefab });
+                state.FreePoints.Add(new SpawnSlot
+                {
+                    Point = point, Prefab = prefab,
+                    Key = area.name + "/" + point.GetSiblingIndex()
+                });
             }
             areas.Add(state);
         }
     }
 
+    public void Capture(WorldSave save)
+    {
+        foreach (AreaState area in areas)
+            foreach (SpawnSlot slot in area.FreePoints)
+                save.nodes.Add(new NodeState { key = slot.Key, prefab = slot.Prefab.name,
+                    delay = Mathf.Max(0, slot.ReadyAt - Time.time), remaining = slot.Remaining });
+        foreach (var pair in occupied)
+        {
+            SpawnSlot slot = pair.Value.slot;
+            int amount = pair.Key.Remaining;
+            save.nodes.Add(new NodeState { key = slot.Key, prefab = slot.Prefab.name,
+                remaining = amount, delay = amount == 0 ? balance.NodeRespawnSeconds : 0f });
+        }
+    }
+
+    public void Restore(WorldSave save)
+    {
+        var index = new Dictionary<string, NodeState>();
+        foreach (NodeState node in save.nodes)
+            index.Add(node.key, node);
+        foreach (AreaState area in areas)
+            foreach (SpawnSlot slot in area.FreePoints)
+            {
+                if (!index.TryGetValue(slot.Key, out NodeState node))
+                    continue;
+                foreach (GameObject prefab in area.Area.NodePrefabs)
+                    if (prefab.name == node.prefab)
+                        slot.Prefab = prefab;
+                slot.ReadyAt = Time.time + node.delay;
+                slot.Remaining = node.remaining;
+            }
+    }
+
     public void Tick()
     {
+        if (Time.timeScale == 0f)
+            return;
         foreach (AreaState state in areas)
         {
             state.Timer += Time.deltaTime;
@@ -105,6 +146,11 @@ public class ResourceNodeSpawner : IInitializable, ITickable
         SpawnSlot slot = free[index];
         var node = container.InstantiatePrefabForComponent<ResourceController>(slot.Prefab,
             slot.Point.position, slot.Point.rotation, state.Area.transform);
+        if (slot.Remaining > 0)
+        {
+            node.RestoreRemaining(slot.Remaining);
+            slot.Remaining = 0;
+        }
         free[index] = free[free.Count - 1];
         free.RemoveAt(free.Count - 1);
         occupied.Add(node, (state, slot));

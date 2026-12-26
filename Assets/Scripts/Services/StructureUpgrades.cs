@@ -79,7 +79,7 @@ public class StructureUpgrades
         structure.gameObject.SetActive(false);
         Object.Destroy(structure.gameObject);
 
-        GameObject placed = placer.Place(result.gameObject, body.position, body.rotation);
+        GameObject placed = placer.PlaceStructure(result.gameObject, body.position, body.rotation);
         if (structure.TryGetComponent(out TowerMount oldMount) && oldMount.HasWeapon
             && placed.TryGetComponent(out TowerMount newMount))
             oldMount.MoveWeaponTo(newMount);

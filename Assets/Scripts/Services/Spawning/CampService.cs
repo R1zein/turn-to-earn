@@ -28,10 +28,30 @@ public class CampService : ITickable
     private List<CampState> camps;
     private float nextCheck;
 
+    public void Capture(WorldSave save)
+    {
+        camps ??= CreateStates();
+        foreach (CampState camp in camps)
+            save.camps.Add(new GuardState { alive = camp.Alive, delay = Mathf.Max(0, camp.RespawnAt - Time.time) });
+    }
+
+    public void Restore(WorldSave save)
+    {
+        camps = CreateStates();
+        for (int i = 0; i < Mathf.Min(camps.Count, save.camps.Count); i++)
+        {
+            camps[i].Alive = save.camps[i].alive;
+            camps[i].RespawnAt = Time.time + save.camps[i].delay;
+            if (camps[i].Alive > 0 && Vector3.Distance(save.position, camps[i].Camp.transform.position) < config.CampWakeDistance)
+                for (int j = 0; j < camps[i].Alive; j++)
+                    Wake(camps[i]);
+        }
+    }
+
     public void Tick()
     {
         // The player is destroyed on death.
-        if (Time.time < nextCheck || player == null)
+        if (Time.timeScale == 0f || Time.time < nextCheck || player == null)
             return;
         nextCheck = Time.time + CheckInterval;
 
