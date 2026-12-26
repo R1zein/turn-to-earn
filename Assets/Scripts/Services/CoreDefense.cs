@@ -20,6 +20,14 @@ public class CoreDefense : IInitializable, IDisposable
     private float lastHP;
     private float lost;
 
+    public float Charge => lost;
+
+    public void RestoreCharge(float charge)
+    {
+        Remember();
+        lost = Mathf.Max(0f, charge);
+    }
+
     public void Initialize()
     {
         lastHP = core.Health.currHP;

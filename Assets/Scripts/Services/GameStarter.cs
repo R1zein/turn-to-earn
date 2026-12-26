@@ -11,6 +11,7 @@ public class GameStarter
     [Inject] private DayCycle day;
     [Inject] private Player player;
     [Inject] private BaseCore core;
+    [Inject] private CoreDefense defense;
     [Inject] private ResourceWallet wallet;
     [Inject] private Equipment equipment;
     [Inject] private ToolsSwap tools;
@@ -50,6 +51,7 @@ public class GameStarter
         {
             position = player.transform.position, yaw = look.Yaw, pitch = look.Pitch,
             health = player.GetComponent<StatsHandler>().currHP, coreHealth = core.Health.currHP,
+            coreCharge = defense.Charge,
             resources = wallet.Current, hour = clock.Hour, tool = tools.ToolIndex,
             tiers = Enum.GetValues(typeof(ToolKind)).Cast<ToolKind>().Select(equipment.Level).ToArray()
         };
@@ -73,6 +75,7 @@ public class GameStarter
             player.RestoreEffects(save);
             RestoreHealth(player.GetComponent<StatsHandler>(), save.health);
             RestoreHealth(core.Health, save.coreHealth);
+            defense.RestoreCharge(save.coreCharge);
             for (int i = 0; i < save.tiers.Length; i++)
                 for (int level = 1; level <= save.tiers[i]; level++)
                     equipment.TryRaise((ToolKind)i, level);

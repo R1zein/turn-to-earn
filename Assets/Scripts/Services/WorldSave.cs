@@ -9,7 +9,7 @@ public class WorldSave
     public int version;
     public string savedAt;
     public Vector3 position;
-    public float yaw, pitch, health, coreHealth, hour;
+    public float yaw, pitch, health, coreHealth, coreCharge, hour;
     public int wave, tool, miners, defenders;
     public int[] tiers;
     public AllResources resources;
