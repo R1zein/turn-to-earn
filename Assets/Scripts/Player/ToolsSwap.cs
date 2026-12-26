@@ -62,6 +62,9 @@ public class ToolsSwap : MonoBehaviour
         cameraObject.transform.SetParent(transform, false);
         toolCamera = cameraObject.AddComponent<Camera>();
         toolCamera.CopyFrom(worldCamera);
+        // CopyFrom can inherit the main menu's fixed view of the core.
+        // The viewmodel must always follow the player camera's transform.
+        toolCamera.ResetWorldToCameraMatrix();
         toolCamera.enabled = showTools;
         toolCamera.cullingMask = toolLayerMask;
         toolCamera.nearClipPlane = 0.02f;
